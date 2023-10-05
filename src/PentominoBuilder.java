@@ -75,25 +75,22 @@ public class PentominoBuilder {
                     {1,1}
             },
             {
-            	//
-        		//
-        		// TODO: Implement pentomino representation P
-        		//
-        		//
+        		//  pentomino representation P
+        		    {1,1},
+                    {1,1},
+                    {1,0}
+        		
             },
             {
-            	//
-        		//
-        		// TODO: Implement pentomino representation N
-        		//
-        		//
+        		// pentomino representation N
+                    {1,1,0,0},
+                    {0,1,1,1}
             },
             {
-            	//
-        		//
-        		// TODO: Implement pentomino representation F
-        		//
-        		//
+        		//  representation F
+                {0,1,1},
+                {1,1,0},
+                {0,1,0}
             }
     };
 
@@ -374,16 +371,17 @@ public class PentominoBuilder {
      * @param data2: the second matrix
      * @return true if equal, false otherwise
      */
-    public static boolean isEqual(int[][] data1, int[][] data2)
-    {
-    	
-    	//
-    	//
-    	// TODO: To be implemented
-    	//
-    	//
 
-        return false;
+    public static boolean isEqual(int[][] data1, int[][] data2)
+    {for(int i=0;i<data1.length;i++){
+        for(int j=0;j<data1.length;j++){
+            if(data1[i][j]==data2[i][j]){
+                return false;
+
+                }
+            }
+        }
+    return true;
     }
 
 
