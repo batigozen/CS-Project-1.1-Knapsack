@@ -3,7 +3,8 @@
  * @version 2022.0
  */
 
- import java.util.Random;
+ import java.util.Arrays;
+import java.util.Random;
 
 /**
  * This class includes the methods to support the search of a solution.
@@ -26,15 +27,7 @@ public class Search
         // Initialize an empty board
         int[][] field = new int[horizontalGridSize][verticalGridSize];
 
-        for(int i = 0; i < field.length; i++)
-        {
-            for(int j = 0; j < field[i].length; j++)
-            {
-                // -1 in the state matrix corresponds to empty square
-                // Any positive number identifies the ID of the pentomino
-            	field[i][j] = -1;
-            }
-        }
+        emptyBoard(field);
         //Start the basic search
         basicSearch(field);
     }
@@ -84,16 +77,16 @@ public class Search
     private static void basicSearch(int[][] field){
     	Random random = new Random();
     	boolean solutionFound = false;
+		if(isBoardEnough()){
+			System.out.println("Board is too small");
+			return;
+		}
     	
     	while (!solutionFound) {
     		solutionFound = true;
     		
     		//Empty board again to find a solution
-			for (int i = 0; i < field.length; i++) {
-				for (int j = 0; j < field[i].length; j++) {
-					field[i][j] = -1;
-				}
-			}
+			emptyBoard(field);
     		
     		//Put all pentominoes with random rotation/flipping on a random position on the board
     		for (int i = 0; i < input.length; i++) {
@@ -134,11 +127,12 @@ public class Search
 	    		} 
     		}
     		//Check whether complete field is filled
-    		//
-    		//
-    		// TODO: To be implemented
-    		//
-    		//
+    		for (int i = 0; i < field.length; i++) {
+				for (int j = 0; j < field[i].length; j++) {
+					if(field[i][j]==-1)
+						solutionFound =false;
+				}
+			}
     		
 
     		
@@ -148,8 +142,37 @@ public class Search
     			System.out.println("Solution found");
     			break;
     		}
-    	}
+    	}	
     }
+
+	private static boolean isBoardEnough() {
+		
+		int [][][] allPiece = new int[input.length][][];
+		for (int i = 0; i < input.length; i++) {
+			int pentID = characterToID(input[i]);
+			int mutation = PentominoDatabase.data[pentID].length-1;
+			allPiece[i] = PentominoDatabase.data[pentID][mutation];
+		}
+		int count =0;
+		for (int i = 0; i < allPiece.length; i++) {
+			for (int j = 0; j < allPiece[i].length; j++) {
+				for (int j2 = 0; j2 < allPiece[i][j].length; j2++) {
+					count += allPiece[i][j][j2] ;
+				}
+			}
+		}
+		
+			System.out.println("Max input = " +count);
+			System.out.println("Board dimension = " +(horizontalGridSize*verticalGridSize));
+		return count > horizontalGridSize*verticalGridSize;
+	}
+
+	
+	private static void emptyBoard(int[][] field) {
+		for (int i = 0; i < field.length; i++) {
+			Arrays.fill(field[i],-1);
+		}
+	}
 
     
 	/**
@@ -162,24 +185,73 @@ public class Search
 	 */
     public static void addPiece(int[][] field, int[][] piece, int pieceID, int x, int y)
     {
-        for(int i = 0; i < piece.length; i++) // loop over x position of pentomino
+
+		
+		if(isPieceAddable(field, piece, pieceID, x, y)){
+
+			for(int i = 0; i < piece.length; i++) // loop over x position of pentomino
+        	{
+        	    for (int j = 0; j < piece[i].length; j++) // loop over y position of pentomino
+        	    {
+        	        if (piece[i][j] == 1)
+        	        {
+        	            // Add the ID of the pentomino to the board if the pentomino occupies this square
+        	            field[x + i][y + j] = pieceID;
+        	        }
+        	    }
+        	}
+
+	}
+	
+
+    }
+
+	private static boolean isPieceAddable(int[][] field, int[][] piece, int pieceID, int x, int y) {
+		int [][] copyField = copyBoard(field);
+		
+		boolean flag = true;
+		for(int i = 0; i < piece.length; i++) // loop over x position of pentomino
         {
             for (int j = 0; j < piece[i].length; j++) // loop over y position of pentomino
             {
                 if (piece[i][j] == 1)
                 {
                     // Add the ID of the pentomino to the board if the pentomino occupies this square
-                    field[x + i][y + j] = pieceID;
+					
+                    copyField[x + i][y + j] += (pieceID+1);
+					if(copyField[x + i][y + j] != pieceID)
+						flag = false;
+					
                 }
+				
             }
         }
-    }
+		return flag;
+	}
 
+	private static int[][] copyBoard(int[][] field){
+		int[][] s = new int[field.length][field[0].length];
+		for (int i = 0; i < s.length; i++) {
+			
+			s[i] = Arrays.copyOf(field[i], field[i].length);
+		}
+		return s;
+	}
 	/**
 	 * Main function. Needs to be executed to start the basic search algorithm
 	 */
     public static void main(String[] args)
     {
+		int[][] s = {{0,1,0},
+		{1,1,1},
+		{0,1,0}
+		};
+
+		int [][] ss = copyBoard(s);
+
+		for (int[] is : ss) {
+			System.out.println(Arrays.toString(is));
+		}
         search();
     }
 }
