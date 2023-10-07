@@ -11,13 +11,13 @@ import java.util.Random;
  */
 public class Search
 {
-    public static final int horizontalGridSize = 5;
-    public static final int verticalGridSize = 6;
+    public static final int WIDTH = 5;
+    public static final int HEIGHT = 6;
     
-    public static final char[] input = { 'W', 'Y', 'I', 'T', 'Z', 'L'};
-    static int[][] field = new int[horizontalGridSize][verticalGridSize];
+    public static final char[] input = {'L', 'W', 'Y', 'I', 'T', 'Z'};
+    static int[][] field = new int[WIDTH][HEIGHT];
     //Static UI class to display the board
-    public static UI ui = new UI(horizontalGridSize, verticalGridSize, 50);
+    public static UI ui = new UI(WIDTH, HEIGHT, 100);
 
 	/**
 	 * Helper function which starts a basic search algorithm
@@ -108,26 +108,26 @@ public class Search
     			//Randomly generate a position to put the pentomino on the board
     			int x;
     			int y;
-    			if (horizontalGridSize < pieceToPlace.length) {
+    			if (WIDTH < pieceToPlace.length) {
     				//this particular rotation of the piece is too long for the field
     				x=-1;
-    			} else if (horizontalGridSize == pieceToPlace.length) {
+    			} else if (WIDTH == pieceToPlace.length) {
     				//this particular rotation of the piece fits perfectly into the width of the field
     				x = 0;
     			} else {
     				//there are multiple possibilities where to place the piece without leaving the field
-    				x = random.nextInt(horizontalGridSize-pieceToPlace.length+1);
+    				x = random.nextInt(WIDTH-pieceToPlace.length+1);
     			}
 
-    			if (verticalGridSize < pieceToPlace[0].length) {
+    			if (HEIGHT < pieceToPlace[0].length) {
     				//this particular rotation of the piece is too high for the field
     				y=-1;
-    			} else if (verticalGridSize == pieceToPlace[0].length) {
+    			} else if (HEIGHT == pieceToPlace[0].length) {
     				//this particular rotation of the piece fits perfectly into the height of the field
     				y = 0;
     			} else {
     				//there are multiple possibilities where to place the piece without leaving the field
-    				y = random.nextInt(verticalGridSize-pieceToPlace[0].length+1);
+    				y = random.nextInt(HEIGHT-pieceToPlace[0].length+1);
     			}
     		
     			//If there is a possibility to place the piece on the field, do it
@@ -150,82 +150,121 @@ public class Search
     }
 
 
+
+	private static boolean checkFloodFill(int[][] field){
+		
+		for (int i = 0; i < field.length; i++) {
+			for (int j = 0; j < field[0].length; j++) {
+				if(field[i][j]==-1)
+					if(floodFill(copyBoard(field), i, j)%5!=0){
+						return false;
+					}
+			}
+		}
+		return true;
+
+	}
+	private static boolean checkSpace(int[][] field, int input){
+		int space = 0;
+		for (int i = 0; i < field.length; i++) {
+			for (int j = 0; j < field[i].length; j++) {
+				if(field[i][j]==-1)
+					space +=1;
+			}
+		}
+
+		return space == input;
+	}
 	private static boolean backtracking(int[][] field,char[] input){
 		if(isBoardFull(field) && input.length==0)
 			return true;
-		
+
+		if(!checkFloodFill(field))
+			return false;
+		if(!checkSpace(field, input.length*5))
+			return false;
 		for (char chara : input) {
 			
 			int pentID = characterToID(chara);
 			int mutations = PentominoDatabase.data[pentID].length;
-			for (int mutation = 0; mutation < mutations; mutation++) {
-				int[][] pieceToPlace = PentominoDatabase.data[pentID][mutation];
 				
 				for (int x = 0; x < field.length; x++) {
 					for (int y = 0; y < field[x].length; y++) {
-						boolean hor = pieceToPlace.length<=field.length-x;
-						boolean ver = pieceToPlace[0].length<=field[0].length-y;
-						if(hor&&ver&&isPlaceable(field, pieceToPlace, pentID, x, y)){
-							
-							addPiece(field, pieceToPlace, pentID, x, y);
-							ui.setState(field);
-							System.out.println(Arrays.toString(input));
 
-							return backtracking(field,Arrays.copyOfRange(input, 1, input.length));
+						outerloop:
+						for (int mutation = 0; mutation < mutations; mutation++) {
+							int[][] pieceToPlace = PentominoDatabase.data[pentID][mutation];
+							boolean hor = pieceToPlace.length<=field.length-x;
+							boolean ver = pieceToPlace[0].length<=field[0].length-y;
+							int [][] copyBoard = copyBoard(field);
+						
+							if(hor&&ver&&isPlaceable(copyBoard, pieceToPlace, pentID, x, y)){
+						
+									addPiece(field, pieceToPlace, pentID, x, y);
+									ui.setState(field);
+									System.out.println(Arrays.toString(input));
+
+									if(backtracking(field,Arrays.copyOfRange(input, 1, input.length)))
+										return true;
+									else
+										continue outerloop;
+								}
+							removePiece(field, pentID);
+							
+							
 						}
 
 					}
+					
 				}
-				for (int i = 0; i < field.length; i++) {
-					for (int j = 0; j < field[i].length; j++) {
-						if(field[i][j] == pentID)
-							field[i][j] = -1;
-					}
-				}
+				
 				
 			}
 
-		}
+		
 		emptyBoard(field);
 		return false;
 	}
 
+	private static void removePiece(int[][] field, int pentID) {
+		for (int i = 0; i < field.length; i++) {
+			for (int j = 0; j < field[i].length; j++) {
+				if(field[i][j] == pentID)
+					field[i][j] = -1;
+			}
+		}
+	}
+
+	
 
 	private static int floodFill(int[][] field,int x,int y){
+		int counter = 0;
+		int [][] copyField = copyBoard(field);
 		
-int [][] copyField = copyBoard(field);
-ui.setState(copyField);
 		if(x<0||y<0||x>field.length||y>field[0].length||field[x][y]!=-1)
 			return 0;
-		
-		
-		
-		// if(x+1<field.length   &&field[x+1][y]==-1) 		  count+= floodFill(copyField, x+1, y, count);
-		// else if(x-1>=0			  &&field[x-1][y]==-1) 	  count+= 1+ floodFill(copyField, x-1, y, count+1);
-		// else if(y+1<field[0].length&&field[x][y+1]==-1)   count+= 1+ floodFill(copyField, x, y+1, count+1);
-		// else if(y-1>=0  			  &&field[x][y-1]==-1)count+= 1+ floodFill(copyField, x, y+1, count+1);
+		field[x][y] = 20;
+		counter++;
 		
 		if(x+1<field.length && field[x+1][y]==-1){
-			copyField[x][y] = 0;
-			return 1+floodFill(copyField, x+1, y);
+			// copyField[x][y] = 0;
+			counter+= floodFill(field, x+1, y);
 		} 
 		if(x-1>=0 && field[x-1][y]==-1){
-			copyField[x][y] = 0;
-			return 1+floodFill(copyField, x-1, y);
+			// copyField[x][y] = 0;
+			counter+= floodFill(field, x-1, y);
 		} 
 		if(y+1<field[0].length && field[x][y+1]==-1){
-			copyField[x][y] = 0;
-			return 1+floodFill(copyField, x, y+1);
+			// copyField[x][y] = 0;
+			counter+= floodFill(field, x, y+1);
 		} 
 		
 		if(y-1>=0&& field[x][y-1]==-1){
-			copyField[x][y] = 0;
-			return 1+floodFill(copyField, x, y-1);
+			// copyField[x][y] = 0;
+			counter+= floodFill(field, x, y-1);
 		}
-		else{
-			copyField[x][y] = 0;
-			return 1+floodFill(copyField, x, y);
-		}
+		
+		return counter;
 	}
 
 	private static boolean isBoardFull(int[][] field) {
@@ -257,8 +296,8 @@ ui.setState(copyField);
 		}
 		
 			System.out.println("Max input = " +count);
-			System.out.println("Board dimension = " +(horizontalGridSize*verticalGridSize));
-		return count > horizontalGridSize*verticalGridSize;
+			System.out.println("Board dimension = " +(WIDTH*HEIGHT));
+		return count > WIDTH*HEIGHT;
 	}
 
 	
@@ -335,13 +374,13 @@ ui.setState(copyField);
 	 */
     public static void main(String[] args)
     {
-		int pentID = characterToID('W');
-    	int mutation =PentominoDatabase.data[pentID].length-1;
-    	int[][] pieceToPlace = PentominoDatabase.data[pentID][mutation];
-		emptyBoard(field);
-		addPiece(field, pieceToPlace,pentID, 0, 0);
+		// int pentID = characterToID('W');
+    	// int mutation =PentominoDatabase.data[pentID].length-1;
+    	// int[][] pieceToPlace = PentominoDatabase.data[pentID][mutation];
+		// emptyBoard(field);
+		// addPiece(field, pieceToPlace,pentID, 0, 0);
 		
-		System.out.println(floodFill(field, 3, 0));
-        // search();
+		// System.out.println(floodFill(field, 3, 0));
+        search();
     }
 }
