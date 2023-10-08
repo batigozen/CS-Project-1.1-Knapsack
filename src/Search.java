@@ -125,20 +125,19 @@ public class Search
     				y = 0;
     			} else {
     				//there are multiple possibilities where to place the piece without leaving the field
+					
     				y = random.nextInt(verticalGridSize-pieceToPlace[0].length+1);
     			}
-    		
+	
     			//If there is a possibility to place the piece on the field, do it
-    			if (x >= 0 && y >= 0) {
+    			if (x >= 0 && y >= 0 && isPlaceable(field, pieceToPlace, pentID, x, y)) {
+
 	    			addPiece(field, pieceToPlace, pentID, x, y);
 	    		} 
     		}
     		//Check whether complete field is filled
-    		//
-    		//
-    		// TODO: To be implemented
-    		//
-    		//
+    		
+			solutionFound = isBoardFull(field);
     		
 
     		
@@ -151,7 +150,21 @@ public class Search
     	}
     }
 
-    
+	/**
+	 * Check whether complete field is filled
+	 * @param field a matrix representing the board to be fulfilled with pentominoes
+	 * @return true if the board is full
+	 */
+    private static boolean isBoardFull(int[][] field) {
+		
+		for (int i = 0; i < field.length; i++) {
+			for (int j = 0; j < field[i].length; j++) {
+				if(field[i][j]==-1)
+					return false;
+			}
+		}
+		return true;
+	}
 	/**
 	 * Adds a pentomino to the position on the field (overriding current board at that position)
 	 * @param field a matrix representing the board to be fulfilled with pentominoes
@@ -174,6 +187,29 @@ public class Search
             }
         }
     }
+
+	private static boolean isPlaceable(int[][] field, int[][] piece, int pieceID, int x, int y) {
+		int [][] copyField = copyBoard(field);
+		
+		for(int i = 0; i < piece.length; i++) // loop over x position of pentomino
+        {
+            for (int j = 0; j < piece[i].length; j++) // loop over y position of pentomino
+            {
+                if (piece[i][j] == 1)
+                {
+                    // Add the ID of the pentomino to the copied board if the pentomino occupies this square
+					
+                    copyField[x + i][y + j] += (pieceID+1);
+					// check if the added numbers are same as the id
+					if(copyField[x + i][y + j] != pieceID)
+						return false;
+					
+                }
+				
+            }
+        }
+		return true;
+	}
 
 	/**
 	 * Main function. Needs to be executed to start the basic search algorithm
