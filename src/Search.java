@@ -3,7 +3,8 @@
  * @version 2022.0
  */
 
- import java.util.Random;
+ import java.util.Arrays;
+import java.util.Random;
 
 /**
  * This class includes the methods to support the search of a solution.
