@@ -3,6 +3,7 @@
  * @version 2022.0
  */
 
+
  import java.io.FileNotFoundException;
 //import java.io.FileWriter;
 import java.io.PrintWriter;
@@ -379,15 +380,15 @@ public class PentominoBuilder {
      * @return true if equal, false otherwise
      */
     public static boolean isEqual(int[][] data1, int[][] data2)
-    {
-    	
-    	//
-    	//
-    	// TODO: To be implemented
-    	//
-    	//
+    {for(int i=0;i<data1.length;i++){
+        for(int j=0;j<data1.length;j++){
+            if(data1[i][j]==data2[i][j]){
+                return false;
 
-        return false;
+                }
+            }
+        }
+    return true;
     }
 
 
@@ -419,6 +420,7 @@ public class PentominoBuilder {
                 amountOfRows=i;
             }
         }
+
         //check all columns
         for(int i=0;i<data.length && amountOfColumns==data.length;i++)
         {
@@ -437,6 +439,7 @@ public class PentominoBuilder {
                 amountOfColumns=i;
             }
         }
+
         //make a matrix of the calculated size
         int[][] returnData = new int[amountOfColumns][amountOfRows];
         //copy the input matrix to the new matrix
