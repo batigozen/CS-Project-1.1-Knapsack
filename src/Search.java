@@ -18,13 +18,15 @@ public class Search
     //Static UI class to display the board
     public static UI ui = new UI(horizontalGridSize, verticalGridSize, 50);
 
+	 static int[][] field;
+
 	/**
 	 * Helper function which starts a basic search algorithm
 	 */
     public static void search()
     {
         // Initialize an empty board
-        int[][] field = new int[horizontalGridSize][verticalGridSize];
+         field = new int[horizontalGridSize][verticalGridSize];
 
         for(int i = 0; i < field.length; i++)
         {
@@ -133,15 +135,9 @@ public class Search
 	    			addPiece(field, pieceToPlace, pentID, x, y);
 	    		} 
     		}
-    		//Check whether complete field is filled
-    		//
-    		//
-    		// TODO: To be implemented
-    		//
-    		//
-    		
-
-    		
+			
+			solutionFound = fieldIsFull();
+			
     		if (solutionFound) {
     			//display the field
     			ui.setState(field); 
@@ -151,6 +147,29 @@ public class Search
     	}
     }
 
+			// added by Jan 07.10
+			
+    		//Check whether complete field is filled
+			boolean solutionFound = true; // Assume the field is full
+
+			public static boolean fieldIsFull(){
+				for (int i = 0; i < field.length; i++) {
+				for (int j = 0; j < field[i].length; j++) {
+					if (field[i][j] < 0) {
+						 
+						System.out.println("Plenty of space left");
+						return false; 
+					}
+				}
+			}
+			
+				System.out.println("Field is full");
+			
+			return true;
+
+			}
+			
+			
     
 	/**
 	 * Adds a pentomino to the position on the field (overriding current board at that position)
