@@ -211,6 +211,15 @@ public class Search
 		return true;
 	}
 
+	private static int[][] copyBoard(int[][] field){
+		int[][] s = new int[field.length][field[0].length];
+		for (int i = 0; i < s.length; i++) {
+			
+			s[i] = Arrays.copyOf(field[i], field[i].length);
+		}
+		return s;
+	}
+
 	/**
 	 * Main function. Needs to be executed to start the basic search algorithm
 	 */
