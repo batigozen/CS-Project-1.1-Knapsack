@@ -3,7 +3,9 @@
  * @version 2022.0
  */
 
- import java.util.Random;
+ import java.nio.file.FileAlreadyExistsException;
+import java.util.Arrays;
+import java.util.Random;
 
 /**
  * This class includes the methods to support the search of a solution.
@@ -13,7 +15,7 @@ public class Search
     public static final int horizontalGridSize = 5;
     public static final int verticalGridSize = 6;
     
-    public static final char[] input = { 'W', 'Y', 'I', 'T', 'Z', 'L'};
+    public static final char[] input = { 'W', 'Y', 'I', 'T', 'Z', 'L'};//,'P','X','F','V','N','U'};
     
     //Static UI class to display the board
     public static UI ui = new UI(horizontalGridSize, verticalGridSize, 50);
@@ -36,7 +38,15 @@ public class Search
             }
         }
         //Start the basic search
-        basicSearch(field);
+		int[] pentIDs = new int[input.length];
+		for (int i = 0; i < pentIDs.length; i++) {
+			pentIDs[i]=characterToID(input[i]);
+			
+		} 
+		System.out.println(Arrays.toString(pentIDs));
+        recursiveSolve(field,pentIDs,0);
+			ui.setState(field);
+		
     }
 	
 	/**
@@ -101,6 +111,7 @@ public class Search
     			//Choose a pentomino and randomly rotate/flip it
     			int pentID = characterToID(input[i]);
     			int mutation = random.nextInt(PentominoDatabase.data[pentID].length);
+
     			int[][] pieceToPlace = PentominoDatabase.data[pentID][mutation];
     		
     			//Randomly generate a position to put the pentomino on the board
@@ -130,18 +141,11 @@ public class Search
     		
     			//If there is a possibility to place the piece on the field, do it
     			if (x >= 0 && y >= 0) {
-	    			addPiece(field, pieceToPlace, pentID, x, y);
+	    			
+					addPiece(field, pieceToPlace, pentID, x, y);
 	    		} 
+				ui.setState(field);
     		}
-    		//Check whether complete field is filled
-    		//
-    		//
-    		// TODO: To be implemented
-    		//
-    		//
-    		
-
-    		
     		if (solutionFound) {
     			//display the field
     			ui.setState(field); 
@@ -151,6 +155,16 @@ public class Search
     	}
     }
 
+	public static boolean checkIfIsFull(int[][] field) {
+		for (int i = 0; i < field.length; i++) {
+			for (int j = 0; j < field[i].length; j++) {
+				if (field[i][j] == -1) {
+					return false;
+				}
+			}
+		}
+		return true; 
+	}
     
 	/**
 	 * Adds a pentomino to the position on the field (overriding current board at that position)
@@ -162,6 +176,7 @@ public class Search
 	 */
     public static void addPiece(int[][] field, int[][] piece, int pieceID, int x, int y)
     {
+	
         for(int i = 0; i < piece.length; i++) // loop over x position of pentomino
         {
             for (int j = 0; j < piece[i].length; j++) // loop over y position of pentomino
@@ -169,11 +184,76 @@ public class Search
                 if (piece[i][j] == 1)
                 {
                     // Add the ID of the pentomino to the board if the pentomino occupies this square
+
                     field[x + i][y + j] = pieceID;
+					
                 }
             }
         }
+	
+}
+
+	/**
+	 * Adds a pentomino to the position on the field (overriding current board at that position)
+	 * @param field a matrix representing the board to be fulfilled with pentominoes
+	 * @param piece a matrix representing the pentomino to be placed in the board
+	 * @param pieceID ID of the relevant pentomino
+	 * @param x x position of the pentomino
+	 * @param y y position of the pentomino
+	 */
+    public static void removePiece(int[][] field, int[][] piece, int x, int y)
+    {
+	
+        for(int i = 0; i < piece.length; i++) // loop over x position of pentomino
+        {
+            for (int j = 0; j < piece[i].length; j++) // loop over y position of pentomino
+            {
+                if (piece[i][j] == 1)
+                {
+                    // Add the ID of the pentomino to the board if the pentomino occupies this square
+
+                    field[x + i][y + j] = -1;
+					
+                }
+            }
+        
+	}
+	
     }
+	public static int[][] copyTheBoard(int[][] field){
+		int[][] testField = new int[field.length][field[0].length]; 
+		for(int i=0;i<field.length;i++){
+			for(int j=0;j<field[0].length;j++){
+				testField[i][j]=field[i][j];
+			}
+		}
+		return testField;
+		
+	}
+	// public static boolean checkOutOfBounds(int[][]field,int[][] piece,int x, int y){
+	// 	int width=field.length;
+	// 	int height=field[0].length;
+	// 	if( && piece[0].length<=height && x>=0 && y>=0){
+	// 		return true;
+	// 	}
+	// 	return false;
+	// }
+	
+	public static boolean checkForColisions(int[][] field,int[][] piece,int pieceID,int x,int y){
+			int[][] testField=copyTheBoard(field);
+		for(int i=0;i<piece.length;i++){
+			for(int j=0;j<piece[0].length;j++){
+				if(piece[i][j]==1){
+					testField[x+i][y+j]+=  (pieceID+1);
+					if(testField[x+i][y+j]!=pieceID){
+						return false;
+					}
+				}
+			}
+		}
+		return true;
+	}
+			
 
 	/**
 	 * Main function. Needs to be executed to start the basic search algorithm
@@ -182,4 +262,40 @@ public class Search
     {
         search();
     }
+	
+	
+	public static boolean recursiveSolve(int[][] field, int[] pentID,int index){
+		
+		if(checkIfIsFull(field)){
+			System.out.println(Arrays.deepToString(field));
+			return true;
+		}
+		if(index>=pentID.length){
+			return false;
+		}
+		for(int x=0;x<field.length;x++){
+			for(int y=0;y<field[0].length;y++){
+				int id=pentID[index];
+				int mutations = PentominoDatabase.data[id].length;
+				for(int mutation = 0; mutation<mutations; mutation++){
+        			int[][] shape = PentominoDatabase.data[id][mutation];
+					boolean hor = shape.length<=field.length-x ;
+					boolean ver = shape[0].length<=field[0].length-y;
+
+					if(hor&&ver && checkForColisions(field, shape, mutation, x, y) ){
+						addPiece(field, shape, id, x, y);
+						
+						if(recursiveSolve(field, pentID,index+1)){
+							return true;
+						}
+						
+						removePiece(field,shape,x,y);
+					}
+				}
+				}
+				
+			}
+			return false;
+	}
+	
 }
