@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import DataConstructor.PentominoDatabase;
-import GUI.UI;
 
 
 public abstract class ISolver {

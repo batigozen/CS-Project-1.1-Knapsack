@@ -10,11 +10,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
-
-import DataConstructor.PentominoBuilder;
 import DataConstructor.PentominoDatabase;
-import GUI.UI;
 
 /**
  * This class includes the methods to support the search of a solution.

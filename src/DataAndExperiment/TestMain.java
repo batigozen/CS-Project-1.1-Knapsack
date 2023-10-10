@@ -1,7 +1,6 @@
+package DataAndExperiment;
 import java.io.File;
-import java.io.FileWriter;
 import java.io.PrintWriter;
-import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Scanner;
 
@@ -13,7 +12,7 @@ public class TestMain {
     
 
     public static void main(String[] args) throws Exception {
-        String fileName = "C:\\Users\\abdulla\\Downloads\\Project1.1\\Project1.1\\project-1.1\\src\\PentominoExamples.csv";
+        String fileName = "src/DataAndExperiment/PentominoExamples.csv";
 
         File file = new File(fileName);
     
@@ -45,8 +44,8 @@ public class TestMain {
                     long consumedTime = System.currentTimeMillis()-time;
                     System.out.println("Solved");
 
-                    // UI ui = new UI(width, height, 50);
-                    // ui.setState(backtracking.getField());
+                    UI ui = new UI(width, height, 50);
+                    ui.setState(backtracking.getField());
                     toFile+= consumedTime+"\n";
                     out.append(toFile);
                     
@@ -61,6 +60,7 @@ public class TestMain {
               
                 
                System.out.println("+++++++++++++++++++++++++++++++++++++++++++++++++++");
+               Thread.sleep(3000);
             }
 
             out.close();
