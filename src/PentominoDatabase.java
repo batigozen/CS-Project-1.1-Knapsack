@@ -8,6 +8,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+
 /**
  * This class takes care of reading all pentominoes and their permutations from a CSV
  * Information abpout the structure of the CSV file (also included in pentomino.csv.README)

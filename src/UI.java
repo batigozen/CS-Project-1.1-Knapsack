@@ -75,7 +75,6 @@ public class UI extends JPanel
                 localGraphics2D.fill(new Rectangle2D.Double(i * size + 1, j * size + 1, size - 1, size - 1));
             }
         }
-        
     }
 
     /**
