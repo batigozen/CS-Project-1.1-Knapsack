@@ -8,9 +8,9 @@ import java.util.Set;
 
 import DataConstructor.PentominoDatabase;
 
-public class DancingLinks extends ISolver {
+public class AlgorithmX extends ISolver {
 
-    public DancingLinks(int width,int height,char[] input){
+    public AlgorithmX(int width,int height,char[] input){
         super(width, height, input);
     }
 
