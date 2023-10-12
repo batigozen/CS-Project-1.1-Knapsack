@@ -41,8 +41,8 @@ public class Main {
 		System.out.println("Please enter an integer to set the width of the field");
 		width=scanner.nextInt();
 		System.out.println("Please enter the name of the solver (choose among bad,good and best): ");
-	    
-	    solverName = scanner.nextLine(); 
+		scanner.nextLine();
+	    solverName = scanner.nextLine().toUpperCase(); 
 
 	    System.out.println("Enter a set of symbols");
 		inputStr=scanner.nextLine();	
