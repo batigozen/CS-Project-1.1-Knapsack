@@ -16,7 +16,7 @@ public class BasicSolver extends ISolver{
 
 
 	@Override
-    public boolean search(){
+    public boolean search(String solverName){
 
         emptyBoard();
 		if(isBoardEnough()){

@@ -26,7 +26,7 @@ public class Backtracking extends ISolver
 	
     
    
-    
+    boolean flage = true;
 	
 	private Map<String,Boolean> memo = new HashMap<>();
 	/**
@@ -35,8 +35,10 @@ public class Backtracking extends ISolver
     public boolean search(String solverName)
     {
         // Initialize an empty board
-        
+		outerloop:
+		while(flage){
 
+		
         emptyBoard(field);
 		if(isBoardEnough()){
 			System.out.println("Piece can't cover the board");
@@ -69,6 +71,19 @@ public class Backtracking extends ISolver
 				return false; 
 	   		}
 		}
+		Thread timerThread = new Thread(() -> {
+            try {
+                Thread.sleep(60000); // 1 minute1
+                System.out.println("Execution time exceeded 1 minute1. Stopping the program.");
+				flage = false;
+				
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        });
+
+        timerThread.start();
+	}
 		return true;
     }
 	
@@ -104,6 +119,8 @@ public class Backtracking extends ISolver
 
 
 	private boolean bestBacktracking(List<Character> input, Map <String, Boolean>memo) {
+		if(!flage)
+			return false;
 		String myField = fieldToString(field); 
 		String reversField = new StringBuilder(myField).reverse().toString();
 		int[][] flipdBoardHor = PentominoBuilder.verticalFlip(field);
@@ -155,7 +172,7 @@ public class Backtracking extends ISolver
 							String reversState =new StringBuilder(state).reverse().toString();
 							int[][] flip= PentominoBuilder.verticalFlip(field);
 							String fliped = fieldToString(flip);
-							if (bestBacktracking(input, memo)) {
+							if (bestBacktracking(input, memo) && flage) {
 								memo.put(state,true );
 								memo.put(reversState,true);
 								memo.put(fliped, true);
@@ -182,7 +199,8 @@ public class Backtracking extends ISolver
 	
 	private boolean badBacktracking(List<Character> input) {
 		
-		
+		if(!flage)
+			return false;
 		if (isBoardFull()) {
 			
 			return true;  // All pentominoes placed successfully
@@ -207,7 +225,7 @@ public class Backtracking extends ISolver
 							addPiece(field, pieceToPlace, pentID, x, y);
 							Character temp = input.remove(0);
 							
-							if (badBacktracking(input)) {
+							if (badBacktracking(input)&&flage) {
 								
 								return true;
 							}
@@ -362,6 +380,10 @@ public class Backtracking extends ISolver
 	
 
     }
+
+	
+
+	
 
 	
 

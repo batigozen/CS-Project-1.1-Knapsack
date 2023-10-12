@@ -14,7 +14,7 @@ import java.awt.geom.Rectangle2D;
  */
 public class UI extends JPanel
 {
-    private JFrame window;
+    public JFrame window;
     private int[][] state;
     private int size;
 
@@ -51,6 +51,8 @@ public class UI extends JPanel
      */
     public void paintComponent(Graphics g)
     {
+        if(this.state == null)
+            return;
         Graphics2D localGraphics2D = (Graphics2D) g;
 
         localGraphics2D.setColor(Color.LIGHT_GRAY);
@@ -108,6 +110,8 @@ public class UI extends JPanel
      */
     public void setState(int[][] _state)
     {
+        if(_state == null)
+            return;
         for (int i = 0; i < state.length; i++)
         {
             for (int j = 0; j < state[i].length; j++)
@@ -118,5 +122,10 @@ public class UI extends JPanel
 
         //Tells the system a frame update is required
         repaint();
+    }
+
+
+    public JFrame getWindow() {
+        return window;
     }
 }
