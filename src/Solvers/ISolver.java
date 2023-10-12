@@ -47,6 +47,15 @@ public abstract class ISolver {
 		return s;
 	}
 
+	protected int[][] copyBoard(int [][] field){
+		int[][] s = new int[WIDTH][field[0].length];
+		for (int i = 0; i < s.length; i++) {
+			
+			s[i] = Arrays.copyOf(field[i], HEIGHT);
+		}
+		return s;
+	}
+
     /**
 	 * Get as INPUT the character representation of a pentomino and translate it into its corresponding numerical value (ID)
 	 * @param character a character representating a pentomino
@@ -149,8 +158,22 @@ public abstract class ISolver {
 		}
 		return true;
 	}
+	protected boolean isBoardFull(int[][] field) {
+		
+		for (int i = 0; i < WIDTH; i++) {
+			for (int j = 0; j < HEIGHT; j++) {
+				if(field[i][j]==-1)
+					return false;
+			}
+		}
+		return true;
+	}
 
     protected boolean isPlaceable(int[][] piece, int pieceID, int x, int y) {
+		boolean hor = piece.length <= field.length - x;
+		boolean ver = piece[0].length <= field[0].length - y;
+		if(!hor||!ver)
+			return false;
 		int [][] copyField = copyBoard();
 		
 		for(int i = 0; i < piece.length; i++) // loop over x position of pentomino
@@ -182,7 +205,7 @@ public abstract class ISolver {
 	}
 
 
-	abstract public boolean search();
+	abstract public boolean search(String solverName);
 
 	public int[][][] getMutations(int pentID) {
 		return PentominoDatabase.data[pentID];
