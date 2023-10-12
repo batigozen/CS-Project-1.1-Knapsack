@@ -10,6 +10,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import DataConstructor.PentominoBuilder;
 import DataConstructor.PentominoDatabase;
 
 /**
@@ -19,7 +21,7 @@ public class Backtracking extends ISolver
 {
     public Backtracking(int WIDTH, int HEIGHT, char[] INPUT) {
 		super(WIDTH, HEIGHT, INPUT);
-		//TODO Auto-generated constructor stub
+
 	}
 	
     
@@ -30,14 +32,16 @@ public class Backtracking extends ISolver
 	/**
 	 * Helper function which starts a basic search algorithm
 	 */
-    public boolean search()
+    public boolean search(String solverName)
     {
         // Initialize an empty board
         
 
         emptyBoard(field);
 		if(isBoardEnough()){
-			System.out.println("Board is too small");
+			System.out.println("Piece can't cover the board");
+			
+			
 			return false;
 		}
         // Start the basic search
@@ -47,9 +51,25 @@ public class Backtracking extends ISolver
 			inp.add(INPUT[i]);
 		}
 		
-		return backtracking(inp,memo);
-			
-		
+		if(solverName.equalsIgnoreCase("bad")){
+			if(!badBacktracking(inp)){
+				System.out.println("not solvable");
+				return false; 
+	   		}
+		}
+		else if(solverName.equalsIgnoreCase("good")){
+			if(!goodBacktracking(inp,memo)){
+				System.out.println("not solvable");
+				return false; 
+	   		}
+		}
+		else {
+			if (!bestBacktracking(inp,memo)){
+				System.out.println("not solvable");
+				return false; 
+	   		}
+		}
+		return true;
     }
 	
 
@@ -83,16 +103,91 @@ public class Backtracking extends ISolver
 
 
 
-	private boolean backtracking(List<Character> input, Map <String, Boolean>memo) {
+	private boolean bestBacktracking(List<Character> input, Map <String, Boolean>memo) {
 		String myField = fieldToString(field); 
+		String reversField = new StringBuilder(myField).reverse().toString();
+		int[][] flipdBoardHor = PentominoBuilder.verticalFlip(field);
+		String flipedStateHor = fieldToString(flipdBoardHor);
+		int[][] flipdBoardVer = PentominoBuilder.verticalFlip(field);
+		String flipedStateVer = fieldToString(flipdBoardVer);
 		
 		if(memo.containsKey(myField))
 			return memo.get(myField);
+		if(memo.containsKey(flipedStateHor))
+			return memo.get(flipedStateHor);
+		if(memo.containsKey(flipedStateVer))
+			return memo.get(flipedStateVer);
+		if(memo.containsKey(reversField))
+			return memo.get(reversField);
 		if (isBoardFull()&&input.isEmpty()) {
+			memo.put(myField, true);
+			memo.put(reversField, true);
+			memo.put(flipedStateHor, true);
+			memo.put(flipedStateVer, true);
 			return true;  // All pentominoes placed successfully
 		}
-		if(!isFloodFill(field))
+		if(!isFloodFill(field)){
+			memo.put(myField,false);
+			memo.put(reversField, false);
+			memo.put(flipedStateHor, false);
+			memo.put(flipedStateVer, false);
 			return false;
+		}
+		
+		for (int x = 0; x < WIDTH; x++) {
+			
+			for (int y = 0; y < HEIGHT; y++) {
+					
+					int pentID = characterToID(input.get(0));
+					
+					int mutations = PentominoDatabase.data[pentID].length;
+					
+					for (int mutation = 0; mutation < mutations; mutation++) {
+						int[][] pieceToPlace = PentominoDatabase.data[pentID][mutation];
+						boolean hor = pieceToPlace.length <= field.length - x;
+						boolean ver = pieceToPlace[0].length <= field[0].length - y;
+	
+						if (hor && ver && isPlaceable(pieceToPlace, pentID, x, y)) {
+							addPiece(field, pieceToPlace, pentID, x, y);
+							Character temp = input.remove(0);
+							String state = fieldToString(field);
+							
+							String reversState =new StringBuilder(state).reverse().toString();
+							int[][] flip= PentominoBuilder.verticalFlip(field);
+							String fliped = fieldToString(flip);
+							if (bestBacktracking(input, memo)) {
+								memo.put(state,true );
+								memo.put(reversState,true);
+								memo.put(fliped, true);
+
+								return true;
+							}
+
+							input.add(0,temp);
+							removePiece(field,pieceToPlace, pentID,x,y);
+							
+						}
+						
+				}
+			}
+		}
+		memo.put(myField,false);
+		memo.put(reversField,false);
+		memo.put(flipedStateHor , false);
+		memo.put(flipedStateVer , false);
+		return false;  // No solution found
+	}
+
+	
+	
+	private boolean badBacktracking(List<Character> input) {
+		
+		
+		if (isBoardFull()) {
+			
+			return true;  // All pentominoes placed successfully
+		}
+		
 		
 		
 		for (int x = 0; x < WIDTH; x++) {
@@ -110,38 +205,95 @@ public class Backtracking extends ISolver
 	
 						if (hor && ver && isPlaceable(pieceToPlace, pentID, x, y)) {
 							addPiece(field, pieceToPlace, pentID, x, y);
+							Character temp = input.remove(0);
+							
+							if (badBacktracking(input)) {
+								
+								return true;
+							}
 
-							// ui.setState(field);
+							input.add(0,temp);
+							removePiece(field,pieceToPlace, pentID,x,y);
+							
+						}
+						
+				}
+			}
+		}
+		
+		return false;  // No solution found
+	}
+
+	
+	private boolean goodBacktracking(List<Character> input, Map <String, Boolean>memo) {
+		String myField = fieldToString(field); 
+		String reversField = new StringBuilder(myField).reverse().toString();
+		int[][] flipdBoardHor = PentominoBuilder.verticalFlip(field);
+		String flipedStateHor = fieldToString(flipdBoardHor);
+		int[][] flipdBoardVer = PentominoBuilder.verticalFlip(field);
+		String flipedStateVer = fieldToString(flipdBoardVer);
+		
+		if(memo.containsKey(myField))
+			return memo.get(myField);
+		if(memo.containsKey(flipedStateHor))
+			return memo.get(flipedStateHor);
+		if(memo.containsKey(flipedStateVer))
+			return memo.get(flipedStateVer);
+		if(memo.containsKey(reversField))
+			return memo.get(reversField);
+		if (isBoardFull()&&input.isEmpty()) {
+			memo.put(myField, true);
+			memo.put(reversField, true);
+			memo.put(flipedStateHor, true);
+			memo.put(flipedStateVer, true);
+			return true;  // All pentominoes placed successfully
+		}
+		
+		
+		for (int x = 0; x < WIDTH; x++) {
+			
+			for (int y = 0; y < HEIGHT; y++) {
+					
+					int pentID = characterToID(input.get(0));
+					
+					int mutations = PentominoDatabase.data[pentID].length;
+					
+					for (int mutation = 0; mutation < mutations; mutation++) {
+						int[][] pieceToPlace = PentominoDatabase.data[pentID][mutation];
+						boolean hor = pieceToPlace.length <= field.length - x;
+						boolean ver = pieceToPlace[0].length <= field[0].length - y;
+	
+						if (hor && ver && isPlaceable(pieceToPlace, pentID, x, y)) {
+							addPiece(field, pieceToPlace, pentID, x, y);
 							Character temp = input.remove(0);
 							String state = fieldToString(field);
 							
 							String reversState =new StringBuilder(state).reverse().toString();
-							
-							if (backtracking(input, memo)) {
+							int[][] flip= PentominoBuilder.verticalFlip(field);
+							String fliped = fieldToString(flip);
+							if (goodBacktracking(input, memo)) {
 								memo.put(state,true );
 								memo.put(reversState,true);
-								
+								memo.put(fliped, true);
 
 								return true;
 							}
 
 							input.add(0,temp);
 							removePiece(field,pieceToPlace, pentID,x,y);
+							
 						}
 						
 				}
 			}
 		}
-		String state = fieldToString(field);
-		String reversState =new StringBuilder(state).reverse().toString();
-							
-		memo.put(state,false);
-		memo.put(reversState,false);
-		return memo.get(state);  // No solution found
+		memo.put(myField,false);
+		memo.put(reversField,false);
+		memo.put(flipedStateHor , false);
+		memo.put(flipedStateVer , false);
+		return false;  // No solution found
 	}
 
-	
-	
 	
 	
 	
@@ -213,16 +365,5 @@ public class Backtracking extends ISolver
 
 	
 
-	private int[][] copyBoard(int[][] field){
-		int[][] s = new int[field.length][field[0].length];
-		for (int i = 0; i < s.length; i++) {
-			
-			s[i] = Arrays.copyOf(field[i], field[i].length);
-		}
-		
-		
-		return s;
-	}
-	
 }
 
