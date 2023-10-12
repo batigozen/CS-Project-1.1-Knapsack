@@ -27,7 +27,7 @@ public class AlgorithmX extends ISolver {
         return field;
     }
     @Override
-    public boolean search() {
+    public boolean search(String solverName) {
        int[][] matrix = allPentominoMatrix();
         
         int[] results = new int[WIDTH*HEIGHT];
@@ -302,28 +302,6 @@ public class AlgorithmX extends ISolver {
         }
         return matrix;
 }
-
-    public static void main(String[] args) {
-        AlgorithmX d =    new AlgorithmX(12,5, new char[] {'T','W','Z','L','I','Y','X','U','V','P','N','F'});//,'X','U','V','P','N','F'});
-        // int[][] allP = d.allPentominoMatrix();
-        
-        // long time = System.currentTimeMillis();
-        // int [][] rows = d.allPentominoMatrix();
-        // System.out.println(System.currentTimeMillis()-time);
-        // System.out.println(Arrays.deepToString(allP));
-        // System.out.println(Arrays.deepToString(d.getsolution()));
-        // System.out.println(Arrays.toString(allP[allP.length-1]));
-        System.out.println(d.search());
-
-        // int[][] mat = {{1,2,3,4,5,6},{},{1,2,3,4,5,6},{1,2,3,4,5,6}};
-        // System.out.println("mat[0][1] ="+ mat[0][1]);
-        // System.out.println("mat[0][2] ="+ mat[0][2]);
-        // System.out.println("mat[0][3] ="+ mat[0][3]);
-        // System.out.println("mat[0][4] ="+ mat[0][4]);
-        // int[] w = mat[0];
-        // System.out.println(Arrays.toString(w));
-        
-    }
 
     
 

@@ -83,10 +83,11 @@ public class TestMain {
               
                 
                System.out.println("+++++++++++++++++++++++++++++++++++++++++++++++++++");
-               Thread.sleep(3000);
+               
             }
 
             out.close();
+            out2.close();
        
     }
 }

@@ -1,6 +1,9 @@
 
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 
@@ -45,7 +48,7 @@ public class Main {
 	    solverName = scanner.nextLine().toUpperCase(); 
 
 	    System.out.println("Enter a set of symbols");
-		inputStr=scanner.nextLine();	
+		inputStr=scanner.nextLine().toUpperCase();	
 			if(inputStr.length()*5!=height * width){
 				System.out.println("Boards Dimensions are not compatible with the pieces");
 			}
@@ -58,7 +61,7 @@ public class Main {
 		
 			
 		}
-
+			
 			char[] input = inputStr.toCharArray();
             ISolver solver = new Backtracking(width, height, input);
 			long time = System.currentTimeMillis();
