@@ -28,24 +28,12 @@ public class AlgorithmX extends ISolver {
     }
     @Override
     public boolean search(String solverName) {
-       int[][] matrix = allPentominoMatrix();
+       
         
         int[] results = new int[WIDTH*HEIGHT];
         Arrays.fill(results, -1);
-        if(algorithmX(matrix,results,0)){
-           
-                // for (int[] is : solution) {
-                    System.out.println(Arrays.toString(results));
-                // }
-            // int index = 1;
-            // for (int i = 0; i < field.length; i++) {
-            //     for (int j = 0; j < field.length; j++) {
-                    
-            //     }
-            // }
-            // UI ui = new UI(HEIGHT, WIDTH, 50);
-                return true;
-        }
+        
+        
         return false;
     }
 
@@ -267,23 +255,41 @@ public class AlgorithmX extends ISolver {
 
         for (int id=0; id<pentIDs.length; id++) {
             
-
-            int mutations = PentominoDatabase.data[pentIDs[id]].length; 
+            int mutations =  PentominoDatabase.data[pentIDs[id]].length;
             for (int mutation = 0; mutation < mutations; mutation++) {
+                
+            
                 int[][] piece = PentominoDatabase.data[pentIDs[id]][mutation];
+                
                 for (int y = 0; y < HEIGHT; y++) {
                     for (int x = 0; x < WIDTH; x++) {
                         emptyBoard();
                         if(isPlaceable(piece, id, x, y)){
-                            addPiece( piece, id, x, y);
-                            int [] row = new int[(HEIGHT*WIDTH)];
+                            addPiece(piece, id, x, y);
+                            int [] row = new int[(HEIGHT*WIDTH)+pentIDs.length];
                             int index = 0;
+
+                            for (int i = pentIDs.length - 1; i >= 0; i--) {
+
+                                if(id == i)
+                                    row[i] = 1;
+                                else 
+                                    row[i] = 0;
+                                index++;
+                            }
                             for (int i = 0; i < field.length; i++) {
                                 for (int j = 0; j < field[0].length; j++) {
-                                    row[index] = field[i][j];
+
+                                    if(field[i][j] != -1)
+                                    row[index] = 1;
+                                    else
+                                        row[index] = 0;
                                     index++;
                                 }
                             }
+                            
+                            
+
                             rows.add(row);
                             
                             // System.out.println(Arrays.toString(row));
@@ -292,16 +298,17 @@ public class AlgorithmX extends ISolver {
                 }
             }
         }
-       
-        
-       
     }
-     int[][] matrix = new int[rows.size()][];
+        int[][] matrix = new int[rows.size()][];
         for (int i = 0; i < matrix.length; i++) {
             matrix[i] = rows.get(i);
         }
-        return matrix;
-}
+        
+       return matrix;
+    }
+   
+        
+
 
     
 
@@ -344,7 +351,12 @@ public class AlgorithmX extends ISolver {
         return addedRows;
     }
 
+    public static void main(String[] args) {
+        
+    }
 }
+
+
 
 
 

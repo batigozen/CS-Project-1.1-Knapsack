@@ -8,10 +8,11 @@ import DataConstructor.PentominoDatabase;
  * An abstract base class that serves as a template for implementing various pentomino puzzle solvers.
  */
 public abstract class ISolver {
-    final int WIDTH,HEIGHT;
+    final int WIDTH;
+    final int HEIGHT;
     final char[] INPUT;
     
-    int[][] field;
+    protected int[][] field;
     Map<Character,Integer> map;
 	int[] pentIDs;
 
@@ -204,6 +205,10 @@ public abstract class ISolver {
  	*/
     protected boolean isPlaceable(int[][] piece, int pieceID, int x, int y) {
 		// Create a copy of the board to simulate placing the piece.
+		boolean hor = piece.length <= field.length - x;
+		boolean ver = piece[0].length <= field[0].length - y;
+		if(!hor||!ver)
+			return false;
 		int [][] copyField = copyBoard();
 		for(int i = 0; i < piece.length; i++) // loop over x position of pentomino
         {
