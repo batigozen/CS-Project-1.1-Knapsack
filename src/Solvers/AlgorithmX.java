@@ -110,7 +110,7 @@ public class AlgorithmX extends ISolver {
     
     private int[][] coverColumn(int[][] matrix, int colIndex) {
         int[][] copyBoard = new int[matrix.length][matrix[0].length];
-        copyBoard= copyBoard(matrix);
+        copyBoard= copyBoard();
         for (int i = 0; i < copyBoard.length; i++) {
             if (copyBoard[i][colIndex] != -1) {
                 for (int j = 0; j < copyBoard[i].length; j++) {
@@ -138,7 +138,7 @@ public class AlgorithmX extends ISolver {
     
     private int[][] removePermutaion(int id, int[][] removedDublicates) {
 
-        int[][] newBoard = copyBoard(removedDublicates);
+        int[][] newBoard = copyBoard();
         for (int i = 0; i < newBoard.length; i++) {
             for (int j = 0; j < newBoard[0].length; j++) {
                 if(newBoard[i][j]==id){
@@ -154,7 +154,7 @@ public class AlgorithmX extends ISolver {
     private int[][] removeDuplicate(int j, int[][] matrix){
         
         int up=j,down=j;
-        int[][] newMat = copyBoard(matrix);
+        int[][] newMat = copyBoard();
         while(true){
 
             if(!(up<0)){
