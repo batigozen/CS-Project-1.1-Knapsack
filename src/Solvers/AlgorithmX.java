@@ -277,12 +277,12 @@ public class AlgorithmX extends ISolver {
                                     row[i] = 0;
                                 index++;
                             }
-                            
+
                             for (int i = 0; i < field.length; i++) {
                                 for (int j = 0; j < field[0].length; j++) {
 
                                     if(field[i][j] != -1)
-                                    row[index] = 1;
+                                        row[index] = 1;
                                     else
                                         row[index] = 0;
                                     index++;
