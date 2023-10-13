@@ -32,7 +32,7 @@ public class DLXSolver extends ISolver {
      * @param HEIGHT The height of the problem matrix.
      * @param INPUT  The input data for the problem.
      */
-    protected DLXSolver(int WIDTH, int HEIGHT, char[] INPUT) {
+    public DLXSolver(int WIDTH, int HEIGHT, char[] INPUT) {
         super(WIDTH, HEIGHT, INPUT);
         algoX = new AlgorithmX(WIDTH, HEIGHT, INPUT);
         matrix = algoX.allPentominoMatrix();
@@ -80,7 +80,6 @@ public class DLXSolver extends ISolver {
                     if (prevNode == null) {
                         prevNode = node;
                     }
-                    System.out.println(header.up);
                     header.up.linkVertically(node);
                     prevNode.linkHorizontally(node);
                 }
@@ -132,9 +131,9 @@ public class DLXSolver extends ISolver {
      * @param row The row to convert.
      */
     private void rowToField(int[] row) {
-        int index = 12;
+        int index = getINPUT().length;
         int id = 0;
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < getINPUT().length; i++) {
             if (row[i] == 1)
                 id = i;
         }

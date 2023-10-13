@@ -11,10 +11,10 @@ import GUI.UI;
 
 public class AlgorithmX extends ISolver {
     ArrayList<int[]> solution = new ArrayList<>();
-    UI ui;
+  
     public AlgorithmX(int width,int height,char[] input){
         super(width, height, input);
-        ui = new UI(height, width, 50);
+       
     }
 
     int[][] toField(int[] row){
@@ -67,7 +67,7 @@ public class AlgorithmX extends ISolver {
         if (col >= results.length) {
             return true; //if the result board is full then you find a solution
         }
-        ui.setState(toField(results));
+       
         for (int i = 0; i < matrix.length; i++) {
             if(matrix[i][col] !=-1){
                 if(canAdd(matrix[i], results)){
@@ -269,7 +269,7 @@ public class AlgorithmX extends ISolver {
                             int [] row = new int[(HEIGHT*WIDTH)+pentIDs.length];
                             int index = 0;
 
-                            for (int i = pentIDs.length - 1; i >= 0; i--) {
+                            for (int i = 0; i <pentIDs.length; i++) {
 
                                 if(id == i)
                                     row[i] = 1;
@@ -277,6 +277,7 @@ public class AlgorithmX extends ISolver {
                                     row[i] = 0;
                                 index++;
                             }
+                            
                             for (int i = 0; i < field.length; i++) {
                                 for (int j = 0; j < field[0].length; j++) {
 
