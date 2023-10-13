@@ -16,6 +16,7 @@ import java.util.Set;
 import GUI.UI;
 import Solvers.Backtracking;
 import Solvers.ISolver;
+import Solvers.DLX.DLXSolver;
 
 public class Main {
 
@@ -60,7 +61,7 @@ public class Main {
             height = scanner.nextInt();
             System.out.println("Please enter an integer to set the width of the field");
             width = scanner.nextInt();
-            System.out.println("Please enter the name of the solver choose among bad, good, and best for backtracking or use DLX for dancong links: ");
+            System.out.println("Please enter the name of the solver choose among bad, good, and best for backtracking or use DLX for dancing links: ");
             scanner.nextLine();
             solverName = scanner.nextLine().toUpperCase();
 
@@ -78,7 +79,7 @@ public class Main {
         char[] input = inputStr.toCharArray();
 
         if (solverName.equalsIgnoreCase("DLX")) {
-            ISolver solver = new Backtracking(width, height, input);
+            ISolver solver = new DLXSolver(width, height, input);
             long time = System.currentTimeMillis();
             solver.search(solverName);
             System.out.println(System.currentTimeMillis() - time);
