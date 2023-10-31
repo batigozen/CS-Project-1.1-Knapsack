@@ -14,7 +14,22 @@ public class Board {
 
     }
 
-    protected void clearRow() {
+    protected void clearRow(int height, int width,int[][] field) {
+        for(int y = 0; y < height; y++ ){
+            boolean fullLine = true;
+            outerloop:
+            for( int x = 0; x < width; x++ ){
+                if(field[x][y] != -1){
+                    fullLine = false;
+                    break outerloop;
+                }
+            }
+            if(fullLine){
+            for( int x = 0; x < width; x++ ){
+                field[x][y] = -1;
+            }
+        }
+        }
 
     }
 
