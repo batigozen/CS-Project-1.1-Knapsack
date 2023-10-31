@@ -6,7 +6,7 @@ public class Board {
     private Piece nextPiece = new Piece();
 
     // Methods
-    public void Board(int width, int height) {
+    public Board(int width, int height) {
 
     }
 
