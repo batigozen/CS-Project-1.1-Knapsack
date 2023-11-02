@@ -4,8 +4,8 @@ public class Board {
     private int width;
     private int height;
     private int[][] field = new int[width][height]; // Change the size of it
-    private Piece currentPiece = new Piece();
-    private Piece nextPiece = new Piece();
+    private Piece currentPiece;
+    private Piece nextPiece;
 
     // Methods
     public Board(int width, int height) {
@@ -123,8 +123,6 @@ public class Board {
         if (isPlaceable(currentPiece, newCoordinate)) {
             removePiece(currentPiece);
             addPiece(currentPiece, newCoordinate);
-        } else {
-            break;
         }
     }
 
@@ -135,8 +133,6 @@ public class Board {
         if (isPlaceable(currentPiece, newCoordinate)) {
             removePiece(currentPiece);
             addPiece(currentPiece, newCoordinate);
-        } else {
-            break;
         }
     }
 
@@ -147,9 +143,9 @@ public class Board {
         if (isPlaceable(currentPiece, newCoordinate)) {
             removePiece(currentPiece);
             addPiece(currentPiece, newCoordinate);
-        } else {
-            break;
+            moveDown();
         }
+        return;
     }
 
     public void rotate() {
