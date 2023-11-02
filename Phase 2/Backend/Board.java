@@ -27,7 +27,8 @@ public class Board {
     protected void clearRow(int height, int width, int[][] field) {
         for (int y = 0; y < height; y++) {
             boolean fullLine = true;
-            outerloop: for (int x = 0; x < width; x++) {
+            outerloop: 
+            for (int x = 0; x < width; x++) {
                 if (field[x][y] != -1) {
                     fullLine = false;
                     break outerloop;
@@ -155,9 +156,27 @@ public class Board {
     }
 
     public void rotate() {
-
+        Piece coPiece = currentPiece.copy();
+        int[][] rotated = rotate(coPiece.getShape());
+        coPiece.setShape(rotated);
+        if(isPlaceable(coPiece, coPiece.getCoordinate())){
+            removePiece(currentPiece);
+            addPiece(coPiece,coPiece.getCoordinate());
+        }
     }
 
-    
+    public static int[][] rotate(int[][] matrix) {
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+        int[][] rotatedMatrix = new int[cols][rows];
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                rotatedMatrix[j][rows - 1 - i] = matrix[i][j];
+            }
+        }
+
+        return rotatedMatrix;
+    }
 
 }
