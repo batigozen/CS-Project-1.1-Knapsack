@@ -12,10 +12,16 @@ public class Board {
         this.width = width;
         this.height = height;
         this.field = new int[height][width];
+        emptyBoard();
+        
     }
 
     private void emptyBoard() {
-
+        for (int i = 0; i < field.length; i++) {
+            for (int j = 0; j < field[0].length; j++) {
+                field[i][j] = -1;
+            }
+        }
     }
 
     protected void clearRow(int height, int width, int[][] field) {
@@ -151,5 +157,7 @@ public class Board {
     public void rotate() {
 
     }
+
+    
 
 }
