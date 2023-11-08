@@ -1,3 +1,4 @@
+package GUI;
 /**
  * @author Department of Data Science and Knowledge Engineering (DKE)
  * @version 2022.0
@@ -13,7 +14,7 @@ import java.awt.geom.Rectangle2D;
  */
 public class UI extends JPanel
 {
-    private JFrame window;
+    public JFrame window;
     private int[][] state;
     private int size;
 
@@ -50,6 +51,8 @@ public class UI extends JPanel
      */
     public void paintComponent(Graphics g)
     {
+        if(this.state == null)
+            return;
         Graphics2D localGraphics2D = (Graphics2D) g;
 
         localGraphics2D.setColor(Color.LIGHT_GRAY);
@@ -75,6 +78,7 @@ public class UI extends JPanel
                 localGraphics2D.fill(new Rectangle2D.Double(i * size + 1, j * size + 1, size - 1, size - 1));
             }
         }
+        
     }
 
     /**
@@ -96,6 +100,7 @@ public class UI extends JPanel
         else if(i==9) {return new Color(0, 0, 100);}
         else if(i==10) {return new Color(100, 0,0);}
         else if(i==11) {return new Color(0, 100, 0);}
+        else if(i==20) {return Color.PINK;}
         else {return Color.LIGHT_GRAY;}
     }
 
@@ -105,6 +110,8 @@ public class UI extends JPanel
      */
     public void setState(int[][] _state)
     {
+        if(_state == null)
+            return;
         for (int i = 0; i < state.length; i++)
         {
             for (int j = 0; j < state[i].length; j++)
@@ -115,5 +122,10 @@ public class UI extends JPanel
 
         //Tells the system a frame update is required
         repaint();
+    }
+
+
+    public JFrame getWindow() {
+        return window;
     }
 }

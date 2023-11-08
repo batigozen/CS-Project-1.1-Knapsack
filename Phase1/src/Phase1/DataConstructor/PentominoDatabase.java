@@ -1,3 +1,4 @@
+package DataConstructor;
 /**
  * @author Department of Data Science and Knowledge Engineering (DKE)
  * @version 2022.0
@@ -7,7 +8,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
-
 
 /**
  * This class takes care of reading all pentominoes and their permutations from a CSV

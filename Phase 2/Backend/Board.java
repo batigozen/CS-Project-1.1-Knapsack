@@ -17,7 +17,6 @@ public class Board {
         
     }
 
-
     private void emptyBoard() {
         for (int i = 0; i < field.length; i++) {
             for (int j = 0; j < field[0].length; j++) {
@@ -25,8 +24,6 @@ public class Board {
             }
         }
     }
-
-
 
     protected void clearRow(int height, int width, int[][] field) {
         for (int y = 0; y < height; y++) {
@@ -194,7 +191,16 @@ private int fullLine(){
         }
     }
 
-  
+    protected int[][] copyField() {
+        int[][] copyField = new int[field.length][field[0].length];
+        for (int i = 0; i < field.length; i++) {
+            for (int j = 0; j < field[0].length; j++) {
+                copyField[i][j] = field[i][j];
+            }
+        }
+        return copyField;
+
+    }
 
     public void moveRight() {
         int x = (currentPiece.getCoordinate().x) + 1;
