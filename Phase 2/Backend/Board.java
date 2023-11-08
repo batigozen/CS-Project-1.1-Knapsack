@@ -62,7 +62,7 @@ public class Board {
             copyField[0][j]=-1;
         } 
         
-    }
+    } 
     public void runNaiveGravity(){
         for(int i = 0;i<height;i++){
             niveGravity(i);
@@ -200,5 +200,49 @@ public class Board {
 
         return rotatedMatrix;
     }
+
+    
+
+    public int getWidth() {
+        return width;
+    }
+
+    public void setWidth(int width) {
+        this.width = width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public void setHeight(int height) {
+        this.height = height;
+    }
+
+    public int[][] getField() {
+        return field;
+    }
+
+    public void setField(int[][] field) {
+        this.field = field;
+    }
+
+    public Piece getCurrentPiece() {
+        return currentPiece;
+    }
+
+    public void setCurrentPiece(Piece currentPiece) {
+        this.currentPiece = currentPiece;
+    }
+
+    public Piece getNextPiece() {
+        return nextPiece;
+    }
+
+    public void setNextPiece(Piece nextPiece) {
+        this.nextPiece = nextPiece;
+    }
+
+    
 
 }
