@@ -13,18 +13,22 @@ public Piece(int[][] shape, int id, char name, Coordinate coordinate) {
 }
 
 public Piece(Piece piece){
-    this.shape=piece.shape;
+    this.shape=new int[piece.shape.length][piece.shape[0].length];
+    for (int i = 0; i < shape.length; i++) {
+        for (int j = 0; j < shape[0].length; j++) {
+            this.shape[i][j] = piece.shape[i][j];
+        }
+    }
     this.id=piece.id;
     this.name=piece.name;
-    this.coordinate=piece.coordinate;
+    this.coordinate=new Coordinate(piece.coordinate.x,piece.coordinate.y);
 
 
 }
 
 
 public Piece copy(){
-    // TODO yada complete this method
-    return null;
+    return new Piece(this);
 }
 
 public int[][] getShape() {
