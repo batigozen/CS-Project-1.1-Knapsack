@@ -6,6 +6,7 @@ public class Board {
     private int[][] field = new int[width][height]; // Change the size of it
     private Piece currentPiece;
     private Piece nextPiece;
+    
 
     // Methods
     public Board(int width, int height) {
@@ -36,6 +37,7 @@ public class Board {
             }
             if (fullLine) {
                 for (int x = 0; x < width; x++) {
+                    for(int z=0;z<width;z--)
                     field[x][y] = -1;
                 }
             }
@@ -43,7 +45,84 @@ public class Board {
 
     }
 
-    private void niveGravity(int index){
+    
+   
+        // public int[][] checkAndMoveCompletedLines(int[][] field) {
+        //     int startLine = -1; 
+        //     int numberOfCompletedLines = 0;
+    
+        //     for (int y = height - 1; y >= 0; y--) {
+        //         boolean lineCompleted = true;
+        //         for (int x = 0; x < width; x++) {
+        //             if (field[x][y] == -1) {
+        //                 lineCompleted = false;
+        //                 break;
+        //             }
+        //         }
+    
+        //         if (lineCompleted) {
+        //             if (startLine == -1) {
+        //                 startLine = y;
+        //             }
+        //             numberOfCompletedLines++;
+        //         } 
+        //         else if (startLine != -1) {
+                    
+        //             for (int i = startLine; i > y + 1; i--) {
+        //                 for (int x = 0; x < width; x++) {
+        //                     field[x][i] = field[x][i - numberOfCompletedLines];
+        //                 }
+        //             }
+                    
+        //             for (int i = 0; i < numberOfCompletedLines; i++) {
+        //                 for (int x = 0; x < width; x++) {
+        //                     field[x][i] = -1;
+        //                 }
+        //             }
+        //             startLine = -1;
+        //         }
+        //     }
+        //     return field;
+        // }
+    
+
+
+
+private int fullLine(){
+    int i;
+    boolean answ;
+    for(i=field.length;i>=0;i--){
+        answ=true;
+        for(int j=0;j<field[0].length;j++){
+            if(field[i][j]==-1){
+                answ=false;
+                break;
+            }
+        }
+        if(answ){
+            return i;
+        }
+    }
+    return -1;
+    
+}
+
+
+    
+    
+
+    // make the piece go down until colision
+    private void gravity() {
+        int x =  currentPiece.getCoordinate().x;
+        int y = currentPiece.getCoordinate().y;
+        while(true){
+            y++;
+            Coordinate newCoordinate = new Coordinate(x,y);
+            if(isPlaceable(currentPiece,newCoordinate)){
+                removePiece(currentPiece);
+                addPiece(currentPiece,newCoordinate);
+            }else{break;}
+        } 
 
         int[][] copyField = new int[field.length][field[0].length];
 
@@ -201,48 +280,100 @@ public class Board {
         return rotatedMatrix;
     }
 
+public static int[][] checkAndMoveCompletedLines(int[][] field) {
+            int startLine = -1; 
+            int numberOfCompletedLines = 0;
+        int height = field.length;
+        int width = field[0].length;
+            for (int y = height - 1; y >= 0; y--) {
+                boolean lineCompleted = true;
+                for (int x = 0; x < width; x++) {
+                    if (field[x][y] == -1) {
+                        lineCompleted = false;
+                        break;
+                    }
+                }
     
+                if (lineCompleted) {
+                    if (startLine == -1) {
+                        startLine = y;
+                    }
+                    numberOfCompletedLines++;
+                } 
+                else if (startLine != -1) {
+                    
+                    for (int i = startLine; i > y + 1; i--) {
+                        for (int x = 0; x < width; x++) {
+                            field[x][i] = field[x][i - numberOfCompletedLines];
+                        }
+                    }
+                    
+                    for (int i = 0; i < numberOfCompletedLines; i++) {
+                        for (int x = 0; x < width; x++) {
+                            field[x][i] = -1;
+                        }
+                    }
+                    startLine = -1;
+                }
+            }
+            return field;
+        }
 
-    public int getWidth() {
-        return width;
-    }
 
-    public void setWidth(int width) {
-        this.width = width;
-    }
 
-    public int getHeight() {
-        return height;
-    }
 
-    public void setHeight(int height) {
-        this.height = height;
-    }
-
-    public int[][] getField() {
-        return field;
-    }
-
-    public void setField(int[][] field) {
-        this.field = field;
-    }
-
-    public Piece getCurrentPiece() {
-        return currentPiece;
-    }
-
-    public void setCurrentPiece(Piece currentPiece) {
-        this.currentPiece = currentPiece;
-    }
-
-    public Piece getNextPiece() {
-        return nextPiece;
-    }
-
-    public void setNextPiece(Piece nextPiece) {
-        this.nextPiece = nextPiece;
-    }
 
     
+    public static int[][] findAndMove(int[][] field, int index){
 
+        int[][] copyField = new int[field.length][field[0].length];
+
+        for (int i = 0; i < field[0].length; i++) {
+            for (int j = 0; j < field.length; j++) {
+                copyField[i][j] = field[i][j];
+            }
+        }
+
+        for(int i=index-1;i>=0;i--){
+            for(int j=0;j<copyField[0].length;j++){
+                copyField[i+1][j]=copyField[i][j];
+            }
+        }
+        for(int j=0;j<copyField[0].length;j++){
+            copyField[0][j]=-1;
+        } 
+        return copyField;
+    }
+
+
+
+  protected int[][] copyField() {
+        int[][] copyField = new int[field.length][field[0].length];
+        for (int i = 0; i < field.length; i++) {
+            for (int j = 0; j < field[0].length; j++) {
+                copyField[i][j] = field[i][j];
+            }
+        }
+        return copyField;
+
+    }
+
+
+    public static void main(String[] args) {
+        
+        int[][] field1 = {{0,0,0,0,0},
+                          {1,1,1,1,1},
+                          {2,2,2,2,2},
+                          {3,3,3,3,3},
+                          {4,4,4,4,4}};
+        int [][] field =findAndMove(field1,3);
+        for (int i = 0; i < field.length; i++) {
+            for (int index = 0; index < field[0].length; index++) {
+                System.out.print(field[i][index]+",");
+                
+            }
+            System.out.println();
+            
+        }
+    }
 }
