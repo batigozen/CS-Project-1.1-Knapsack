@@ -124,6 +124,28 @@ private int fullLine(){
             }else{break;}
         } 
 
+        int[][] copyField = new int[field.length][field[0].length];
+
+        for (int i = 0; i < field[0].length; i++) {
+            for (int j = 0; j < field.length; j++) {
+                copyField[i][j] = field[i][j];
+            }
+        }
+
+        for(int i=index-1;i>=0;i--){
+            for(int j=0;j<copyField[0].length;j++){
+                copyField[i+1][j]=copyField[i][j];
+            }
+        }
+        for(int j=0;j<copyField[0].length;j++){
+            copyField[0][j]=-1;
+        } 
+        
+    } 
+    public void runNaiveGravity(){
+        for(int i = 0;i<height;i++){
+            niveGravity(i);
+        }
     }
 
     protected boolean isPlaceable(Piece piece, Coordinate c) {
