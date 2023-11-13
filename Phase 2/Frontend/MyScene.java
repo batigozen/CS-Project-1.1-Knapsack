@@ -13,7 +13,7 @@ public abstract class MyScene {
         root = new Group();
         root.getChildren();
 
-        scene = new Scene(root,width,height);
+        scene = new Scene(root,width*50,height*50);
     }
 
 
