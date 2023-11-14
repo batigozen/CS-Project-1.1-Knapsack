@@ -12,4 +12,8 @@ public abstract class Bot {
 
     abstract void play();
     abstract void nextMove();
+
+    
+
+    
 }

@@ -1,6 +1,21 @@
 package Utilities;
 
 public class Helper {
+    
+    public static int[][] rotate(int[][] matrix) {
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+        int[][] rotatedMatrix = new int[cols][rows];
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                rotatedMatrix[j][rows - 1 - i] = matrix[i][j];
+            }
+        }
+
+        return rotatedMatrix;
+    }
+
     public static int[][] submatrix(int[][] matrix) {
         int nonZeroRowCount = 0;
         int nonZeroColCount = 0;

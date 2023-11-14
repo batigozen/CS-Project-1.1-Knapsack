@@ -7,12 +7,11 @@ import Listener.KeyboardListener;
 import Utilities.Data;
 import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;
-import javafx.stage.Stage;
 
 public class Game extends AnimationTimer {
     
     Board board;
-
+    Logic logic;
     int width,height;
     Piece piece;
     Piece nextPiece;
@@ -24,7 +23,7 @@ public class Game extends AnimationTimer {
         this.width = width;
         this.height = height;
         board = new Board(width, height);
-        
+        logic = new Logic(board);
         
         nextPiece = getRandomPiece();
         gui = new GUI(height, width);
@@ -67,16 +66,17 @@ public class Game extends AnimationTimer {
                 
                 piece = nextPiece;
                 nextPiece = getRandomPiece();
-                 if(board.isPlaceable(piece,isNewPiece)){
+                System.out.println("next piece : "+ nextPiece.getName());
+                 if(logic.isPlaceable(piece,isNewPiece)){
                     keyboardOn = false;
                     board.addPiece(piece,nextPiece);
                     
                     keyboardOn = true;
                     isNewPiece = false;              
                     lastUpdateTime = currentTime;
-                    board.clearRow();
-                    keyboardOn = false;
-                    gui.setState(board.getField());
+                    logic.clearRow();
+                    keyboardOn = true;
+                    updateGUI();
                     return;
                 }
                 else 
@@ -88,7 +88,7 @@ public class Game extends AnimationTimer {
             int y =coordinate.y;
             int x =coordinate.x;
             
-            if(board.isPlaceable(piece,new Coordinate(x,y+1)))
+            if(logic.isPlaceable(piece,new Coordinate(x,y+1)))
             {
                 keyboardOn = false;
                 board.removePiece(piece);
@@ -101,13 +101,19 @@ public class Game extends AnimationTimer {
             else{
                 keyboardOn = false;
                 isNewPiece = true;
-                board.clearRow();
+                logic.clearRow();
             }
                 
             lastUpdateTime = currentTime;
-            gui.setState(board.getField());
+            updateGUI();
         
         }
+    }
+
+
+
+    private void updateGUI() {
+        gui.setState(board.getField());
     }
 
 
@@ -127,16 +133,24 @@ public class Game extends AnimationTimer {
 
 
 
-    public char getNextPiece() {
+    public char getNextPieceName() {
         return nextPiece.getName();
+    }
+
+
+    public Piece getPiece() {
+        return board.getCurrentPiece();
+    }
+    public Piece getNextPiece() {
+        return board.getCurrentPiece();
     }
 
 
 
     public void moveLeft() {
         if(keyboardOn){
-        board.moveLeft();
-    gui.setState(board.getField());
+        logic.moveLeft();
+        updateGUI();
 }
     }
 
@@ -144,31 +158,38 @@ public class Game extends AnimationTimer {
 
     public void moveRight() {
         if(keyboardOn){
-        board.moveRight();
-    gui.setState(board.getField());}
+        logic.moveRight();
+    updateGUI();}
     }
 
 
 
     public void moveDown() {
         if(keyboardOn)  {
-        board.moveDown();
-    gui.setState(board.getField());}
+        logic.moveDown();
+    updateGUI();}
     }
 
 
 
     public void rotate() {
         if(keyboardOn){
-        board.rotate();
-    gui.setState(board.getField());}
+        logic.rotate();
+    updateGUI();}
     }
 
 
+    public boolean isPlaceable(Piece piece,Coordinate c){
+        return logic.isPlaceable(piece, c);
+    }
 
     public Scene getScene() {
         return gui.getScene();
     }
+
+
+
     
     
+
 }
