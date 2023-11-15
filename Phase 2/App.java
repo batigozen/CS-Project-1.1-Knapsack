@@ -2,6 +2,7 @@ import Backend.Game;
 import Bots.DummyBot;
 import javafx.application.Application;
 import javafx.stage.Stage;
+import java.util.Scanner;
 
 public class App extends Application{
     
@@ -10,9 +11,15 @@ public class App extends Application{
         launch(args);
     }
 
+    Game game;
     @Override
     public void start(Stage stage) throws Exception {
-        Game game = new Game("b", 15,5);
+        System.out.println("Choose among: Player, DummyBot,BasicBot");
+        String input = new Scanner(System.in).nextLine();
+        if(input.equalsIgnoreCase("player")||input.equalsIgnoreCase("p"))
+            game = new Game(15,5);
+        else
+            game = new Game(input, 15,5);
       
         game.start();
         stage.setScene(game.getScene());
