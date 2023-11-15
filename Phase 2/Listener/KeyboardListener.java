@@ -1,7 +1,6 @@
 package Listener;
 
 
-import Backend.Board;
 import Backend.Game;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;

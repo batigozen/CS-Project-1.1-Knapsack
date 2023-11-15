@@ -1,11 +1,6 @@
 package Backend;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
-import Utilities.Helper;
 
 public class Board {
     
@@ -15,22 +10,15 @@ public class Board {
     private Piece currentPiece;
     private Piece nextPiece;
 
-    private Map<String,Piece> map;
-
-    private int score;
-    private List<Integer> clearedIndeces;
     // Methods
     public Board(int width, int height) {
         this.width = width;
         this.height = height;
         this.field = new int[height][width];
-        emptyBoard();
-        this.map= new HashMap<>();
-        clearedIndeces = new ArrayList<>();
-        score = 0;
+        emptythis();
     }
 
-    private void emptyBoard() {
+    private void emptythis() {
         for (int i = 0; i < field.length; i++) {
             for (int j = 0; j < field[0].length; j++) {
                 field[i][j] = -1;
@@ -41,7 +29,7 @@ public class Board {
     
 
     
-    protected void removePiece(Piece piece) {
+    public void removePiece(Piece piece) {
         int[][] shape = piece.getShape();
 
         int x = piece.getCoordinate().x;
@@ -150,7 +138,7 @@ public class Board {
     
 
     public Board copy(){
-        Board copyBoard = new Board(this.width, this.height);
+        Board copythis = new Board(this.width, this.height);
         int[][] copyField = new int[height][width];
     
         for (int i = 0; i < height; i++) {
@@ -159,7 +147,9 @@ public class Board {
             }
         }
     
-        copyBoard.setField(copyField);
-        return copyBoard;
+        copythis.setField(copyField);
+        if(currentPiece != null)
+            copythis.setCurrentPiece(currentPiece.copy());
+        return copythis;
     }
 }

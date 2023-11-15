@@ -14,8 +14,9 @@ public class Logic {
     
     private Map<String,Piece> map;
     private List<Integer> clearedIndeces;
+    int clearedLines;
     
-    Logic(Board board){
+    public Logic(Board board){
         this.board = board;
         score = 0;
         map = new HashMap<>();
@@ -37,7 +38,7 @@ public class Logic {
         else return;
     }
 
-    protected void clearRow() {
+    public void clearRow() {
         
         boolean gravityCheck = false;
         clearedIndeces.clear();
@@ -53,6 +54,7 @@ public class Logic {
             flag = true;
             if(flag){
                 clearedIndeces.add(i);
+                clearedLines++;
                 for (int j = 0; j < board.getHeight();j++) {
                     board.getField()[j][i] = -1;
                 }
@@ -276,7 +278,7 @@ public class Logic {
 
 
 
-     private String fieldToString(int[][] field) {
+    public String fieldToString(int[][] field) {
 		String s = "";
 		// Iterate through the 2D array to build the string representation
 		for (int i = 0; i < field.length; i++) {
@@ -285,6 +287,25 @@ public class Logic {
 			}
 		}
 		return s; // Return the concatenated string representing the game field
+	}
+
+    public int[][] stringToField(String s) {
+		int[][] field = new int[board.getField().length][board.getField()[0].length];
+		// Iterate through the 2D array to build the string representation
+        int index =0;
+		for (int i = 0; i < field.length; i++) {
+			for (int j = 0; j < field[0].length; j++) {
+                if(s.charAt(index)=='-'){
+                    index++;
+                    field[i][j]= Integer.parseInt(s.charAt(index)+"")*-1;
+                }
+                else{
+				field[i][j]= Integer.parseInt(s.charAt(index)+"");
+                index++;
+                }
+			}
+		}
+		return field; // Return the concatenated string representing the game field
 	}
 
 
@@ -325,11 +346,102 @@ public class Logic {
         Piece coPiece = board.getCurrentPiece().copy();
         int[][] rotated = Helper.rotate(coPiece.getShape());
         coPiece.setShape(rotated);
-        if(isPlaceable(coPiece, coPiece.getCoordinate())){
+        board.removePiece(board.getCurrentPiece());
+        int x =coPiece.getCoordinate().x+1;
+        int y =coPiece.getCoordinate().y;
+        if(isPlaceable(coPiece, new Coordinate(x, y))){
             board.removePiece(board.getCurrentPiece());
             board.getCurrentPiece().setShape(rotated);
             board.addPiece(board.getCurrentPiece(),board.getCurrentPiece().getCoordinate());
         }
+        else 
+            board.addPiece(board.getCurrentPiece(), board.getCurrentPiece().getCoordinate());
+    }
+
+    public int getClearedLines() {
+        return clearedLines;
+    }
+
+
+
+    public void moveMostLeft() {
+        int x = board.getCurrentPiece().getCoordinate().x-1;
+        int y = board.getCurrentPiece().getCoordinate().y;
+        if(isPlaceable(board.getCurrentPiece(), new Coordinate(x, y))){
+            board.removePiece(board.getCurrentPiece());
+            board.getCurrentPiece().setCoordinate(new Coordinate(x, y));
+            board.addPiece(board.getCurrentPiece(),board.getCurrentPiece().getCoordinate());
+            moveMostLeft();
+        }
+        else return;
+    }
+
+
+
+    public void moveUp() {
+        int x = board.getCurrentPiece().getCoordinate().x;
+        int y = board.getCurrentPiece().getCoordinate().y-1;
+        if(isPlaceable(board.getCurrentPiece(), new Coordinate(x, y))){
+            board.removePiece(board.getCurrentPiece());
+            board.getCurrentPiece().setCoordinate(new Coordinate(x, y));
+            board.addPiece(board.getCurrentPiece(), board.getCurrentPiece().getCoordinate());
+            moveUp();
+        }
+        else
+            return;
+    }
+
+    public void addPiece(Piece piece,Coordinate c){
+        board.addPiece(piece, c);
+    }
+    
+
+    public void removePiece(Piece piece){
+        board.removePiece(piece);
+    }
+
+    public void setBoard(Board board) {
+        this.board = board;
+    }
+
+
+
+    public void setClearedLines(int i) {
+        this.clearedLines = i;
+    }
+
+
+
+    public Piece getCurrentPiece() {
+        return board.getCurrentPiece();
+    }
+
+    public Board getBoard() {
+        return board;
+    }
+
+
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
+
+
+    public void setMap(Map<String, Piece> map) {
+        this.map = map;
+    }
+
+
+
+    public void setClearedIndeces(List<Integer> clearedIndeces) {
+        this.clearedIndeces = clearedIndeces;
+    }
+
+
+
+    public void setCas(boolean cas) {
+        this.cas = cas;
     }
 
 }

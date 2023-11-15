@@ -1,4 +1,5 @@
 import Backend.Game;
+import Bots.DummyBot;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -11,7 +12,7 @@ public class App extends Application{
 
     @Override
     public void start(Stage stage) throws Exception {
-        Game game = new Game(15,5);
+        Game game = new Game("b", 15,5);
       
         game.start();
         stage.setScene(game.getScene());

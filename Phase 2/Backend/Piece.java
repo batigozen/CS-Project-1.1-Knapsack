@@ -12,22 +12,20 @@ public Piece(int[][] shape, int id, char name, Coordinate coordinate) {
     this.coordinate = coordinate;
 }
 
-public Piece(Piece piece){
-    this.shape=new int[piece.shape.length][piece.shape[0].length];
-    for (int i = 0; i < shape.length; i++) {
-        for (int j = 0; j < shape[0].length; j++) {
+public Piece(Piece piece) {
+    this.shape = new int[piece.shape.length][piece.shape[0].length];
+    for (int i = 0; i < piece.shape.length; i++) {
+        for (int j = 0; j < piece.shape[0].length; j++) {
             this.shape[i][j] = piece.shape[i][j];
         }
     }
-    this.id=piece.id;
-    this.name=piece.name;
-    this.coordinate=new Coordinate(piece.coordinate.x,piece.coordinate.y);
-
-
+    this.id = piece.id;
+    this.name = piece.name;
+    this.coordinate = new Coordinate(piece.coordinate.x, piece.coordinate.y);
 }
 
-
 public Piece copy(){
+    
     return new Piece(this);
 }
 
@@ -63,4 +61,14 @@ public void setCoordinate(Coordinate coordinate) {
     this.coordinate = coordinate;
 }
 
+@Override
+public String toString() {
+    return name+"";
+}
+
+    @Override
+    public int hashCode() {
+        
+        return super.hashCode();
+    }
 }

@@ -10,8 +10,7 @@ public abstract class Bot {
         this.game = game;
     }
 
-    abstract void play();
-    abstract void nextMove();
+    public abstract void play();
 
     
 
