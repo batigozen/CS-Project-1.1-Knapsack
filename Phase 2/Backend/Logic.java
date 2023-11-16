@@ -347,7 +347,7 @@ public class Logic {
         int[][] rotated = Helper.rotate(coPiece.getShape());
         coPiece.setShape(rotated);
         board.removePiece(board.getCurrentPiece());
-        int x =coPiece.getCoordinate().x+1;
+        int x =coPiece.getCoordinate().x;
         int y =coPiece.getCoordinate().y;
         if(isPlaceable(coPiece, new Coordinate(x, y))){
             board.removePiece(board.getCurrentPiece());
