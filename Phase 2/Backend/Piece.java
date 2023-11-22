@@ -34,7 +34,13 @@ public int[][] getShape() {
 }
 
 public void setShape(int[][] shape) {
-    this.shape = shape;
+    this.shape = new int[shape.length][shape[0].length];
+    for (int i = 0; i < shape.length; i++) {
+        for (int j = 0; j < shape[0].length; j++) {
+            this.shape[i][j] = shape[i][j];
+        }
+    }
+    
 }
 
 public int getId() {

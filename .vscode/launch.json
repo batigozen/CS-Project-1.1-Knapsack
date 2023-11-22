@@ -7,6 +7,13 @@
         
         {
             "type": "java",
+            "name": "mainWin",
+            "request": "launch",
+            "mainClass": "GeneticAlgorithm.mainWin",
+            "projectName": "project-1.1_afb5a5b8"
+        },
+        {
+            "type": "java",
             "name": "App",
             "request": "launch",
             "mainClass": "App",

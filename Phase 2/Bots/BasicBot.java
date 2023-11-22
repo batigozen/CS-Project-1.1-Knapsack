@@ -1,23 +1,22 @@
 package Bots;
 
 import Backend.Board;
-import Backend.Coordinate;
 import Backend.Game;
 import Backend.Logic;
 import Backend.Piece;
 import Frontend.GUI;
+import Frontend.MyScene;
+
 import java.util.Map;
 import java.util.HashMap;
 
-
-import java.util.Scanner;
 
 public class BasicBot extends Bot{
 
     Map<Integer,Piece> highestCol;
     Map<Integer,Piece> clearedLines;
-    GUI gui;
-    public BasicBot(Game game,GUI gui) {
+    MyScene gui;
+    public BasicBot(Game game,MyScene gui) {
         super(game);
         highestCol = new HashMap<>();
         clearedLines = new HashMap<>();
@@ -71,16 +70,16 @@ public class BasicBot extends Bot{
                 if(integer>hieghst) hieghst = integer;
             }
         }
-        game.removePiece(game.getPiece());
+        game.getLogic().removePiece(game.getPiece());
         if(nothingCleared){
             
-            game.addPiece(highestCol.get(hieghst));
+            game.getLogic().addPiece(highestCol.get(hieghst),highestCol.get(hieghst).getCoordinate());
             
-            System.out.println("column = "+ hieghst);
+            // System.out.println("column = "+ hieghst);
         }
         else{
-            game.addPiece(clearedLines.get(hieghst));
-            System.out.println("cleared row = "+ hieghst);
+            game.getLogic().addPiece(clearedLines.get(hieghst),clearedLines.get(hieghst).getCoordinate());
+            // System.out.println("cleared row = "+ hieghst);
         }
 
     }

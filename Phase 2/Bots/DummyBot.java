@@ -2,7 +2,6 @@ package Bots;
 
 import Backend.Coordinate;
 import Backend.Game;
-import Backend.Piece;
 import java.util.Random;
 public class DummyBot extends Bot {
     
@@ -18,14 +17,14 @@ public class DummyBot extends Bot {
 
         int randomX = rand.nextInt(game.getHeight());
         if(newPiece)
-            game.removePiece(game.getPiece());
+            game.getLogic().removePiece(game.getPiece());
         game.getPiece().setCoordinate(new Coordinate(randomX, 0));
         
-        if(game.isPlaceable(game.getPiece(), new Coordinate(randomX, 0))){
+        if(game.getLogic().isPlaceable(game.getPiece(), new Coordinate(randomX, 0))){
             for (int i = 0; i < randomRotate; i++) {
                 game.rotate();
             }
-            game.addPiece(game.getPiece());
+            game.getLogic().addPiece(game.getPiece(),game.getPiece().getCoordinate());
             game.moveDown();
             return;
         }

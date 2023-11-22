@@ -39,6 +39,9 @@ public class KeyboardListener implements EventHandler<KeyEvent>  {
         else if(keyCode== KeyCode.SHIFT){
             board.rotate();
         }
+        else if(keyCode== KeyCode.DOWN){
+            board.moveDownOne();
+        }
         
 
 

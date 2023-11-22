@@ -15,12 +15,21 @@ public class Logic {
     private Map<String,Piece> map;
     private List<Integer> clearedIndeces;
     int clearedLines;
-    
+    Game game;
     public Logic(Board board){
         this.board = board;
         score = 0;
         map = new HashMap<>();
         clearedIndeces = new ArrayList<>();
+        
+    }
+
+    public Logic(Board board,Game game){
+        this.board = board;
+        score = 0;
+        map = new HashMap<>();
+        clearedIndeces = new ArrayList<>();
+        this.game = game;
         
     }
 
@@ -54,11 +63,14 @@ public class Logic {
             flag = true;
             if(flag){
                 clearedIndeces.add(i);
-                clearedLines++;
+                
                 for (int j = 0; j < board.getHeight();j++) {
                     board.getField()[j][i] = -1;
                 }
+                clearedLines++;
                 gravityCheck = true;
+                // System.out.println("cleared lines "+clearedLines);
+                flag = false;
             }
 
         }
@@ -68,7 +80,7 @@ public class Logic {
             runNaiveGravity();
             cascadeGravity();
             clearRow();
-            System.out.println(score);
+            // System.out.println(score);
         }
             
         
@@ -83,7 +95,7 @@ public class Logic {
                 copyField[i][j] = board.getField()[i][j];
             }
         }
-
+        
 
         for(int i=index-1;i>=0;i--){
             for(int j=0;j<board.getField().length;j++){
@@ -95,6 +107,8 @@ public class Logic {
         } 
 
         board.setField(copyField);
+        if(game!=null)
+            game.updateGUI(board.getField());
         
     } 
     private void runNaiveGravity(){
@@ -144,11 +158,13 @@ public class Logic {
         
         for (Piece piece : map.values()) {
             moveParts(piece, piece.getCoordinate());
+            if(game!=null)
+                game.updateGUI(board.getField());
         }
         if(cas) cascadeGravity();
      }
 
-     protected boolean isPlaceable(Piece p, Coordinate c) {
+     public boolean isPlaceable(Piece p, Coordinate c) {
         boolean horOutOfBound = (c.x<=board.getHeight()-p.getShape().length)&&(c.x>=0);
         boolean verOutOfBound =  c.y<=board.getWidth()-p.getShape()[0].length&&c.y>=0;
         if(!horOutOfBound || ! verOutOfBound)
@@ -169,7 +185,7 @@ public class Logic {
                 if (piece[i][j] == 1)
                 {
                     // Add the ID of the pentomino to the board if the pentomino occupies board square
-                    
+                    // if(copyField[c.x + i][c.y + j] ==-1) return false;
                     copyField[c.x + i][c.y + j] += (pieceID+1);
                     
 					if(copyField[c.x + i][c.y + j] != pieceID)
@@ -342,20 +358,36 @@ public class Logic {
             return;
     }
 
-    public void rotate() {
-        Piece coPiece = board.getCurrentPiece().copy();
-        int[][] rotated = Helper.rotate(coPiece.getShape());
-        coPiece.setShape(rotated);
-        board.removePiece(board.getCurrentPiece());
-        int x =coPiece.getCoordinate().x;
-        int y =coPiece.getCoordinate().y;
-        if(isPlaceable(coPiece, new Coordinate(x, y))){
+    public void moveDownOne() {
+        int x = board.getCurrentPiece().getCoordinate().x;
+        int y = board.getCurrentPiece().getCoordinate().y+1;
+        if(isPlaceable(board.getCurrentPiece(), new Coordinate(x, y))){
             board.removePiece(board.getCurrentPiece());
-            board.getCurrentPiece().setShape(rotated);
-            board.addPiece(board.getCurrentPiece(),board.getCurrentPiece().getCoordinate());
-        }
-        else 
+            board.getCurrentPiece().setCoordinate(new Coordinate(x, y));
             board.addPiece(board.getCurrentPiece(), board.getCurrentPiece().getCoordinate());
+            
+        }
+    }
+
+    public void rotate() {
+
+        Piece currentPiece = board.getCurrentPiece();
+    Piece rotatedPiece = currentPiece.copy();
+    int[][] rotatedShape = Helper.rotate(rotatedPiece.getShape());
+    rotatedPiece.setShape(rotatedShape);
+    int x = currentPiece.getCoordinate().x;
+    int y = currentPiece.getCoordinate().y;
+
+    // Check if the rotated piece is placeable
+    if (isPlaceable(rotatedPiece, new Coordinate(x, y))) {
+        // If placeable, remove the current piece and add the rotated one
+        board.removePiece(currentPiece);
+        board.addPiece(rotatedPiece, rotatedPiece.getCoordinate());
+    }
+    else if(isPlaceable(rotatedPiece, new Coordinate(x+1, y))){
+        board.removePiece(currentPiece);
+        board.addPiece(rotatedPiece, rotatedPiece.getCoordinate());
+        }
     }
 
     public int getClearedLines() {
@@ -442,6 +474,10 @@ public class Logic {
 
     public void setCas(boolean cas) {
         this.cas = cas;
+    }
+
+    public int getScore() {
+        return score;
     }
 
 }
