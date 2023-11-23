@@ -72,10 +72,14 @@ public class IntroScene extends MyScene {
                 // Create the new scene (e.g., a new game level or a settings menu)
                 GameScene gameScene = new GameScene(width, height);
                 Game game;
-                if(bot.equals("p"))
+                if(bot.equals("p")){
                     game = new Game(15,5,gameScene);
-                else
+                    gameScene.setGame(game);
+                }
+                else{
                     game = new Game(bot,15,5,gameScene);
+                    gameScene.setGame(game);
+                }
 
                 stage.setScene(gameScene.getScene());
                 game.start();

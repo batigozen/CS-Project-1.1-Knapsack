@@ -1,5 +1,6 @@
 package Backend;
-import java.util.Random;
+
+import java.util.Scanner;
 
 import Bots.AdvancedBot;
 import Bots.BasicBot;
@@ -101,7 +102,7 @@ public class Game extends AnimationTimer {
     
 
     private long lastUpdateTime = 0;
-    private long frameInterval = 10000000000L / 60 ;
+    private long frameInterval = 100000000000L / 90 ;
 
     boolean isNewPiece = true;
     boolean startPlayer;
@@ -114,6 +115,7 @@ public class Game extends AnimationTimer {
         }
         else if(startBot){
             runBot(currentTime);
+            
         }
     }
 
@@ -302,27 +304,27 @@ public class Game extends AnimationTimer {
             counter++;
             return new Piece(shape, id, name, coordinate);
         }
-        // else if(bot != null){
-        // if(counter==12) counter = 0;
-       
-        // // int[] shapes = {8,9,2,5,10,3,6,0,11,1,7,4};//runs forever
-        // int[] shapes = {0,6,8,7,11,4,5,3,10,9,1,2};//runs forever
-        // int r = shapes[counter];
-        
-        // // int r = new Random().nextInt(12);
-        // counter++;
-        // int[][] shape = Data.getShape(r);
-        // int fix = r==1 ? 2:1;
-        // Coordinate coordinate = new Coordinate((height/2)-fix,0);
-        // return new Piece(shape, r, Data.PENTLETTERS[r],coordinate);
-        // }
         else{
-            int r = new Random().nextInt(12);
-            int[][] shape = Data.getShape(r);
-            int fix = r==1 ? 2:1;
-            Coordinate coordinate = new Coordinate((height/2)-fix,0);
-            return new Piece(shape, r, Data.PENTLETTERS[r],coordinate);
+        if(counter==12) counter = 0;
+       
+        // int[] shapes = {8,9,2,5,10,3,6,0,11,1,7,4};//runs forever
+        int[] shapes = {0,6,8,7,11,4,5,3,10,9,1,2};//runs forever
+        int r = shapes[counter];
+        
+        // int r = new Random().nextInt(12);
+        counter++;
+        int[][] shape = Data.getShape(r);
+        int fix = r==1 ? 2:1;
+        Coordinate coordinate = new Coordinate((height/2)-fix,0);
+        return new Piece(shape, r, Data.PENTLETTERS[r],coordinate);
         }
+        // else{
+        //     int r = new Random().nextInt(12);
+        //     int[][] shape = Data.getShape(r);
+        //     int fix = r==1 ? 2:1;
+        //     Coordinate coordinate = new Coordinate((height/2)-fix,0);
+        //     return new Piece(shape, r, Data.PENTLETTERS[r],coordinate);
+        // }
     }
 
 

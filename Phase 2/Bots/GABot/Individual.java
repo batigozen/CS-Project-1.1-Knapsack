@@ -81,7 +81,7 @@ public class Individual{
                     // Assuming genes is a float array, use a float value
                     genes[i] =  (random  * -1.0);
                 } else {
-                    genes[i] = (random );
+                    genes[i] = (random);
                 }
             }
         }

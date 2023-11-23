@@ -1,16 +1,23 @@
 package Frontend;
 
+import Backend.Game;
+import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 public class GameScene extends MyScene {
-
+    
+    Button pause;
+    boolean paused;
     int size = 50;
     int[][] state;
     char nextPiece;
     int sizeHeight =46;
     int sizeWidth =52;
+    Group gameBoard;
+    Game game;
     public GameScene(int width, int height) {
         super(width, height);
         state = new int[5][15];
@@ -19,24 +26,37 @@ public class GameScene extends MyScene {
                 state[i][j] = -1;
             }
         }
-        
-        
+        gameBoard = new Group();
+        root.getChildren().add(gameBoard);
+
+        pause = new Button();
+        pause.setScaleX(2);
+        pause.setScaleY(2);
+        pause.setTranslateX(600);
+        pause.setTranslateY(600);
+        root.getChildren().add(pause);
+        pause.setOnAction(e->{
+            if(game!=null) {
+                if(paused) {game.stop();paused = true;} 
+                else {game.start();paused = false;}
+            }
+        });
     }
 
     @Override
     public void drawScene() {
 
 
-        root.getChildren().clear();
+        gameBoard.getChildren().clear();
         for (int i = 0; i <= state.length; i++)
         {
             Line l =new Line(i * size, 0, i * size, state[0].length * size);
-            root.getChildren().add(l);
+            gameBoard.getChildren().add(l);
         }
         for (int i = 0; i <= state[0].length; i++)
         {
             Line l =new Line(0, i * size, state.length * size, i * size);
-            root.getChildren().add(l);
+            gameBoard.getChildren().add(l);
         }
        for (int i = 0; i < state.length; i++)
         {
@@ -47,7 +67,7 @@ public class GameScene extends MyScene {
                 Rectangle r = new Rectangle(i * size + 1, j * size + 1, size - 1, size - 1);
                 
                 r.setFill(getColorOfID(state[i][j]));
-                root.getChildren().add(r);
+                gameBoard.getChildren().add(r);
             }
         }
     }
@@ -91,5 +111,8 @@ public class GameScene extends MyScene {
         return super.getScene();
     }
     
+    public void setGame(Game game) {
+        this.game = game;
+    }
     
 }
