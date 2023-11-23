@@ -60,13 +60,7 @@ public class IntroScene extends MyScene {
         statisticButton();
         bots();
         levelButton();
-        //sets stage default full screen
-//         stage.setFullScreen(true);
-//         stage.setFullScreenExitHint("YOU CAN'T ESCAPE");
-// //if I want to change the key needed to press to escape full screen
-//         stage.setFullScreenExitKeyCombination(KeyCombination.valueOf("e"));
-
-
+       
     }
 
     
@@ -76,13 +70,15 @@ public class IntroScene extends MyScene {
         startButton.setPrefSize(300, 150);
             startButton.setOnAction(event -> {
                 // Create the new scene (e.g., a new game level or a settings menu)
-                MyScene gameScene = new GameScene(width, height);
-                
+                GameScene gameScene = new GameScene(width, height);
+                Game game;
                 if(bot.equals("p"))
-                    Game game = new Game(15,5,gameScene);
+                    game = new Game(15,5,gameScene);
                 else
-                    Game game = new Game(bot,15,5,gameScene);
+                    game = new Game(bot,15,5,gameScene);
+
                 stage.setScene(gameScene.getScene());
+                game.start();
             });
         startButton.setTranslateX(500);
         startButton.setTranslateY(500);
@@ -108,10 +104,12 @@ public class IntroScene extends MyScene {
         MenuItem level1 = new MenuItem("Player");
         MenuItem level2 = new MenuItem("Bot 1");
         MenuItem level3 = new MenuItem("Bot 2");
-        menu.getItems().addAll(level1,level2,level3);
+        MenuItem level4 = new MenuItem("Bot 3");
+        menu.getItems().addAll(level1,level2,level3,level4);
         level1.setOnAction(e -> bot = "p");
         level2.setOnAction(e -> bot = "d");
         level3.setOnAction(e -> bot = "b");
+        level4.setOnAction(e -> bot = "a");
 
 
         Button levelButtonBot = new Button("Level");
@@ -166,7 +164,4 @@ public class IntroScene extends MyScene {
 //     }
 
 
-    public String getBot() {
-        return bot;
-    }
 }

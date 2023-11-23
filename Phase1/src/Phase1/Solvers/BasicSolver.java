@@ -1,6 +1,8 @@
-package Solvers;
+package Phase1.src.Phase1.Solvers;
+
 import java.util.Random;
-import DataConstructor.PentominoDatabase;
+
+import Phase1.src.Phase1.DataConstructor.PentominoDatabase;
 
 /**
  * This class extends the ISolver class and provides a basic implementation of a search algorithm

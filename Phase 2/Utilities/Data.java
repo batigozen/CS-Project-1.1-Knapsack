@@ -19,9 +19,9 @@ public class Data {
         },
         {
             // pentomino representation Z
-                {0,1,1},
+                {1,1,0},
                 {0,1,0},
-                {1,1,0}
+                {0,1,1}
         },
         {
             // pentomino representation T
@@ -49,10 +49,10 @@ public class Data {
         },
         {
             // pentomino representation Y
-                {0,1},
+                {1,0},
                 {1,1},
-                {0,1},
-                {0,1}
+                {1,0},
+                {1,0}
         },
         {
             // pentomino representation L
@@ -69,10 +69,10 @@ public class Data {
         },
         {
             // Implement pentomino representation N
-                {0,1},
-                {0,1},
+                {1,0},
+                {1,0},
                 {1,1},
-                {1,0}
+                {0,1}
         },
         {
             // Implement pentomino representation F
@@ -95,6 +95,8 @@ public class Data {
 //{T, I, N, L, V, W, U, Z, P, F, X, Y}
 //{3,1,10,8,5,6,4,2,9,11,0,7}
 //{9,4,0,10,11,8,2,5,7,1,3}
+//[X, W, L, Y, F, U, V, T, N, P, I, Z]
+//{0,6,8,7,11,4,5,3,10,9,1,2}
     public static int[][] getShape(int pentID){
         int[][] shape = PENTOMINOS[pentID];
         return shape;

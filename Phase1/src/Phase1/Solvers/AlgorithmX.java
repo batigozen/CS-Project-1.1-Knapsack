@@ -1,13 +1,10 @@
-package Solvers;
+package Phase1.src.Phase1.Solvers;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-import DataConstructor.PentominoDatabase;
-import GUI.UI;
+import Phase1.src.Phase1.DataConstructor.PentominoDatabase;
 
 public class AlgorithmX extends ISolver {
     ArrayList<int[]> solution = new ArrayList<>();
@@ -49,7 +46,7 @@ public class AlgorithmX extends ISolver {
     //     }
     //     return board2;
     // }
-    private boolean isCombinable(int[][] board1,int[][] board2){
+    protected boolean isCombinable(int[][] board1,int[][] board2){
         
         for (int i = 0; i < board1.length; i++) {
             for (int j = 0; j < board1[0].length; j++) {
@@ -111,7 +108,7 @@ public class AlgorithmX extends ISolver {
         return copyBoard;
     }
     
-    private int[][] uncoverColumn(int[][] matrix, int colIndex,int id) {
+    protected int[][] uncoverColumn(int[][] matrix, int colIndex,int id) {
         for (int i = 0; i < matrix.length; i++) {
             if (matrix[i][colIndex] != -1) {
                 for (int j = 0; j < matrix[i].length; j++) {
@@ -139,7 +136,7 @@ public class AlgorithmX extends ISolver {
 
 
    
-    private int[][] removeDuplicate(int j, int[][] matrix){
+    protected int[][] removeDuplicate(int j, int[][] matrix){
         
         int up=j,down=j;
         int[][] newMat = copyBoard();
@@ -175,7 +172,7 @@ public class AlgorithmX extends ISolver {
     }
 
          
-    private int[][] addDuplicate(int j, int matrix[][]){
+    protected int[][] addDuplicate(int j, int matrix[][]){
         
         
         int id = matrix[1][j];
@@ -193,7 +190,7 @@ public class AlgorithmX extends ISolver {
          
    
   
-    private int[] boardToSingleRow(int[][] piece, int pentominoID,int x,int y) {
+    protected int[] boardToSingleRow(int[][] piece, int pentominoID,int x,int y) {
         int[] row  = new int[WIDTH*HEIGHT];
         
         emptyBoard();
@@ -215,7 +212,7 @@ public class AlgorithmX extends ISolver {
 
     }
 
-    private int findBestCol(int[][] matrix){
+    protected int findBestCol(int[][] matrix){
         int min=99999; 
         int minIndex=-1;
         for(int j=2;j<matrix[0].length;j++){
@@ -235,7 +232,7 @@ public class AlgorithmX extends ISolver {
         return minIndex;
     }
    
-    private int[] getDublicate(int[] ids){
+    protected int[] getDublicate(int[] ids){
         int[] dublicateIndecies = new int[ids.length];
         for (int i = 0; i < ids.length; i++) {
             int temp = ids[i];
@@ -323,7 +320,7 @@ public class AlgorithmX extends ISolver {
     }
     
     
-    private boolean checkRowFull(int[] row){
+    protected boolean checkRowFull(int[] row){
         
         for (int i = 0; i < row.length; i++) {
             if(row[i]==-1)

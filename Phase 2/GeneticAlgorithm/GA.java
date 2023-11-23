@@ -1,7 +1,5 @@
 package GeneticAlgorithm;
 
-import java.io.File;
-import java.io.PrintWriter;
 
 
 public class GA {
@@ -13,7 +11,7 @@ public class GA {
     public GA(){
     }
 
-    public void start() throws Exception {
+    public void start(){
         // File file = new File("Experiments.csv");
         // PrintWriter out = new PrintWriter(file);
         // int x = 1;
@@ -23,8 +21,8 @@ public class GA {
         // if (i > 100) {
         // x++;
         // }
-        popMax = 500;
-        mutationRate = 0.3f;
+        popMax = 1000;
+        mutationRate = 0.02f;
         population = new population( mutationRate, popMax);
 
         long time = System.currentTimeMillis();

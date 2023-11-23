@@ -1,17 +1,19 @@
-package Solvers;
-
-/**
- * @author Department of Data Science and Knowledge Engineering (DKE)
- * @version 2022.0
- */
+package Phase1.src.Phase1.Solvers;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import DataConstructor.PentominoBuilder;
-import DataConstructor.PentominoDatabase;
+
+import Phase1.src.Phase1.DataConstructor.PentominoBuilder;
+import Phase1.src.Phase1.DataConstructor.PentominoDatabase;
+
+/**
+ * @author Department of Data Science and Knowledge Engineering (DKE)
+ * @version 2022.0
+ */
+
 
 /**
  * This class extends the ISolver class and provides methods for solving the puzzle

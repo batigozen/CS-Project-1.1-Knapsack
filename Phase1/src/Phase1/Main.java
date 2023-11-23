@@ -1,3 +1,6 @@
+package Phase1.src.Phase1;
+
+
 /**
  * The Main class serves as the entry point for the program and provides the main method for executing
  * the puzzle-solving application. It allows users to specify puzzle parameters, including the field's
@@ -13,10 +16,11 @@ import java.util.HashSet;
 import java.util.Scanner;
 import java.util.Set;
 
-import GUI.UI;
-import Solvers.Backtracking;
-import Solvers.ISolver;
-import Solvers.DLX.DLXSolver;
+import Phase1.src.Phase1.GUI.UI;
+import Phase1.src.Phase1.Solvers.Backtracking;
+import Phase1.src.Phase1.Solvers.ISolver;
+import Phase1.src.Phase1.Solvers.DLX.DLXSolver;
+
 
 public class Main {
 
@@ -72,8 +76,9 @@ public class Main {
             } else if (!verifyValidInput(inputStr)) {
                 System.out.println("You have an invalid symbol or duplicates. " +
                         "Try using only these letters {'T','W','Z','L','I','Y','X','U','V','P','N','F'}");
-            } else
-                break;
+            } else{
+                break;}
+                scanner.close();
         }
 
         char[] input = inputStr.toCharArray();
@@ -96,5 +101,6 @@ public class Main {
             } else
                 System.out.println("No solution");
         }
+        
     }
 }

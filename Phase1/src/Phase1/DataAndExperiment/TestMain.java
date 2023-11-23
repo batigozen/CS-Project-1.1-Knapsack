@@ -1,10 +1,12 @@
-package DataAndExperiment;
+package Phase1.src.Phase1.DataAndExperiment;
+
 import java.io.File;
 import java.io.PrintWriter;
 import java.util.Arrays;
 import java.util.Scanner;
-import Solvers.Backtracking;
-import Solvers.ISolver;
+
+import Phase1.src.Phase1.Solvers.Backtracking;
+import Phase1.src.Phase1.Solvers.ISolver;
 
 public class TestMain {
     
@@ -67,8 +69,6 @@ public class TestMain {
                     long consumedTime = System.currentTimeMillis()-time1;
                     System.out.println("Solved");
 
-                    // UI ui = new UI(width, height, 50);
-                    // ui.setState(goodBacktracking.getField());
                     toFile1+= consumedTime+"\n";
                     out2.append(toFile);
                     
@@ -81,13 +81,14 @@ public class TestMain {
                     out2.append(toFile);
                 }
               
-                
+                System.out.println(toFile1);
                System.out.println("+++++++++++++++++++++++++++++++++++++++++++++++++++");
                
             }
 
             out.close();
             out2.close();
+            scanner.close();
        
     }
 }

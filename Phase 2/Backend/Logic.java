@@ -14,7 +14,7 @@ public class Logic {
     
     private Map<String,Piece> map;
     private List<Integer> clearedIndeces;
-    int clearedLines;
+    int clearedLines = 0;
     Game game;
     public Logic(Board board){
         this.board = board;
@@ -107,7 +107,7 @@ public class Logic {
         } 
 
         board.setField(copyField);
-        if(game!=null)
+        if(game!=null&&game.gui!=null)
             game.updateGUI(board.getField());
         
     } 
@@ -158,7 +158,7 @@ public class Logic {
         
         for (Piece piece : map.values()) {
             moveParts(piece, piece.getCoordinate());
-            if(game!=null)
+            if(game!=null&&game.gui!=null)
                 game.updateGUI(board.getField());
         }
         if(cas) cascadeGravity();

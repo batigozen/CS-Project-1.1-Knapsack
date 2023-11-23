@@ -4,8 +4,7 @@ import Backend.Board;
 import Backend.Game;
 import Backend.Logic;
 import Backend.Piece;
-import Frontend.GUI;
-import Frontend.MyScene;
+import Frontend.GameScene;
 
 import java.util.Map;
 import java.util.HashMap;
@@ -15,8 +14,8 @@ public class BasicBot extends Bot{
 
     Map<Integer,Piece> highestCol;
     Map<Integer,Piece> clearedLines;
-    MyScene gui;
-    public BasicBot(Game game,MyScene gui) {
+    GameScene gui;
+    public BasicBot(Game game,GameScene gui) {
         super(game);
         highestCol = new HashMap<>();
         clearedLines = new HashMap<>();
@@ -52,8 +51,8 @@ public class BasicBot extends Bot{
 
             }
             
-            logic.rotate();
             logic.moveMostLeft();
+            logic.rotate();
         }
 
         
@@ -90,19 +89,7 @@ public class BasicBot extends Bot{
 
     
        
-        private int getRotations(Piece currentPiece) {
-            if(currentPiece.getName()=='X'){
-                return 0;
-            }
-            else if(currentPiece.getName()=='I'){
-                return 1;
-            }
-            else{
-                return 3;
-            }
-            
-        }
-
+        
         
 
         public int findHighestColumn(int[][] board){

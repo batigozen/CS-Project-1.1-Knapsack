@@ -15,7 +15,6 @@ public class DNA {
 
   DNA() {
     genes = new Character[12];
-
     for (int i = 0; i < genes.length; i++) {
       genes[i] = Data.PENTLETTERS[i];
     }
@@ -30,11 +29,10 @@ public class DNA {
 
   void fitness() {
 
-    Game game = new Game(15, 5,genes);
+    Game game = new Game("a",15, 5,genes);
     
-    System.out.println(getPhrase());
     
-    for (int i = 0; i < genes.length; i++) {
+    for (int i = 0; i < genes.length*2; i++) {
       game.runFitnessBot();
     }
 
@@ -42,8 +40,8 @@ public class DNA {
       
     // }
     fitness =game.getLogic().getClearedLines();
-    fitness = map(fitness, 0, 15, 0, 1);
-    System.out.println("Fitness "+fitness +" , score "+ game.getScore());
+    fitness = map(fitness, 0, 13, 0, 1);
+    // System.out.println("Fitness "+fitness +" , score "+ game.getScore()+", cleared lines: "+ game.getLogic().getClearedLines());
     // System.out.println(counter++);
     // fitness = (float) Math.pow(fitness, 5);
   }

@@ -1,32 +1,26 @@
-package GeneticAlgorithm;
-
-import java.io.File;
-import java.io.PrintWriter;
+package Bots.GABot;
 
 
-public class GA {
-
+public class BotTrainer {
+    
     String target;
     int popMax;
     float mutationRate;
-    population population;
-    public GA(){
+    Generation population;
+    public BotTrainer(){
+        popMax = 1000;
+        mutationRate = 0.02f;
+        population = new Generation( mutationRate, popMax);
+
     }
 
-    public void start() throws Exception {
+    public void start(){
         // File file = new File("Experiments.csv");
         // PrintWriter out = new PrintWriter(file);
         // int x = 1;
         // for (int i = 0; i < 1000; i += 10) {
 
-        target = "HELLO WORLD";
-        // if (i > 100) {
-        // x++;
-        // }
-        popMax = 300;
-        mutationRate = 0.1f;
-        population = new population( mutationRate, popMax);
-
+        
         long time = System.currentTimeMillis();
         while (!population.finished()) {
             System.out.println("natural; selection");
@@ -51,5 +45,7 @@ public class GA {
         // out.close();
     }
 
+
     
+
 }

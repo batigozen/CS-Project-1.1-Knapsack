@@ -1,3 +1,6 @@
+package Phase1.src.Phase1;
+
+
 /**
  * @author Department of Data Science and Knowledge Engineering (DKE)
  * @version 2022.0
@@ -10,8 +13,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-import DataConstructor.PentominoDatabase;
-import GUI.UI;
+import Phase1.src.Phase1.DataConstructor.PentominoDatabase;
+import Phase1.src.Phase1.GUI.UI;
+
 
 /**
  * This class includes the methods to support the search of a solution.
@@ -98,7 +102,7 @@ public class Search
 	 * This algorithm can be very time-consuming
 	 * @param field a matrix representing the board to be fulfilled with pentominoes
 	 */
-    private static void basicSearch(int[][] field){
+    protected static void basicSearch(int[][] field){
     	Random random = new Random();
     	boolean solutionFound = false;
 		if(isBoardEnough()){
@@ -183,7 +187,7 @@ public class Search
 
 	}
 	
-	private static boolean checkSpace(int[][] field, int input){
+	protected static boolean checkSpace(int[][] field, int input){
 		int space = 0;
 		for (int i = 0; i < field.length; i++) {
 			for (int j = 0; j < field[i].length; j++) {

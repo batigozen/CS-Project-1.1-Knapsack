@@ -1,24 +1,24 @@
-package GeneticAlgorithm;
+package Bots.GABot;
 
 import java.util.ArrayList;
 
 
-public class population {
-  float mutationRate;
-  DNA[] population;
-  ArrayList<DNA> matingPool;
+public class Generation {
+    float mutationRate;
+  Individual[] population;
+  ArrayList<Individual> matingPool;
   int generations;
   boolean finished;
   int perfectScore;
 
-  population(float m, int num) {
+  Generation(float m, int num) {
     mutationRate = m;
-    population = new DNA[num];
+    population = new Individual[num];
     for (int i = 0; i < population.length; i++) {
-      population[i] = new DNA();
+      population[i] = new Individual();
     }
     calcFitness();
-    matingPool = new ArrayList<DNA>();
+    matingPool = new ArrayList<Individual>();
     finished = false;
     generations = 0;
 
@@ -52,7 +52,7 @@ public class population {
       if (population[i].fitness == maxFitness) {
         for (int j = 0; j < n; j++) { // and pick two random numbers
           matingPool.add(population[i]);
-          System.out.println("population[i] = " + population[i].getPhrase());
+          // System.out.println("population[i] = " + population[i].getPhrase());
         }
       }
     }
@@ -71,9 +71,9 @@ public class population {
       // Random random = new Random();
       int a = (int) (Math.random() * matingPool.size());
       int b = (int) (Math.random() * matingPool.size());
-      DNA partnerA = matingPool.get(a);
-      DNA partnerB = matingPool.get(b);
-      DNA child = partnerA.orderCrossover(partnerB);
+      Individual partnerA = matingPool.get(a);
+      Individual partnerB = matingPool.get(b);
+      Individual child = partnerA.crossover(partnerB);
       child.mutate(mutationRate);
       population[i] = child;
     }
@@ -122,5 +122,4 @@ public class population {
     }
     return everything;
   }
-
 }

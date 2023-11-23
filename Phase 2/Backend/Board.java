@@ -139,6 +139,15 @@ public class Board {
 
     public Board copy(){
         Board copythis = new Board(this.width, this.height);
+        int[][] copyField = getCopyField();
+    
+        copythis.setField(copyField);
+        if(currentPiece != null)
+            copythis.setCurrentPiece(currentPiece.copy());
+        return copythis;
+    }
+
+    public int[][] getCopyField() {
         int[][] copyField = new int[height][width];
     
         for (int i = 0; i < height; i++) {
@@ -146,10 +155,6 @@ public class Board {
                 copyField[i][j] = this.field[i][j];
             }
         }
-    
-        copythis.setField(copyField);
-        if(currentPiece != null)
-            copythis.setCurrentPiece(currentPiece.copy());
-        return copythis;
+        return copyField;
     }
 }

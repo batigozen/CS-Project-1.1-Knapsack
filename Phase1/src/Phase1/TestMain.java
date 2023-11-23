@@ -1,13 +1,14 @@
+package Phase1.src.Phase1;
+
+
 import java.io.File;
-import java.io.FileWriter;
 import java.io.PrintWriter;
-import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Scanner;
 
-import GUI.UI;
-import Solvers.Backtracking;
-import Solvers.ISolver;
+import Phase1.src.Phase1.Solvers.Backtracking;
+import Phase1.src.Phase1.Solvers.ISolver;
+
 
 public class TestMain {
     
@@ -40,7 +41,7 @@ public class TestMain {
                 String toFile = ""; 
                 toFile += width + ","+height+","+Arrays.toString(pieces);
                 long time = System.currentTimeMillis();
-                if(backtracking.search()){
+                if(backtracking.search(toFile)){
                     
                     long consumedTime = System.currentTimeMillis()-time;
                     System.out.println("Solved");
@@ -59,9 +60,9 @@ public class TestMain {
                     out.append(toFile);
                 }
               
-                
                System.out.println("+++++++++++++++++++++++++++++++++++++++++++++++++++");
             }
+            scanner.close();
 
             out.close();
        

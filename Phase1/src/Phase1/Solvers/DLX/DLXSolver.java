@@ -1,3 +1,11 @@
+package Phase1.src.Phase1.Solvers.DLX;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import Phase1.src.Phase1.Solvers.AlgorithmX;
+import Phase1.src.Phase1.Solvers.ISolver;
+
 /**
  * The DLXSolver class represents a solver for a specific problem using the Dancing Links (DLX) algorithm.
  * It extends the ISolver class and implements the algorithm to solve the exact cover problem using DLX.
@@ -9,13 +17,7 @@
  * @author Group 40
  * @version 1.0
  */
-package Solvers.DLX;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import Solvers.AlgorithmX;
-import Solvers.ISolver;
 
 public class DLXSolver extends ISolver {
     

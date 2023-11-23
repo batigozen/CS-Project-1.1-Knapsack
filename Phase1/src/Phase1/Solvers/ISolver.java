@@ -1,8 +1,10 @@
-package Solvers;
+package Phase1.src.Phase1.Solvers;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-import DataConstructor.PentominoDatabase;
+
+import Phase1.src.Phase1.DataConstructor.PentominoDatabase;
 
 /**
  * An abstract base class that serves as a template for implementing various pentomino puzzle solvers.
@@ -28,7 +30,7 @@ public abstract class ISolver {
         this.WIDTH = WIDTH;
         this.HEIGHT= HEIGHT;
         this.INPUT = INPUT;
-		int blockSize = (WIDTH>12&&HEIGHT>7)?20:50;
+		// int blockSize = (WIDTH>12&&HEIGHT>7)?20:50;
         
         field = new int[WIDTH][HEIGHT];
         map =new HashMap<>();

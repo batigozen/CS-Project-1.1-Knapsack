@@ -1,4 +1,6 @@
-package DataConstructor;
+package Phase1.src.Phase1.DataConstructor;
+
+
 /**
  * @author Department of Data Science and Knowledge Engineering (DKE)
  * @version 2022.0
@@ -81,6 +83,7 @@ public class PentominoDatabase
                 // Add piece to the dynamic list
                 dynamicList.get(dynamicList.size() - 1).add(piece);
             }
+            scanner.close();
         }
         catch (FileNotFoundException e)
         {
@@ -94,6 +97,7 @@ public class PentominoDatabase
         {
             staticList[i] = dynamicList.get(i).toArray(new int[0][0][0]);
         }
+        
         return staticList;
     }
 

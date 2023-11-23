@@ -1,4 +1,6 @@
-package GUI;
+package Phase1.src.Phase1.GUI;
+
+
 /**
  * @author Department of Data Science and Knowledge Engineering (DKE)
  * @version 2022.0
