@@ -8,7 +8,6 @@ public class StatisticsScene extends MyScene {
 
     @Override
     public void drawScene() {
-        // TODO Auto-generated method stub
         
     }
     
