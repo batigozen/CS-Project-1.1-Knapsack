@@ -196,6 +196,38 @@ public class Logic {
 		return true;
     }
 
+    public boolean isPlaceableRotation(Piece p, Coordinate c) {
+        boolean horOutOfBound = (c.x<=board.getHeight()-p.getShape().length)&&(c.x>=0);
+        boolean verOutOfBound =  c.y<=board.getWidth()-p.getShape()[0].length&&c.y>=0;
+        if(!horOutOfBound || ! verOutOfBound)
+            return false;
+
+		Board copyBoard = board.copy();
+		
+        copyBoard.removePiece(board.getCurrentPiece());
+        int [][] copyField =copyBoard.getField();
+        
+        int [][] piece = p.getShape(); 
+        int pieceID = p.getId();
+
+		for(int i = 0; i < piece.length; i++) // loop over x position of pentomino
+        {
+            for (int j = 0; j < piece[i].length; j++) // loop over y position of pentomino
+            {
+                if (piece[i][j] == 1)
+                {
+                    // Add the ID of the pentomino to the board if the pentomino occupies board square
+                    // if(copyField[c.x + i][c.y + j] ==-1) return false;
+                    copyField[c.x + i][c.y + j] += (pieceID+1);
+                    
+					if(copyField[c.x + i][c.y + j] != pieceID)
+						return false;
+                }
+            }
+        }
+		return true;
+    }
+
     protected boolean isPlaceable(Piece p,boolean isNewPiece) {
         Coordinate c = p.getCoordinate();
         boolean horOutOfBound = (c.x<=board.getHeight()-p.getShape().length)&&(c.x>=0);
@@ -379,7 +411,7 @@ public class Logic {
     int y = currentPiece.getCoordinate().y;
 
     // Check if the rotated piece is placeable
-    if (isPlaceable(rotatedPiece, new Coordinate(x, y))) {
+    if (isPlaceableRotation(rotatedPiece, new Coordinate(x, y))) {
         // If placeable, remove the current piece and add the rotated one
         board.removePiece(currentPiece);
         board.addPiece(rotatedPiece, rotatedPiece.getCoordinate());
