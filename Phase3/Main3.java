@@ -1,12 +1,74 @@
 package Phase3;
 
-public class Main3 {
+import Phase3.Data3D.DataBuilder;
+import Phase3.Data3D.MyData;
+import Phase3.MyFrontend.MyGUI;
+import Phase3.MyFrontend.SmartGroup;
+import javafx.application.Application;
+import javafx.beans.property.DoubleProperty;
+import javafx.beans.property.SimpleDoubleProperty;
+import javafx.scene.Scene;
+import javafx.scene.input.ScrollEvent;
+import javafx.scene.transform.Rotate;
+import javafx.stage.Stage;
 
+public class Main3 extends Application {
 
+    private double anchorX, anchorY;
+    private double anchorAngelX, anchorAngelY;
+    private DoubleProperty angelX = new SimpleDoubleProperty(0);
+    private DoubleProperty angelY = new SimpleDoubleProperty(0);
+    @Override
+    public void start(Stage stage) throws Exception {
+        int[][][] contaner = new int[10][10][10];
+        MyGUI g = new MyGUI(10,10,10);
+        g.setContainer(contaner);
+        Scene s = new Scene(g.getGroup(),800,800);
+        stage.setScene(s);
+        stage.setTitle("Phase 3");
+        stage.show();
+        initMouse(g.getGroup(), s, stage);
+    }
+
+    private void initMouse(SmartGroup group, Scene scene, Stage stage) {
+        Rotate xRotate, yRotate;
+        group.getTransforms().addAll(
+                xRotate = new Rotate(0, Rotate.X_AXIS),
+                yRotate = new Rotate(0, Rotate.Y_AXIS));
+        xRotate.angleProperty().bind(angelX);
+        yRotate.angleProperty().bind(angelY);
+
+        scene.setOnMousePressed(event -> {
+            anchorX = event.getSceneX();
+            anchorY = event.getSceneY();
+            anchorAngelX = angelX.get();
+            anchorAngelY = angelY.get();
+        });
+
+        scene.setOnMouseDragged(event -> {
+
+            angelX.set(anchorAngelX - (anchorY - event.getSceneY()));
+            angelY.set(anchorAngelY + (anchorX + event.getSceneX()));
+        });
+        scene.addEventHandler(ScrollEvent.SCROLL, event -> {
+
+            double delta = event.getDeltaY();
+
+            group.setTranslateZ(group.getTranslateZ() + delta);
+            // scale.setX(scale.getX() + delta);
+
+            // scale.setY(scale.getY() + delta);
+
+        });
+    }
 
     public static void main(String[] args) {
-        // launch(args);
-        int[][][] contaner = new int[10][10][10];
+
+        DataBuilder dataBuilder = new DataBuilder();
+        dataBuilder.build();
+        System.out.println("wtf");
+        launch(args);
+        
 
 
         //  flipHorizontally(a);
@@ -17,16 +79,16 @@ public class Main3 {
         // rotate90Clockwise(a);
         // rotate90Clockwise(a);
         
-         for (int i = 0; i < contaner.length; i++) {
-            for (int j = 0; j < contaner[i].length; j++) {
-                for (int j2 = 0; j2 <contaner[i][j].length; j2++) {
-                    System.out.print((int)contaner[i][j][j2]);
-                }
-                System.out.println();
-            }
+        //  for (int i = 0; i < contaner.length; i++) {
+        //     for (int j = 0; j < contaner[i].length; j++) {
+        //         for (int j2 = 0; j2 <contaner[i][j].length; j2++) {
+        //             System.out.print((int)contaner[i][j][j2]);
+        //         }
+        //         System.out.println();
+        //     }
 
-            System.out.println();
-         }
+        //     System.out.println();
+        //  }
     }    
     
     
@@ -158,6 +220,9 @@ public class Main3 {
             }
         }
     }
+
+
+    
     
 
 }

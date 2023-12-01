@@ -275,7 +275,7 @@ public class Logic {
             return;
     }
 
-     protected void fillMap(){
+     private void fillMap(){
         map.clear();
         for (int i = 0; i < board.getField().length; i++) {
             for (int j = 0; j < board.getField()[0].length; j++) {

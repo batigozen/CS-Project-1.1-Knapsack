@@ -2,6 +2,10 @@ package Phase3.MyBackend;
 
 import java.util.*;
 
+import Backend.Coordinate;
+import Backend.Piece;
+import Utilities.Helper;
+
 public class Container {
     int[][][] field;
 
@@ -84,8 +88,9 @@ public class Container {
         }
     }
 
-    protected void addPiece3D(Piece3D piece3D, Coordinate3D c) {
+    protected boolean addPiece3D(Piece3D piece3D, Coordinate3D c) {
         
+        if(isPlaceable(piece3D, c)) return false;
         int[][][] shape = piece3D.getShape();
 
         int x = piece3D.getCoordinate().x;
@@ -103,6 +108,8 @@ public class Container {
                 
             }
         }
+        piece3D.setCoordinate(c);
+        return true;
     }
 
     protected int[][][] copyField() {
@@ -195,5 +202,38 @@ public class Container {
     
         return true;
     }
+
+    public static void rotate90Counterclockwise(int[][][] piece) {
+        int depth = piece.length;
+        int rows = piece[0].length;
+        int cols = piece[0][0].length;
+    
+        int[][][] rotatedPiece = new int[depth][cols][rows];
+    
+        for (int d = 0; d < depth; d++) {
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    rotatedPiece[d][cols - 1 - j][i] = piece[d][i][j];
+                }
+            }
+        }
+    
+        // Copy the rotated piece back to the original piece
+        for (int d = 0; d < depth; d++) {
+            for (int i = 0; i < cols; i++) {
+                for (int j = 0; j < rows; j++) {
+                    piece[d][i][j] = rotatedPiece[d][i][j];
+                }
+            }
+        }
+    }
+    
+    public void movePieceToCoordinate(Piece3D piece, Coordinate3D c) {
+        Coordinate3D coordinate3d = piece.getCoordinate();
+        removePiece3D(piece);
+        if(!addPiece3D(piece, c)) addPiece3D(piece, coordinate3d);
+
+    }
+
     
 }

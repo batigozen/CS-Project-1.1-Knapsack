@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
 public class GameScene extends MyScene {
     
     Button pause;
@@ -18,8 +19,10 @@ public class GameScene extends MyScene {
     int sizeWidth =52;
     Group gameBoard;
     Game game;
-    public GameScene(int width, int height) {
+    Stage stage;
+    public GameScene(int width, int height,Stage stage) {
         super(width, height);
+        this.stage = stage;
         state = new int[5][15];
         for (int i = 0; i < state.length; i++) {
             for (int j = 0; j < state[0].length; j++) {
@@ -36,10 +39,12 @@ public class GameScene extends MyScene {
         pause.setTranslateY(600);
         root.getChildren().add(pause);
         pause.setOnAction(e->{
-            if(game!=null) {
-                if(paused) {game.stop();paused = true;} 
-                else {game.start();paused = false;}
-            }
+            // if(game!=null) {
+            //     if(!paused) {game.stop();paused = true;} 
+            //     else {game.start();paused = false;}
+            // }
+            
+                stage.setScene(new IntroScene(width, height, stage).getScene());
         });
     }
 

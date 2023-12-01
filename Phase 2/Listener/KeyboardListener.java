@@ -36,7 +36,7 @@ public class KeyboardListener implements EventHandler<KeyEvent>  {
         else if(keyCode== KeyCode.SPACE){
             board.moveDown();
         }
-        else if(keyCode== KeyCode.SHIFT){
+        else if(keyCode== KeyCode.Z){
             board.rotate();
         }
         else if(keyCode== KeyCode.DOWN){

@@ -80,7 +80,7 @@ public class Game extends AnimationTimer {
         board = new Board(width, height);
         logic = new Logic(board,this);
         
-        gui = new GameScene(height, width);
+        gui = new GameScene(height, width,null);
         startPlayer =false;
         startBot = true;
         keyboardOn = true;
@@ -103,7 +103,7 @@ public class Game extends AnimationTimer {
     
 
     private long lastUpdateTime = 0;
-    private long frameInterval = 100000000000L / 90 ;
+    private long frameInterval = 10000000000L / 10 ;
 
     boolean isNewPiece = true;
     boolean startPlayer;
@@ -149,6 +149,8 @@ public class Game extends AnimationTimer {
                 }
                 else {
                     System.out.println("Stop");
+                    System.out.println("cleared lines: "+ logic.getClearedLines());
+                    System.out.println("Score "+ logic.getScore());
                     this.stop();
                 }
                 
@@ -199,8 +201,10 @@ public class Game extends AnimationTimer {
                     return;
                 }
                 else {
+                    System.out.println("Stop");
+                    System.out.println("cleared lines: "+ logic.getClearedLines());
+                    System.out.println("Score "+ logic.getScore());
                     this.stop();
-                    return;
                 }
                 
             }

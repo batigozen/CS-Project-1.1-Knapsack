@@ -13,15 +13,15 @@ import Frontend.GameScene;
 
 public class AdvancedBot extends Bot{
 
-    // double a = -0.51006;
-    // double b = 0.76066;
-    // double c = -0.35663;
-    // double d = -0.184483;
-     double a=-0.9230448005227385 ;
- double b=0.015878346501673635 ;
- double c=-0.37711016546288456 ;
- double d=-0.09405959765239758 ;
-
+    double a = -0.51006;
+    double b = 0.76066;
+    double c = -0.35663;
+    double d = -0.184483;
+//      double a=-0.9230448005227385 ;
+//  double b=0.015878346501673635 ;
+//  double c=-0.37711016546288456 ;
+//  double d=-0.09405959765239758 ;
+//  double e=-0.9959765239758 ;
 
     Map<Double,Piece> moves;
     public AdvancedBot(Game game,GameScene gui) {
@@ -40,7 +40,7 @@ public class AdvancedBot extends Bot{
         Logic logic = new Logic(board);
         logic.moveMostLeft();
         for (int i = 0; i <= rotations; i++) {
-            for (int j = 0; j < game.getWidth(); j++) {
+            for (int j = 0; j < game.getHeight(); j++) {
                 Board copyField = logic.getBoard().copy();
                 
                 logic.moveDown();
@@ -49,13 +49,16 @@ public class AdvancedBot extends Bot{
                 
                 
                 logic.clearRow();
-                moves.put(chooseMove(board, logic.getClearedLines()), piece);
+                
+                double move = chooseMove(board, logic.getClearedLines());
+              
+                moves.put(move, piece);
                 logic.setClearedLines(0);
                 
                 logic.setBoard(copyField);
                 logic.moveRight();
                 logic.setScore(0);
-
+                
             }
             
             logic.moveMostLeft();
@@ -63,7 +66,7 @@ public class AdvancedBot extends Bot{
         }
 
         
-
+        System.out.println(moves);
         double hieghst= -99999;
         game.getLogic().removePiece(game.getPiece());
         for (double possibility : moves.keySet()) {
@@ -86,7 +89,22 @@ public class AdvancedBot extends Bot{
         
         return (a*aggregateHeight(board))+(b*clearedLines)+(c*holes(board))+(d*bumpiness(board));
     }
-    int aggregateHeight(Board board){
+
+    int findHighestColumn(int[][] board){
+        int counter =999;
+        
+        for(int i=0;i<board.length;i++){
+            loop:
+            for(int j=0;j<board[0].length;j++){
+                if(board[i][j]!=-1){
+                    if(counter > j) counter = j;
+                    break loop;
+                }
+            }
+        }
+        return counter;
+    }
+    double aggregateHeight(Board board){
         int height = 0;
         int[][] field = board.getField();
         outerloop:
@@ -98,7 +116,8 @@ public class AdvancedBot extends Bot{
                 }
             }
         }
-        return height;
+        return map(height, 0, 100, 0, 1);
+        // return height;
     }
 
     int holesFloodFill(int[][] field,Coordinate c){
@@ -131,14 +150,13 @@ public class AdvancedBot extends Bot{
         int holes =0;
         for (int i = 0; i < field[0].length; i++) {
             for (int j = 0; j < field.length; j++) {
-                holes += holesFloodFill(field, new Coordinate(j, i));
+                holes += (holesFloodFill(field, new Coordinate(j, i))>0)?1:0;
             }
         }
-        
         return holes-1;
     }
 
-    int bumpiness(Board board){
+    double bumpiness(Board board){
         int[][] field = board.getField();
         int bumpiness = 0;
         
@@ -152,8 +170,9 @@ public class AdvancedBot extends Bot{
 
             }
         }
-
-        return bumpiness;
+       return map(bumpiness, 0, 10000, 0, 1);
+        // System.out.println(bumpiness);
+        // return bumpiness;
     }
 
     public void setVector(double[] vector){
@@ -163,4 +182,10 @@ public class AdvancedBot extends Bot{
         d= vector[3];
     }
     
+    public static double map(double value, double rangeStart, double rangeEnd, double toRangeStart, double toRangeEnd) {
+
+        double valueConv = (toRangeStart) + ((value - rangeStart) * (toRangeStart - toRangeEnd)) / (rangeStart - rangeEnd);
+    
+        return valueConv;
+      }
 }

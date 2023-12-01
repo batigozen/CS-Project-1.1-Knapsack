@@ -32,22 +32,23 @@ public class BasicBot extends Bot{
         Logic logic = new Logic(board);
         logic.moveMostLeft();
         for (int i = 0; i <= rotations; i++) {
-            for (int j = 0; j < game.getWidth(); j++) {
+            for (int j = 0; j < game.getHeight(); j++) {
                 Board copyField = logic.getBoard().copy();
                 
                 logic.moveDown();
                 
                 Piece piece= logic.getCurrentPiece().copy();
                 
-                highestCol.put(findHighestColumn(logic.getBoard().getField()),piece);
+                int findHighestColumn = findHighestColumn(logic.getBoard().getField());
+                highestCol.put(findHighestColumn,piece);
                 logic.clearRow();
+                clearedLines.put(logic.getClearedLines(), piece.copy());
                 
-                clearedLines.put(logic.getClearedLines(), piece);
+
                 logic.setClearedLines(0);
                 
                 logic.setBoard(copyField);
                 logic.moveRight();
-                logic.setScore(0);
 
             }
             
@@ -56,7 +57,7 @@ public class BasicBot extends Bot{
         }
 
         
-
+        System.out.println(clearedLines);
         int hieghst =0;
         boolean nothingCleared = false;
         for (int integer : clearedLines.keySet()) {

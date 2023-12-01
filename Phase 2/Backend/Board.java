@@ -29,7 +29,7 @@ public class Board {
     
 
     
-    public void removePiece(Piece piece) {
+    protected void removePiece(Piece piece) {
         int[][] shape = piece.getShape();
 
         int x = piece.getCoordinate().x;

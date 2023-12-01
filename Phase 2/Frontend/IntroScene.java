@@ -70,7 +70,7 @@ public class IntroScene extends MyScene {
         startButton.setPrefSize(300, 150);
             startButton.setOnAction(event -> {
                 // Create the new scene (e.g., a new game level or a settings menu)
-                GameScene gameScene = new GameScene(width, height);
+                GameScene gameScene = new GameScene(width, height,stage);
                 Game game;
                 if(bot.equals("p")){
                     game = new Game(15,5,gameScene);
