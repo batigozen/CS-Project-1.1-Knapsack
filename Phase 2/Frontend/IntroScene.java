@@ -14,9 +14,10 @@ public class IntroScene extends MyScene {
     Stage stage;
     int realWidth;
     int realHeight;
-    Image logoImage;
+    ImageView logoImage;
     ImageView logoView;
-
+    ImageView startImage;
+    ImageView levelView;
     
     String bot ="p";
 
@@ -32,10 +33,12 @@ public class IntroScene extends MyScene {
     }
 
     private void logo() {
-        logoImage = new Image("/Assetes/logo-no-background.png");
-        logoView = new ImageView(logoImage);
-        logoView.setScaleX(0.1);
-        logoView.setScaleY(0.1);
+        Image logoImage = new Image("/Assetes/logo-no-background.png");
+        ImageView logoView = new ImageView(logoImage);
+        logoView.setScaleX(0.5);
+        logoView.setScaleY(0.5);
+        logoView.setTranslateX(0);
+        logoView.setTranslateY(0);
         root.getChildren().add(logoView);
     }   
 
@@ -43,12 +46,12 @@ public class IntroScene extends MyScene {
         Image backgroundImage;
         ImageView backgoundView;
        
-        backgroundImage = new Image("/Assetes/background.jpeg");
+        backgroundImage = new Image("/Assetes/tetriswallpaper.jpg");
         backgoundView = new ImageView(backgroundImage);
-        backgoundView.setTranslateX(7*50);
-        backgoundView.setTranslateY(7*50);
-        backgoundView.setScaleX(3.5);
-        backgoundView.setScaleY(7);
+        backgoundView.setTranslateX(0);
+        backgoundView.setTranslateY(0);
+        backgoundView.setScaleX(1);
+        backgoundView.setScaleY(1);
         root.getChildren().add(backgoundView);
     }   
 
@@ -67,7 +70,15 @@ public class IntroScene extends MyScene {
 
     private void startButton() {
         Button startButton = new Button("START GAME");
-        startButton.setPrefSize(300, 150);
+        Image startImage = new Image("/Assetes/startbutton.png");
+        ImageView imageView = new ImageView(startImage);
+        startButton.setGraphic(imageView);
+        startButton.setStyle("-fx-background-color: transparent");
+        startButton.setPrefSize(50, 50);
+        startButton.setScaleX(0.6);
+        startButton.setScaleY(0.6);
+       
+
             startButton.setOnAction(event -> {
                 // Create the new scene (e.g., a new game level or a settings menu)
                 GameScene gameScene = new GameScene(width, height,stage);
@@ -84,23 +95,31 @@ public class IntroScene extends MyScene {
                 stage.setScene(gameScene.getScene());
                 game.start();
             });
-        startButton.setTranslateX(500);
-        startButton.setTranslateY(500);
+        startButton.setTranslateX(-4);
+        startButton.setTranslateY(440);
         root.getChildren().add(startButton);
     }
 
     private void statisticButton() {
         Button statisticButton = new Button("Statistics");
-        statisticButton.setPrefSize(100, 50);
+        Image statsButton = new Image("/Assetes/statsbutton.png");
+        ImageView statGraph = new ImageView(statsButton);
+        statisticButton.setGraphic(statGraph);
+        statisticButton.setStyle("-fx-background-color: transparent");
+        statisticButton.setPrefSize(150, 100);
+        statisticButton.setScaleX(0.9);
+        statisticButton.setScaleY(0.9);
         statisticButton.setOnAction(event->{
                 
                 
                 StatisticsScene statisticScene = new StatisticsScene(15, 15);
                 stage.setScene(statisticScene.getScene());
             });
-            statisticButton.setTranslateX(150);
-            statisticButton.setTranslateY(300);
+            statisticButton.setTranslateX(0);
+            statisticButton.setTranslateY(380);
         root.getChildren().add(statisticButton);
+
+        
     }
 
     private void bots(){
@@ -116,12 +135,18 @@ public class IntroScene extends MyScene {
         level4.setOnAction(e -> bot = "a");
 
 
-        Button levelButtonBot = new Button("Level");
-            levelButtonBot.setPrefSize(100, 50);
+        Button levelButtonBot = new Button("Bot Level");
+        Image botLevel = new Image("/Assetes/botbutton.png");
+        ImageView botButton = new ImageView(botLevel);
+        levelButtonBot.setGraphic(botButton);
+        levelButtonBot.setStyle("-fx-background-color: transparent");
+            levelButtonBot.setPrefSize(150, 100);
             levelButtonBot.setOnMouseClicked(e -> menu.show(levelButtonBot, e.getScreenX(), e.getScreenY()));
         
-        levelButtonBot.setTranslateX(50);
-        levelButtonBot.setTranslateY(50);
+        levelButtonBot.setTranslateX(-40);
+        levelButtonBot.setTranslateY(100);
+        levelButtonBot.setScaleX(0.9);
+        levelButtonBot.setScaleY(0.9);
         root.getChildren().add(levelButtonBot);
     }
     
@@ -142,10 +167,15 @@ public class IntroScene extends MyScene {
 
 
         Button levelButtonDificulty = new Button("Level");
-            levelButtonDificulty.setPrefSize(100, 50);
-            levelButtonDificulty.setOnMouseClicked(e -> levelList.show(levelButtonDificulty, e.getScreenX(), e.getScreenY()));
-        levelButtonDificulty.setTranslateX(100);
-        levelButtonDificulty.setTranslateY(200);
+        Image levelImage = new Image("/Assetes/levelsbutton.png");
+        ImageView levelButton = new ImageView(levelImage);
+        levelButtonDificulty.setGraphic(levelButton);
+        levelButtonDificulty.setStyle("-fx-background-color: transparent");
+        levelButtonDificulty.setOnMouseClicked(e -> levelList.show(levelButtonDificulty, e.getScreenX(), e.getScreenY()));
+        levelButtonDificulty.setTranslateX(20);
+        levelButtonDificulty.setTranslateY(270);
+        levelButtonDificulty.setScaleX(0.9);
+        levelButtonDificulty.setScaleY(0.9);
                root.getChildren().add(levelButtonDificulty);
     }
 

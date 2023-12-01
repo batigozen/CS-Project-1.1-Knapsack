@@ -66,13 +66,13 @@ public class Logic {
                 
                 for (int j = 0; j < board.getHeight();j++) {
                     board.getField()[j][i] = -1;
+                    clearedLines++;
                 }
-                clearedLines++;
                 gravityCheck = true;
-                // System.out.println("cleared lines "+clearedLines);
+                System.out.println("Score = "+ clearedLines);
                 flag = false;
             }
-
+         
         }
         
         if(gravityCheck){
@@ -487,7 +487,7 @@ public class Logic {
 
 
     public void setScore(int score) {
-        this.score = score;
+        this.score = 0;
     }
 
 

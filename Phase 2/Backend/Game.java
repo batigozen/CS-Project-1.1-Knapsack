@@ -100,7 +100,7 @@ public class Game extends AnimationTimer {
 
 
     
-    
+
 
     private long lastUpdateTime = 0;
     private long frameInterval = 10000000000L / 10 ;
@@ -152,6 +152,7 @@ public class Game extends AnimationTimer {
                     System.out.println("cleared lines: "+ logic.getClearedLines());
                     System.out.println("Score "+ logic.getScore());
                     this.stop();
+                    gameOver();
                 }
                 
             }
@@ -183,6 +184,9 @@ public class Game extends AnimationTimer {
     }
 
 
+
+    private void gameOver() {
+    }
 
     private void runBot(long currentTime){
         if (currentTime - lastUpdateTime >= frameInterval) {

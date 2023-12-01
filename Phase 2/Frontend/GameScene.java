@@ -1,5 +1,6 @@
 package Frontend;
 
+import Backend.Logic;
 import Backend.Game;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -8,6 +9,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+
+import javafx.scene.text.Font;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.text.Text;
 public class GameScene extends MyScene {
     
     Button pause;
@@ -50,8 +56,6 @@ public class GameScene extends MyScene {
 
     @Override
     public void drawScene() {
-
-
         gameBoard.getChildren().clear();
         for (int i = 0; i <= state.length; i++)
         {
@@ -73,10 +77,28 @@ public class GameScene extends MyScene {
                 
                 r.setFill(getColorOfID(state[i][j]));
                 gameBoard.getChildren().add(r);
+
+                 Rectangle infoBox = new Rectangle(350, 100, 300,400);
+                 infoBox.setFill(Color.TRANSPARENT);
+                 infoBox.setStroke(Color.BLACK);
+                gameBoard.getChildren().add(infoBox);
+
+      Text scoreText = new Text("Score = " + game.getScore());
+        scoreText.setFont(new Font(35)); 
+        scoreText.setTranslateX(400); 
+        scoreText.setTranslateY(150);
+        gameBoard.getChildren().add(scoreText);  
+
+        Text gameLevel = new Text("Level = " + game.getScore());
+        scoreText.setFont(new Font(35)); 
+        scoreText.setTranslateX(400); 
+        scoreText.setTranslateY(140);
+        gameBoard.getChildren().add(gameLevel);  
+        
+            
             }
         }
     }
-    
 
     private Color getColorOfID(int i)
     {
