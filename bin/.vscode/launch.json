@@ -4,13 +4,29 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-        
+        {
+            "type": "java",
+            "name": "TetrisGUI",
+            "request": "launch",
+            "mainClass": "GUI_Jan.TetrisGUI",
+            "projectName": "project-1.1_4f485a50",
+            "vmArgs": "--module-path C:/Users/Admin/OneDrive/Documents/javafx/javafx-sdk-21.0.1/lib --add-modules javafx.controls,javafx.fxml  --add-opens javafx.base/com.sun.javafx=ALL-UNNAMED  --add-opens javafx.graphics/com.sun.glass.utils=ALL-UNNAMED --add-opens javafx.graphics/com.sun.javafx.tk=ALL-UNNAMED",
+        },  
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "App",
+            "projectName": "project-1.1_4f485a50",
+            "vmArgs": "--module-path C:/Users/Admin/OneDrive/Documents/javafx/javafx-sdk-21.0.1/lib --add-modules javafx.controls,javafx.fxml  --add-opens javafx.base/com.sun.javafx=ALL-UNNAMED  --add-opens javafx.graphics/com.sun.glass.utils=ALL-UNNAMED --add-opens javafx.graphics/com.sun.javafx.tk=ALL-UNNAMED",
+        },
         {
             "type": "java",
             "name": "mainWin",
             "request": "launch",
             "mainClass": "GeneticAlgorithm.mainWin",
-            "projectName": "project-1.1_afb5a5b8"
+            "projectName": "project-1.1_afb5a5b8",
+            "vmArgs": "--module-path C:/Users/Admin/OneDrive/Documents/javafx/javafx-sdk-21.0.1/lib --add-modules javafx.controls,javafx.fxml  --add-opens javafx.base/com.sun.javafx=ALL-UNNAMED  --add-opens javafx.graphics/com.sun.glass.utils=ALL-UNNAMED --add-opens javafx.graphics/com.sun.javafx.tk=ALL-UNNAMED",
         },
         {
             "type": "java",
@@ -18,13 +34,14 @@
             "request": "launch",
             "mainClass": "App",
             "projectName": "project-1.1_afb5a5b8",
-            "vmArgs": "--module-path F:/Users/alfaa/Downloads/openjfx-21.0.1_windows-x64_bin-sdk/javafx-sdk-21.0.1/lib --add-modules javafx.controls,javafx.fxml"
+            "vmArgs": "--module-path C:/Users/Admin/OneDrive/Documents/javafx/javafx-sdk-21.0.1/lib --add-modules javafx.controls,javafx.fxml  --add-opens javafx.base/com.sun.javafx=ALL-UNNAMED  --add-opens javafx.graphics/com.sun.glass.utils=ALL-UNNAMED --add-opens javafx.graphics/com.sun.javafx.tk=ALL-UNNAMED",
         },
         {
             "type": "java",
             "name": "Current File",
             "request": "launch",
-            "mainClass": "${file}"
+            "mainClass": "${file}",
+            "vmArgs": "--module-path C:/Users/Admin/OneDrive/Documents/javafx/javafx-sdk-21.0.1/lib --add-modules javafx.controls,javafx.fxml  --add-opens javafx.base/com.sun.javafx=ALL-UNNAMED  --add-opens javafx.graphics/com.sun.glass.utils=ALL-UNNAMED --add-opens javafx.graphics/com.sun.javafx.tk=ALL-UNNAMED",
         }
     ]
 }
