@@ -100,7 +100,7 @@ public class Game extends AnimationTimer {
 
 
     
-    
+
 
     private long lastUpdateTime = 0;
     private long frameInterval = 100000000000L / 90 ;
@@ -150,6 +150,7 @@ public class Game extends AnimationTimer {
                 else {
                     System.out.println("Stop");
                     this.stop();
+                    gameOver();
                 }
                 
             }
@@ -181,6 +182,9 @@ public class Game extends AnimationTimer {
     }
 
 
+
+    private void gameOver() {
+    }
 
     private void runBot(long currentTime){
         if (currentTime - lastUpdateTime >= frameInterval) {
