@@ -1,29 +1,34 @@
 package Frontend;
 
+import  Backend.Game;
+import javafx.event.ActionEvent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ContextMenu;
 
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
-import Backend.Game;
+
 
 public class IntroScene extends MyScene {
 
-    Stage stage;
+    public static Stage stage;
     int realWidth;
     int realHeight;
     ImageView logoImage;
     ImageView logoView;
     ImageView startImage;
     ImageView levelView;
-    
-    String bot ="p";
+    int level = 90;
+    public static String bot ="p";
 
     public IntroScene(int width, int height,Stage stage) {
         super(width, height);
-        this.stage = stage; 
+        IntroScene.stage = stage; 
         this.realHeight = height*50;
         this.realWidth = width*50;
         
@@ -42,28 +47,28 @@ public class IntroScene extends MyScene {
         root.getChildren().add(logoView);
     }   
 
-    private void backgound() {
+    private void background() {
         Image backgroundImage;
-        ImageView backgoundView;
+        ImageView backgroundView;
        
         backgroundImage = new Image("/Assetes/tetriswallpaper.jpg");
-        backgoundView = new ImageView(backgroundImage);
-        backgoundView.setTranslateX(0);
-        backgoundView.setTranslateY(0);
-        backgoundView.setScaleX(1);
-        backgoundView.setScaleY(1);
-        root.getChildren().add(backgoundView);
+        backgroundView = new ImageView(backgroundImage);
+        backgroundView.setTranslateX(0);
+        backgroundView.setTranslateY(0);
+        backgroundView.setScaleX(1);
+        backgroundView.setScaleY(1);
+        root.getChildren().add(backgroundView);
     }   
 
     @Override
     public void drawScene() {
-        backgound();
+        background();
         logo();
         startButton();
         statisticButton();
         bots();
         levelButton();
-       
+        
     }
 
     
@@ -81,14 +86,14 @@ public class IntroScene extends MyScene {
 
             startButton.setOnAction(event -> {
                 // Create the new scene (e.g., a new game level or a settings menu)
-                GameScene gameScene = new GameScene(width, height,stage);
+                GameScene gameScene = new GameScene(width, height, stage);
                 Game game;
                 if(bot.equals("p")){
-                    game = new Game(15,5,gameScene);
+                    game = new Game(15,5,gameScene,level);
                     gameScene.setGame(game);
                 }
                 else{
-                    game = new Game(bot,15,5,gameScene);
+                    game = new Game(bot,15,5,gameScene, level);
                     gameScene.setGame(game);
                 }
 
@@ -122,7 +127,7 @@ public class IntroScene extends MyScene {
         
     }
 
-    private void bots(){
+    public void bots(){
         ContextMenu menu = new ContextMenu();
         MenuItem level1 = new MenuItem("Player");
         MenuItem level2 = new MenuItem("Bot 1");
@@ -140,8 +145,8 @@ public class IntroScene extends MyScene {
         ImageView botButton = new ImageView(botLevel);
         levelButtonBot.setGraphic(botButton);
         levelButtonBot.setStyle("-fx-background-color: transparent");
-            levelButtonBot.setPrefSize(150, 100);
-            levelButtonBot.setOnMouseClicked(e -> menu.show(levelButtonBot, e.getScreenX(), e.getScreenY()));
+        levelButtonBot.setPrefSize(150, 100);
+        levelButtonBot.setOnMouseClicked(e -> menu.show(levelButtonBot, e.getScreenX(), e.getScreenY()));
         
         levelButtonBot.setTranslateX(-40);
         levelButtonBot.setTranslateY(100);
@@ -155,15 +160,15 @@ public class IntroScene extends MyScene {
     private void levelButton() {
         //Context Menu as a Level menue to choose from
         ContextMenu levelList = new ContextMenu();
-            MenuItem level1 = new MenuItem("Level1");
-            MenuItem level2 = new MenuItem("Level2");
-            MenuItem level3 = new MenuItem("Level3");
-            levelList.getItems().addAll(level1,level2,level3);
+        MenuItem level1 = new MenuItem("Level1");
+        MenuItem level3 = new MenuItem("Level3");
+        MenuItem level2 = new MenuItem("Level2");
+        levelList.getItems().addAll(level1,level2,level3);
 
         //Give the menue items an action
-        level1.setOnAction(e -> System.out.println("Pussy, Level 1, really?"));
-        level2.setOnAction(e -> System.out.println("Mid, you and the level"));
-        level3.setOnAction(e -> System.out.println("Puh, that's gonna be though"));
+        level1.setOnAction(e -> level = 100);
+        level2.setOnAction(e -> level = 400);
+        level3.setOnAction(e -> level = 900);
 
 
         Button levelButtonDificulty = new Button("Level");

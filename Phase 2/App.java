@@ -1,7 +1,7 @@
 
 import Bots.GABot.BotTrainer;
 import Frontend.IntroScene;
-import GeneticAlgorithm.GA;
+import  GeneticAlgorithm.GA;
 import javafx.application.Application;
 import javafx.stage.Stage;
 

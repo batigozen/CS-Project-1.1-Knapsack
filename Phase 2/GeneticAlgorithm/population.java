@@ -1,4 +1,4 @@
-package GeneticAlgorithm;
+package  GeneticAlgorithm;
 
 import java.util.ArrayList;
 

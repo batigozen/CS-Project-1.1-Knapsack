@@ -1,11 +1,12 @@
-package GeneticAlgorithm;
+package  GeneticAlgorithm;
 
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-import Backend.Game;
+import Frontend.IntroScene;
+import  Backend.Game;
 import Utilities.Data;
 public class DNA {
 
@@ -29,7 +30,7 @@ public class DNA {
 
   void fitness() {
 
-    Game game = new Game("a",15, 5,genes);
+    Game game = new Game("a",15, 5,genes, IntroScene.stage);
     
     
     for (int i = 0; i < genes.length*2; i++) {

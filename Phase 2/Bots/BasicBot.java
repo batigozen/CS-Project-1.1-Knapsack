@@ -1,10 +1,10 @@
 package Bots;
 
-import Backend.Board;
-import Backend.Game;
-import Backend.Logic;
-import Backend.Piece;
 import Frontend.GameScene;
+import  Backend.Board;
+import  Backend.Game;
+import  Backend.Logic;
+import  Backend.Piece;
 
 import java.util.Map;
 import java.util.HashMap;
@@ -32,23 +32,22 @@ public class BasicBot extends Bot{
         Logic logic = new Logic(board);
         logic.moveMostLeft();
         for (int i = 0; i <= rotations; i++) {
-            for (int j = 0; j < game.getHeight(); j++) {
+            for (int j = 0; j < game.getWidth(); j++) {
                 Board copyField = logic.getBoard().copy();
                 
                 logic.moveDown();
                 
                 Piece piece= logic.getCurrentPiece().copy();
                 
-                int findHighestColumn = findHighestColumn(logic.getBoard().getField());
-                highestCol.put(findHighestColumn,piece);
+                highestCol.put(findHighestColumn(logic.getBoard().getField()),piece);
                 logic.clearRow();
-                clearedLines.put(logic.getClearedLines(), piece.copy());
                 
-
+                clearedLines.put(logic.getClearedLines(), piece);
                 logic.setClearedLines(0);
                 
                 logic.setBoard(copyField);
                 logic.moveRight();
+                logic.setScore(0);
 
             }
             
@@ -57,7 +56,7 @@ public class BasicBot extends Bot{
         }
 
         
-        System.out.println(clearedLines);
+
         int hieghst =0;
         boolean nothingCleared = false;
         for (int integer : clearedLines.keySet()) {

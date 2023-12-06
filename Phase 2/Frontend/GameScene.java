@@ -1,34 +1,95 @@
 package Frontend;
 
-import Backend.Logic;
-import Backend.Game;
+import  Backend.Game;
+import  Backend.Logic;
+import Testing.DataStorage;
+// import Testing.testing;
+import Utilities.Data;
+import javafx.event.ActionEvent;
+import javafx.geometry.Insets;
 import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
-
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
+
+import Testing.DataStorage;
+
+
 public class GameScene extends MyScene {
     
-    Button pause;
-    boolean paused;
+private AudioPlayer audioPlayer;
+private boolean isInitialized = false;
+private Canvas nextPieceCanvas;
+private Group nextPieceGroup;
+
+    Stage stage;
+    public static boolean paused = false;
     int size = 50;
     int[][] state;
     char nextPiece;
-    int sizeHeight =46;
-    int sizeWidth =52;
+    int sizeHeight = 46;
+    int sizeWidth = 52;
     Group gameBoard;
+    String bot = "p";
     Game game;
-    Stage stage;
-    public GameScene(int width, int height,Stage stage) {
+    int level = 90;
+
+
+   // --------test----------
+
+
+    static DataStorage dataStorage = new DataStorage();
+    
+    
+
+    //--------test----------
+    public GameScene(int width, int height, Stage stage) {
+        
         super(width, height);
         this.stage = stage;
+        pause = new Button("Pause");
+        quitButton = new Button("QUIT");
+        repeatButton = new Button("REPEAT");
+        goBackButton = new Button("BACK"); 
+        background();
+      
+
+        if (!isInitialized) {
+            initializePieces();
+            isInitialized = true;
+        }
+     
+
+
+        
         state = new int[5][15];
         for (int i = 0; i < state.length; i++) {
             for (int j = 0; j < state[0].length; j++) {
@@ -37,26 +98,22 @@ public class GameScene extends MyScene {
         }
         gameBoard = new Group();
         root.getChildren().add(gameBoard);
-
-        pause = new Button();
-        pause.setScaleX(2);
-        pause.setScaleY(2);
-        pause.setTranslateX(600);
-        pause.setTranslateY(600);
-        root.getChildren().add(pause);
-        pause.setOnAction(e->{
-            // if(game!=null) {
-            //     if(!paused) {game.stop();paused = true;} 
-            //     else {game.start();paused = false;}
-            // }
-            
-                stage.setScene(new IntroScene(width, height, stage).getScene());
-        });
+        nextPieceGroup();
     }
+
+    private void initializePieces(){
+        pauseButton();
+        goBackButton();
+        restartButton();
+        quitButton();
+        music();
+    }
+
 
     @Override
     public void drawScene() {
         gameBoard.getChildren().clear();
+        nextPieceGroup.getChildren().clear();
         for (int i = 0; i <= state.length; i++)
         {
             Line l =new Line(i * size, 0, i * size, state[0].length * size);
@@ -78,9 +135,9 @@ public class GameScene extends MyScene {
                 r.setFill(getColorOfID(state[i][j]));
                 gameBoard.getChildren().add(r);
 
-                 Rectangle infoBox = new Rectangle(350, 100, 300,400);
-                 infoBox.setFill(Color.TRANSPARENT);
-                 infoBox.setStroke(Color.BLACK);
+                Rectangle infoBox = new Rectangle(350, 100, 300,400);
+                infoBox.setFill(Color.WHITE);
+                infoBox.setStroke(Color.WHITE);
                 gameBoard.getChildren().add(infoBox);
 
       Text scoreText = new Text("Score = " + game.getScore());
@@ -94,10 +151,23 @@ public class GameScene extends MyScene {
         scoreText.setTranslateX(400); 
         scoreText.setTranslateY(140);
         gameBoard.getChildren().add(gameLevel);  
+
+
+       
+        char nextPiece = game.getNextPieceName(); 
+        updateNextPieceDisplay(nextPiece);
         
-            
+        
             }
         }
+    }
+
+
+    private void nextPieceGroup() {
+        nextPieceGroup = new Group();
+        nextPieceGroup.setTranslateX(420); 
+        nextPieceGroup.setTranslateY(250); 
+        root.getChildren().add(nextPieceGroup);
     }
 
     private Color getColorOfID(int i)
@@ -118,7 +188,10 @@ public class GameScene extends MyScene {
         else {return Color.GRAY;}
     }
 
+//--------testing--------
 
+
+//--------testing--------
    
     public void setState(int[][] state) {
         if(state == null)
@@ -141,5 +214,152 @@ public class GameScene extends MyScene {
     public void setGame(Game game) {
         this.game = game;
     }
+
+
+    private void background() {
+        Image backgroundImage;
+        ImageView backgroundView;
+       
+        backgroundImage = new Image("/Assetes/tetriswallpaper.jpg");
+        backgroundView = new ImageView(backgroundImage);
+        backgroundView.setTranslateX(0);
+        backgroundView.setTranslateY(0);
+        backgroundView.setScaleX(1);
+        backgroundView.setScaleY(1);
+        root.getChildren().add(backgroundView);
+    }   
+Button quitButton;
+        public void quitButton(){
+        
+        quitButton.setFont(Font.font("Arial", FontWeight.BOLD, 15));
+        quitButton.setBackground(new Background(new BackgroundFill(Color.GOLDENROD, new CornerRadii(5), Insets.EMPTY)));
+        quitButton.setTextFill(Color.WHITE);
+        quitButton.setScaleX(1.5);
+        quitButton.setScaleY(1.5);
+        quitButton.setTranslateX(550);
+        quitButton.setTranslateY(600);
+        disableFocus();
+        root.getChildren().add(quitButton);
+        quitButton.setOnAction(e -> {
+        exit(stage);
+        });
+        }
+
+
+        //private Button quitButton = new Button();
+      
+        public void exit (Stage stage){
+        Alert alert = new Alert(AlertType.CONFIRMATION);
+        alert.setTitle("Exiting");
+        alert.setHeaderText("You are about to exit Pentris");
+        alert.setContentText("Do you really want to exit the game?");
+
+        if(alert.showAndWait().get() == ButtonType.OK){
+            System.out.println("You successfully left the Game");
+            stage.close();
+        }
+    }
+
+
+Button pause;
+    public void pauseButton(){
+        
+        pause.setFont(Font.font("Arial", FontWeight.BOLD, 15));
+        pause.setBackground(new Background(new BackgroundFill(Color.RED, new CornerRadii(5), Insets.EMPTY)));
+        pause.setTextFill(Color.WHITE);
+        pause.setScaleX(1.5);
+        pause.setScaleY(1.5);
+        pause.setTranslateX(650);
+        pause.setTranslateY(600);
+        // Focus no
+        disableFocus();
+
+        root.getChildren().add(pause);
+        pause.setOnAction(e->{
+            if(game!=null) {
+                if(!paused) {game.stop();paused = true;} 
+                else {game.start();paused = false;}
+            }
+        });
+    }
+
     
+
+    public void music(){
+        // String musicFile = "Phase 2/Assetes/LittleDoYouKnowCryBaby.mp3";
+        // audioPlayer = new AudioPlayer(musicFile);
+        // audioPlayer.play();
+    }
+
+    Button goBackButton;   
+    public void goBackButton(){
+        
+        disableFocus();
+        goBackButton.setOnAction(e -> {
+        IntroScene introScene = new IntroScene(size, size, stage);  
+        stage.setScene(introScene.getScene());
+        });
+        goBackButton.setFont(Font.font("Arial", FontWeight.BOLD, 15));
+        goBackButton.setBackground(new Background(new BackgroundFill(Color.ROSYBROWN, new CornerRadii(5), Insets.EMPTY)));
+        goBackButton.setTextFill(Color.WHITE);
+        goBackButton.setScaleX(1.5);
+        goBackButton.setScaleY(1.5);
+        goBackButton.setTranslateX(440);
+        goBackButton.setTranslateY(600);
+        root.getChildren().add(goBackButton);
+    }
+Button repeatButton;
+    public void restartButton(){
+        
+        repeatButton.setOnAction(e -> {
+            GameScene gameScene = new GameScene(width, height, stage);
+            Game game;
+            if(bot.equals("p")){
+                game = new Game(15,5,gameScene, level);
+                gameScene.setGame(game);
+            }
+            else{
+                game = new Game(bot,15,5,gameScene, level);
+                gameScene.setGame(game);
+            }
+    
+            stage.setScene(gameScene.getScene());
+            game.start();
+        });
+
+        repeatButton.setFont(Font.font("Arial", FontWeight.BOLD, 15));
+        repeatButton.setBackground(new Background(new BackgroundFill(Color.GOLD, new CornerRadii(5), Insets.EMPTY)));
+        repeatButton.setTextFill(Color.WHITE);
+        repeatButton.setScaleX(1.5);
+        repeatButton.setScaleY(1.5);
+        repeatButton.setTranslateX(300);
+        repeatButton.setTranslateY(600);
+        disableFocus();
+        root.getChildren().add(repeatButton);
+    }
+
+
+    private void updateNextPieceDisplay(char nextPiece) {
+
+        int nextPieceID = Data.getID(nextPiece);
+        int[][] shape = Data.getShape(nextPiece);
+        double cellSize = 40; 
+
+        for (int i = 0; i < shape.length; i++) {
+            for (int j = 0; j < shape[i].length; j++) {
+                if (shape[i][j] == 1) {
+                    Rectangle rect = new Rectangle(i * cellSize, j * cellSize, cellSize, cellSize);
+                    rect.setFill(getColorOfID(nextPieceID));
+                    nextPieceGroup.getChildren().add(rect);
+                }
+            }
+        }
+    }
+
+    private void disableFocus() {
+        pause.setFocusTraversable(false);
+        goBackButton.setFocusTraversable(false);
+        quitButton.setFocusTraversable(false);
+        repeatButton.setFocusTraversable(false);
+    }
 }

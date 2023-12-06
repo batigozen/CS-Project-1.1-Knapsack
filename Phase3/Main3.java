@@ -1,7 +1,6 @@
 package Phase3;
 
 import Phase3.Data3D.DataBuilder;
-import Phase3.Data3D.MyData;
 import Phase3.MyFrontend.MyGUI;
 import Phase3.MyFrontend.SmartGroup;
 import javafx.application.Application;

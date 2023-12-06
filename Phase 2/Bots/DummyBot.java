@@ -1,8 +1,9 @@
 package Bots;
 
-import Backend.Coordinate;
-import Backend.Game;
 import java.util.Random;
+
+import  Backend.Coordinate;
+import  Backend.Game;
 public class DummyBot extends Bot {
     
     Random rand;

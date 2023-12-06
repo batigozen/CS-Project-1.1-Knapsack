@@ -2,7 +2,7 @@ package Bots.GABot;
 
 import java.util.Random;
 
-import Backend.Game;
+import  Backend.Game;
 
 public class Individual{
 

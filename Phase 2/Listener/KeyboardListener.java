@@ -1,7 +1,8 @@
 package Listener;
 
 
-import Backend.Game;
+import Frontend.GameScene;
+import  Backend.Game;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -11,6 +12,7 @@ public class KeyboardListener implements EventHandler<KeyEvent>  {
 
     Game board;
     Scene scene;
+
 
     
 
@@ -27,21 +29,28 @@ public class KeyboardListener implements EventHandler<KeyEvent>  {
     @Override
     public void handle(KeyEvent key) {
         KeyCode keyCode = key.getCode();
-        if(keyCode== KeyCode.RIGHT){
+        //before the not was gone
+        
+        if(keyCode== KeyCode.RIGHT && !GameScene.paused){
             board.moveRight();
         }
-        else if(keyCode== KeyCode.LEFT){
+        else if(keyCode== KeyCode.LEFT && !GameScene.paused){
             board.moveLeft();
         }
-        else if(keyCode== KeyCode.SPACE){
-            board.moveDown();
+        else if(keyCode== KeyCode.SPACE && !GameScene.paused){
+            if (board.keyboardOn || board.startBot) {
+                board.moveDown();
+                board.updateGUI();
+            }
+            
         }
-        else if(keyCode== KeyCode.Z){
+        else if(keyCode== KeyCode.SHIFT && !GameScene.paused){
             board.rotate();
         }
-        else if(keyCode== KeyCode.DOWN){
+        else if(keyCode== KeyCode.DOWN && !GameScene.paused){
             board.moveDownOne();
         }
+        
         
 
 

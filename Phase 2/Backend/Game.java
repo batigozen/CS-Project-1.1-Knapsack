@@ -1,4 +1,4 @@
-package Backend;
+package  Backend;
 
 import java.util.Random;
 
@@ -7,10 +7,13 @@ import Bots.BasicBot;
 import Bots.Bot;
 import Bots.DummyBot;
 import Frontend.GameScene;
+import Frontend.IntroScene;
 import Listener.KeyboardListener;
+import Testing.DataStorage;
 import Utilities.Data;
 import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 public class Game extends AnimationTimer {
     
@@ -22,11 +25,11 @@ public class Game extends AnimationTimer {
 
     KeyboardListener listener;
     GameScene gui;
-    boolean keyboardOn;
+    public boolean keyboardOn;
     Bot bot;
     char[] genes;
 
-    public Game(int width,int height,GameScene gui){
+    public Game(int width,int height,GameScene gui,int level){
         this.width = width;
         this.height = height;
         board = new Board(width, height);
@@ -36,9 +39,11 @@ public class Game extends AnimationTimer {
         listener = new KeyboardListener(this,gui.getScene());
         startPlayer = true;
         startBot = false;
+        
+        frameInterval = 100000000000L / level;
     }
 
-    public Game(String botName,int width,int height,GameScene gui){
+    public Game(String botName,int width,int height,GameScene gui, int level){
         this.width = width;
         this.height = height;
         board = new Board(width, height);
@@ -54,6 +59,8 @@ public class Game extends AnimationTimer {
             this.bot = new BasicBot(this,gui);
         else if(botName.equalsIgnoreCase("AdvancedBot")||botName.equalsIgnoreCase("a"))
             this.bot = new AdvancedBot(this,gui);
+
+            frameInterval = 100000000000L / level;
 
     }
     public Game(String botName,int width,int height){
@@ -74,13 +81,13 @@ public class Game extends AnimationTimer {
 
     }
 
-    public Game(String botName,int width,int height,Character[] genes){
+    public Game(String botName,int width,int height,Character[] genes, Stage stage){
         this.width = width;
         this.height = height;
         board = new Board(width, height);
         logic = new Logic(board,this);
         
-        gui = new GameScene(height, width,null);
+        gui = new GameScene(height, width, stage);
         startPlayer =false;
         startBot = true;
         keyboardOn = true;
@@ -100,14 +107,19 @@ public class Game extends AnimationTimer {
 
 
     
-
-
-    private long lastUpdateTime = 0;
-    private long frameInterval = 10000000000L / 10 ;
-
     boolean isNewPiece = true;
     boolean startPlayer;
-    boolean startBot;
+
+    private long lastUpdateTime = 0;
+   
+    private long frameInterval ;
+
+    
+    
+
+
+    
+    public static boolean startBot;
     @Override
     public void handle(long currentTime) {
         if(startPlayer){
@@ -149,10 +161,10 @@ public class Game extends AnimationTimer {
                 }
                 else {
                     System.out.println("Stop");
-                    System.out.println("cleared lines: "+ logic.getClearedLines());
-                    System.out.println("Score "+ logic.getScore());
                     this.stop();
                     gameOver();
+                    int finalScore = getScore(); // Assuming getScore() gives you the final score
+                    DataStorage.addScore(finalScore);
                 }
                 
             }
@@ -201,14 +213,15 @@ public class Game extends AnimationTimer {
                     addPieceToBoard();
                     
                     updateGUI();
+                    
                     // bot.play();
                     return;
                 }
                 else {
-                    System.out.println("Stop");
-                    System.out.println("cleared lines: "+ logic.getClearedLines());
-                    System.out.println("Score "+ logic.getScore());
                     this.stop();
+                    int finalScore = getScore(); // Assuming getScore() gives you the final score
+                    DataStorage.addScore(finalScore);
+                    return;
                 }
                 
             }
@@ -292,7 +305,7 @@ public class Game extends AnimationTimer {
     }
 
 
-    private void updateGUI() {
+    public void updateGUI() {
         gui.setState(board.getField());
     }
     
@@ -456,8 +469,6 @@ public class Game extends AnimationTimer {
     public long getFrameInterval() {
         return frameInterval;
     }
-
-
 
     public void setFrameInterval(long frameInterval) {
         this.frameInterval = frameInterval;

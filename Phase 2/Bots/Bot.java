@@ -1,7 +1,7 @@
 package Bots;
 
-import Backend.Game;
-import Backend.Piece;
+import  Backend.Game;
+import  Backend.Piece;
 
 public abstract class Bot {
 

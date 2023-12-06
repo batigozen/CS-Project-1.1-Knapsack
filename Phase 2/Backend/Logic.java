@@ -1,4 +1,4 @@
-package Backend;
+package  Backend;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -37,13 +37,20 @@ public class Logic {
 
     void addScore(int lines){
 
-        if(lines==1) score += 10;
-        else if(lines==2) score += 25;
-        else if(lines==3) score += 40;
-        else if(lines==4) score += 70;
+        if(lines==0) score += 0;
+        else if(lines==1) score += 1;
+        else if(lines==2) score += 2;
+        else if(lines==3) score += 3;
+        else if(lines==4) score += 4;
         
-        else if(lines==5) score += 90;
-        else if(lines>5) score += 100;
+        else if(lines==5) score += 5;
+        else if(lines==6) score += 6;
+        else if(lines==7) score += 7;
+        else if(lines==8) score += 8;
+        else if(lines==9) score += 9;
+        else if(lines==10) score += 10;
+        else if(lines==11) score += 11;
+        else if(lines>11) score += 12;
         else return;
     }
 
@@ -275,7 +282,7 @@ public class Logic {
             return;
     }
 
-     private void fillMap(){
+     protected void fillMap(){
         map.clear();
         for (int i = 0; i < board.getField().length; i++) {
             for (int j = 0; j < board.getField()[0].length; j++) {
@@ -487,7 +494,7 @@ public class Logic {
 
 
     public void setScore(int score) {
-        this.score = 0;
+        this.score = score;
     }
 
 
