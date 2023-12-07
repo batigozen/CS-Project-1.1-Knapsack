@@ -5,6 +5,13 @@ import  Backend.Logic;
 import Testing.DataStorage;
 // import Testing.testing;
 import Utilities.Data;
+import java.io.File;
+import java.net.MalformedURLException;
+import java.net.URL;
+import javafx.animation.Animation;
+import javafx.animation.AnimationTimer;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.geometry.Insets;
 import javafx.scene.Group;
@@ -39,7 +46,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-
+import javafx.util.Duration;
 import Testing.DataStorage;
 
 
@@ -62,7 +69,7 @@ private Group nextPieceGroup;
     Game game;
     int level = 90;
 
-
+    String name;
    // --------test----------
 
 
@@ -71,10 +78,11 @@ private Group nextPieceGroup;
     
 
     //--------test----------
-    public GameScene(int width, int height, Stage stage) {
+    public GameScene(int width, int height, Stage stage,String name) {
         
         super(width, height);
         this.stage = stage;
+        this.name = name;
         pause = new Button("Pause");
         quitButton = new Button("QUIT");
         repeatButton = new Button("REPEAT");
@@ -107,11 +115,13 @@ private Group nextPieceGroup;
         restartButton();
         quitButton();
         music();
+        animation();
     }
 
 
     @Override
     public void drawScene() {
+        
         gameBoard.getChildren().clear();
         nextPieceGroup.getChildren().clear();
         for (int i = 0; i <= state.length; i++)
@@ -139,26 +149,28 @@ private Group nextPieceGroup;
                 infoBox.setFill(Color.WHITE);
                 infoBox.setStroke(Color.WHITE);
                 gameBoard.getChildren().add(infoBox);
+    
+      
+        
+            }
+        }
+        if(game!= null){
+            Text scoreText = new Text("Score = " + game.getScore());
+            scoreText.setFont(new Font(35)); 
+            scoreText.setTranslateX(400); 
+            scoreText.setTranslateY(150);
+            gameBoard.getChildren().add(scoreText);  
 
-      Text scoreText = new Text("Score = " + game.getScore());
-        scoreText.setFont(new Font(35)); 
-        scoreText.setTranslateX(400); 
-        scoreText.setTranslateY(150);
-        gameBoard.getChildren().add(scoreText);  
-
-        Text gameLevel = new Text("Level = " + game.getScore());
-        scoreText.setFont(new Font(35)); 
-        scoreText.setTranslateX(400); 
-        scoreText.setTranslateY(140);
-        gameBoard.getChildren().add(gameLevel);  
+            Text gameLevel = new Text("Level = " + game.getScore());
+            scoreText.setFont(new Font(35)); 
+            scoreText.setTranslateX(400); 
+            scoreText.setTranslateY(140);
+            gameBoard.getChildren().add(gameLevel);  
 
 
        
-        char nextPiece = game.getNextPieceName(); 
-        updateNextPieceDisplay(nextPiece);
-        
-        
-            }
+            char nextPiece = game.getNextPieceName(); 
+            updateNextPieceDisplay(nextPiece);
         }
     }
 
@@ -296,7 +308,9 @@ Button pause;
         
         disableFocus();
         goBackButton.setOnAction(e -> {
-        IntroScene introScene = new IntroScene(size, size, stage);  
+            game.stop();
+        IntroScene introScene = new IntroScene(15, 15, stage);  
+        
         stage.setScene(introScene.getScene());
         });
         goBackButton.setFont(Font.font("Arial", FontWeight.BOLD, 15));
@@ -312,10 +326,11 @@ Button repeatButton;
     public void restartButton(){
         
         repeatButton.setOnAction(e -> {
-            GameScene gameScene = new GameScene(width, height, stage);
+            this.game.stop();
+            GameScene gameScene = new GameScene(width, height, stage,name);
             Game game;
             if(bot.equals("p")){
-                game = new Game(15,5,gameScene, level);
+                game = new Game(15,5,gameScene, level,name);
                 gameScene.setGame(game);
             }
             else{
@@ -362,4 +377,50 @@ Button repeatButton;
         quitButton.setFocusTraversable(false);
         repeatButton.setFocusTraversable(false);
     }
+
+    private int currentImageIndex = 0;
+    private int currentX = 500;
+    private void animation(){
+        ImageView imageView = new ImageView();
+        root.getChildren().add(imageView);
+        AnimationTimer timeline = new AnimationTimer() {
+
+            @Override
+            public void handle(long arg0) {
+               if(currentX < 0) currentX =800;
+                    if(currentImageIndex>=IMAGE_PATHS.length) currentImageIndex = 0;
+                    // Load the next image
+                    URL url;
+                    try {
+                        url = new File(IMAGE_PATHS[currentImageIndex]).toURI().toURL();
+                         Image nextImage = new Image(url.toExternalForm());
+                    imageView.setImage(nextImage); 
+                    currentImageIndex = (currentImageIndex + 1) % IMAGE_PATHS.length;
+                    imageView.setTranslateX(currentX);
+                    currentX--;
+                    } catch (MalformedURLException e) {
+                        // TODO Auto-generated catch block
+                        e.printStackTrace();
+                    }
+                   
+                    
+                    // Move to the next image index (looping back to the first image if needed)
+                   
+            }
+        };
+        
+        timeline.start();
+    }
+
+    private static final String[] IMAGE_PATHS = {"Phase 2/Assetes/Sprite/sprite1.png",
+                                                 "Phase 2/Assetes/Sprite/sprite2.png",
+                                                 "Phase 2/Assetes/Sprite/sprite3.png",
+                                                 "Phase 2/Assetes/Sprite/sprite4.png",
+                                                 "Phase 2/Assetes/Sprite/sprite5.png",
+                                                 "Phase 2/Assetes/Sprite/sprite6.png",
+                                                 "Phase 2/Assetes/Sprite/sprite7.png",
+                                                 "Phase 2/Assetes/Sprite/sprite8.png",
+                                                 "Phase 2/Assetes/Sprite/sprite9.png",
+                                                 "Phase 2/Assetes/Sprite/sprite10.png"
+                                                  };
 }

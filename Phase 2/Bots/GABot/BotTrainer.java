@@ -8,13 +8,13 @@ public class BotTrainer {
     float mutationRate;
     Generation population;
     public BotTrainer(){
-        popMax = 1000;
-        mutationRate = 0.02f;
+        popMax = 100;
+        mutationRate = 0.002f;
         population = new Generation( mutationRate, popMax);
 
     }
 
-    public void start(){
+    public double[] start(){
         // File file = new File("Experiments.csv");
         // PrintWriter out = new PrintWriter(file);
         // int x = 1;
@@ -22,17 +22,14 @@ public class BotTrainer {
 
         
         long time = System.currentTimeMillis();
-        while (!population.finished()) {
-            System.out.println("natural; selection");
+
+        while (!population.finished()&&population.generations<50) {
             population.naturalSelection();
-            System.out.println("Generate");
             population.generate();
-            System.out.println("fitness");
             population.calcFitness();
             // population.allPhrases();
-
             System.out.println(population.getBest());
-
+            printProgress(population.generations*2);
         }
 
         System.out.println(population.getGenerations());
@@ -43,9 +40,21 @@ public class BotTrainer {
 
         // }
         // out.close();
+        return population.getBestDouble();
     }
 
 
-    
+    private static void printProgress(int progress) {
+        System.out.print("\033[H\033[2J");  
+        System.out.flush();  
+        System.out.print("\u001B[31m");
+        System.out.println("Training bot in progress "+progress+"%");
+        for(int i = 0; i < progress; i++){
+            // Something that allows user input/interaction capable to stop the progressbar
+            System.out.print("█");
+            
+        }
+        System.out.println("\u001B[0m");
+    }
 
 }

@@ -76,7 +76,6 @@ public class Logic {
                     clearedLines++;
                 }
                 gravityCheck = true;
-                System.out.println("Score = "+ clearedLines);
                 flag = false;
             }
          

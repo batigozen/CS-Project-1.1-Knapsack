@@ -1,15 +1,18 @@
-package  Backend;
+package Backend;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Random;
-
 import Bots.AdvancedBot;
 import Bots.BasicBot;
 import Bots.Bot;
 import Bots.DummyBot;
+import Bots.GABot.BotTrainer;
 import Frontend.GameScene;
-import Frontend.IntroScene;
+import GeneticAlgorithm.GA;
 import Listener.KeyboardListener;
-import Testing.DataStorage;
 import Utilities.Data;
 import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;
@@ -28,8 +31,10 @@ public class Game extends AnimationTimer {
     public boolean keyboardOn;
     Bot bot;
     char[] genes;
-
-    public Game(int width,int height,GameScene gui,int level){
+    String playerName;
+    int level = 90;
+    String name;
+    public Game(int width,int height,GameScene gui,int level, String playername){
         this.width = width;
         this.height = height;
         board = new Board(width, height);
@@ -39,11 +44,13 @@ public class Game extends AnimationTimer {
         listener = new KeyboardListener(this,gui.getScene());
         startPlayer = true;
         startBot = false;
+        this.playerName = playername;
+        frameInterval = 100000000000L/level;
         
-        frameInterval = 100000000000L / level;
     }
+    
 
-    public Game(String botName,int width,int height,GameScene gui, int level){
+    public Game(String botName,int width,int height,GameScene gui,int level){
         this.width = width;
         this.height = height;
         board = new Board(width, height);
@@ -55,13 +62,32 @@ public class Game extends AnimationTimer {
         keyboardOn = true;
         if(botName.equalsIgnoreCase("Dummy")||botName.equalsIgnoreCase("D"))
             this.bot = new DummyBot(this);
-        else if(botName.equalsIgnoreCase("BasicBot")||botName.equalsIgnoreCase("B"))
+        else if(botName.equalsIgnoreCase("BasicBot")||botName.equalsIgnoreCase("B")){
+            GA ga = new GA(botName);
+            Character[] bestSeq = ga.start();
+            genes = new char[bestSeq.length];
+            for (int i = 0; i < bestSeq.length; i++) {
+                this.genes[i]=bestSeq[i];
+            }
             this.bot = new BasicBot(this,gui);
+        }
         else if(botName.equalsIgnoreCase("AdvancedBot")||botName.equalsIgnoreCase("a"))
+            {
+                BotTrainer kid = new BotTrainer();
+            double[] array=kid.start();
+
             this.bot = new AdvancedBot(this,gui);
-
-            frameInterval = 100000000000L / level;
-
+            ((AdvancedBot) bot).setVector(array);
+            GA ga = new GA(botName);
+            Character[] bestSeq = ga.start();
+            genes=new char[bestSeq.length];
+            for (int i = 0; i < bestSeq.length; i++) {
+                this.genes[i]=bestSeq[i];
+            }
+                
+            }
+            frameInterval = 100000000000L/level;
+            playerName = botName;
     }
     public Game(String botName,int width,int height){
         this.width = width;
@@ -76,8 +102,10 @@ public class Game extends AnimationTimer {
             this.bot = new DummyBot(this);
         else if(botName.equalsIgnoreCase("BasicBot")||botName.equalsIgnoreCase("B"))
             this.bot = new BasicBot(this,gui);
-        else if(botName.equalsIgnoreCase("AdvancedBot")||botName.equalsIgnoreCase("a"))
+        else if(botName.equalsIgnoreCase("AdvancedBot")||botName.equalsIgnoreCase("a")){
             this.bot = new AdvancedBot(this,gui);
+        }
+        playerName = botName;
 
     }
 
@@ -87,7 +115,7 @@ public class Game extends AnimationTimer {
         board = new Board(width, height);
         logic = new Logic(board,this);
         
-        gui = new GameScene(height, width, stage);
+        gui = new GameScene(height, width,stage,botName);
         startPlayer =false;
         startBot = true;
         keyboardOn = true;
@@ -107,19 +135,14 @@ public class Game extends AnimationTimer {
 
 
     
-    boolean isNewPiece = true;
-    boolean startPlayer;
+
 
     private long lastUpdateTime = 0;
-   
-    private long frameInterval ;
+    private long frameInterval = 100000000000L / 90 ;
 
-    
-    
-
-
-    
-    public static boolean startBot;
+    boolean isNewPiece = true;
+    boolean startPlayer;
+    public boolean startBot;
     @Override
     public void handle(long currentTime) {
         if(startPlayer){
@@ -146,7 +169,6 @@ public class Game extends AnimationTimer {
             
             if(isNewPiece){
                 initPieces();
-                System.out.println("next piece : "+ nextPiece.getName());
                  if(logic.isPlaceable(piece,isNewPiece)){
                     keyboardOn = false;
                     board.addPiece(piece,nextPiece);
@@ -160,11 +182,8 @@ public class Game extends AnimationTimer {
                     return;
                 }
                 else {
-                    System.out.println("Stop");
                     this.stop();
                     gameOver();
-                    int finalScore = getScore(); // Assuming getScore() gives you the final score
-                    DataStorage.addScore(finalScore);
                 }
                 
             }
@@ -198,29 +217,38 @@ public class Game extends AnimationTimer {
 
 
     private void gameOver() {
+        
+        try {
+            File file = new File("Players.txt");
+            BufferedWriter writer = new BufferedWriter(new FileWriter("Players.txt",true));
+            
+            String s = playerName+" : "+ getScore()+"\n";
+            writer.write(s);
+            
+            writer.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
 
     private void runBot(long currentTime){
         if (currentTime - lastUpdateTime >= frameInterval) {
-            // System.out.println("Score : "+ getScore());
             piece = board.getCurrentPiece();
             
             if(isNewPiece){
                 initPieces();
-                System.out.println("next piece : "+ nextPiece.getName());
                 if(logic.isPlaceable(piece,isNewPiece)){
                    
                     addPieceToBoard();
                     
                     updateGUI();
-                    
                     // bot.play();
                     return;
                 }
                 else {
                     this.stop();
-                    int finalScore = getScore(); // Assuming getScore() gives you the final score
-                    DataStorage.addScore(finalScore);
+                    gameOver();
                     return;
                 }
                 
@@ -327,20 +355,7 @@ public class Game extends AnimationTimer {
             counter++;
             return new Piece(shape, id, name, coordinate);
         }
-        if(bot!=null){
-            if(counter==12) counter = 0;
-       
-        // int[] shapes = {8,9,2,5,10,3,6,0,11,1,7,4};//runs forever
-        int[] shapes = {0,6,8,7,11,4,5,3,10,9,1,2};//runs forever
-        int r = shapes[counter];
         
-        // int r = new Random().nextInt(12);
-        counter++;
-        int[][] shape = Data.getShape(r);
-        int fix = r==1 ? 2:1;
-        Coordinate coordinate = new Coordinate((height/2)-fix,0);
-        return new Piece(shape, r, Data.PENTLETTERS[r],coordinate);
-        }
         else{
             int r = new Random().nextInt(12);
             int[][] shape = Data.getShape(r);
@@ -469,6 +484,8 @@ public class Game extends AnimationTimer {
     public long getFrameInterval() {
         return frameInterval;
     }
+
+
 
     public void setFrameInterval(long frameInterval) {
         this.frameInterval = frameInterval;

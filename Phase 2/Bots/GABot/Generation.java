@@ -92,8 +92,24 @@ public class Generation {
 
     if (worldrecord >= perfectScore)
       finished = true;
-    System.out.println("fitness "+ population[index].fitness);
     return population[index].getPhrase();
+  }
+
+   double[] getBestDouble() {
+    float worldrecord = 0.0f;
+    int index = 0;
+    for (int i = 0; i < population.length; i++) {
+      if (population[i].fitness > worldrecord) {
+        index = i;
+        worldrecord = population[i].fitness;
+      }
+    }
+
+    if (worldrecord >= perfectScore)
+      finished = true;
+   ;
+    
+    return population[index].genes;
   }
 
   boolean finished() {

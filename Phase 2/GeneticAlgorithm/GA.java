@@ -1,4 +1,4 @@
-package  GeneticAlgorithm;
+package GeneticAlgorithm;
 
 
 
@@ -7,11 +7,13 @@ public class GA {
     String target;
     int popMax;
     float mutationRate;
-    population population;
-    public GA(){
+    Population population;
+    String bot;
+    public GA(String bot){
+        this.bot = bot;
     }
 
-    public void start(){
+    public Character[] start(){
         // File file = new File("Experiments.csv");
         // PrintWriter out = new PrintWriter(file);
         // int x = 1;
@@ -21,22 +23,17 @@ public class GA {
         // if (i > 100) {
         // x++;
         // }
-        popMax = 1000;
+        popMax = 100;
         mutationRate = 0.02f;
-        population = new population( mutationRate, popMax);
+        population = new Population( mutationRate, popMax, bot);
 
         long time = System.currentTimeMillis();
         while (!population.finished()) {
-            System.out.println("natural; selection");
             population.naturalSelection();
-            System.out.println("Generate");
             population.generate();
-            System.out.println("fitness");
             population.calcFitness();
-            // population.allPhrases();
-
             System.out.println(population.getBest());
-
+            printProgress(population.generations);
         }
 
         System.out.println(population.getGenerations());
@@ -47,7 +44,20 @@ public class GA {
 
         // }
         // out.close();
+        return population.getBestArray();
     }
 
     
+    private static void printProgress(int progress) {
+        // System.out.print("\033[H\033[2J");  
+        // System.out.flush();  
+        System.out.print("\u001B[34m");
+        System.out.println("Finding best sequence in progress "+progress+"%");
+        for(int i = 0; i < progress; i++){
+            // Something that allows user input/interaction capable to stop the progressbar
+            System.out.print("█");
+            
+        }
+        System.out.println("\u001B[0m");
+    }
 }

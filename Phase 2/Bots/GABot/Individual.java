@@ -2,7 +2,7 @@ package Bots.GABot;
 
 import java.util.Random;
 
-import  Backend.Game;
+import Backend.Game;
 
 public class Individual{
 
@@ -27,7 +27,6 @@ public class Individual{
     String phrase = "{";
     for (int i = 0; i < genes.length; i++) {
       phrase += genes[i]+", ";
-      System.out.println((double) genes[i]);
     }
     phrase += "}";
 

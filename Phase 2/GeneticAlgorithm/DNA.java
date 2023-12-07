@@ -1,20 +1,20 @@
-package  GeneticAlgorithm;
+package GeneticAlgorithm;
 
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-import Frontend.IntroScene;
-import  Backend.Game;
+import Backend.Game;
 import Utilities.Data;
 public class DNA {
 
   Character[] genes;
   float fitness;
-  static int counter = 0;
+  String bot;
 
-  DNA() {
+  DNA(String bot) {
+    this.bot = bot;
     genes = new Character[12];
     for (int i = 0; i < genes.length; i++) {
       genes[i] = Data.PENTLETTERS[i];
@@ -30,7 +30,7 @@ public class DNA {
 
   void fitness() {
 
-    Game game = new Game("a",15, 5,genes, IntroScene.stage);
+    Game game = new Game(bot,15, 5,genes,null);
     
     
     for (int i = 0; i < genes.length*2; i++) {
@@ -76,7 +76,7 @@ public class DNA {
         }
 
     }
-    DNA child = new DNA();
+    DNA child = new DNA(bot);
     child.setGenes(offspringGenes);
     return child;
 }

@@ -38,7 +38,7 @@ public class KeyboardListener implements EventHandler<KeyEvent>  {
             board.moveLeft();
         }
         else if(keyCode== KeyCode.SPACE && !GameScene.paused){
-            if (board.keyboardOn || board.startBot) {
+            if (board.isKeyboardOn() || board.startBot) {
                 board.moveDown();
                 board.updateGUI();
             }

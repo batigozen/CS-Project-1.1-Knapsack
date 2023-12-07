@@ -1,21 +1,22 @@
-package  GeneticAlgorithm;
+package GeneticAlgorithm;
 
 import java.util.ArrayList;
 
 
-public class population {
+public class Population {
   float mutationRate;
   DNA[] population;
   ArrayList<DNA> matingPool;
   int generations;
   boolean finished;
   int perfectScore;
-
-  population(float m, int num) {
+  String bot;
+  Population(float m, int num,String bot) {
     mutationRate = m;
     population = new DNA[num];
+    this.bot = bot;
     for (int i = 0; i < population.length; i++) {
-      population[i] = new DNA();
+      population[i] = new DNA(bot);
     }
     calcFitness();
     matingPool = new ArrayList<DNA>();
@@ -94,6 +95,22 @@ public class population {
       finished = true;
     System.out.println("fitness "+ population[index].fitness);
     return population[index].getPhrase();
+  }
+
+  Character[] getBestArray() {
+    float worldrecord = 0.0f;
+    int index = 0;
+    for (int i = 0; i < population.length; i++) {
+      if (population[i].fitness > worldrecord) {
+        index = i;
+        worldrecord = population[i].fitness;
+      }
+    }
+
+    if (worldrecord >= perfectScore)
+      finished = true;
+    System.out.println("fitness "+ population[index].fitness);
+    return population[index].genes;
   }
 
   boolean finished() {

@@ -73,12 +73,9 @@ public class BasicBot extends Bot{
         if(nothingCleared){
             
             game.getLogic().addPiece(highestCol.get(hieghst),highestCol.get(hieghst).getCoordinate());
-            
-            // System.out.println("column = "+ hieghst);
         }
         else{
             game.getLogic().addPiece(clearedLines.get(hieghst),clearedLines.get(hieghst).getCoordinate());
-            // System.out.println("cleared row = "+ hieghst);
         }
 
     }
