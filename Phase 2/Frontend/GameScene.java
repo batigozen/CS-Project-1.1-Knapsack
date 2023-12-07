@@ -325,7 +325,7 @@ Button repeatButton;
         int nextPieceID = Data.getID(nextPiece);
         int[][] shape = Data.getShape(nextPiece);
         double cellSize = 40; 
-        
+
         for (int i = 0; i < shape.length; i++) {
             for (int j = 0; j < shape[i].length; j++) {
                 if (shape[i][j] == 1) {
@@ -360,7 +360,6 @@ Button repeatButton;
         AnimationTimer timeline = new AnimationTimer() {
             private long lastUpdateTime = 0;
             private long frameInterval = 10000000000L / 90 ;
-            int counter = 0;
             @Override
             public void handle(long currentTime) {
             //    if(currentX < 0) currentX =800;
@@ -375,7 +374,6 @@ Button repeatButton;
                     currentImageIndex = (currentImageIndex + 1);
                     imageView.setTranslateX(currentX);
                     lastUpdateTime = currentTime;
-                    System.out.println(counter++);
                     } catch (MalformedURLException e) {
                         e.printStackTrace();
                     }

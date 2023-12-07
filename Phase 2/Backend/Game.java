@@ -4,6 +4,7 @@ import Bots.AdvancedBot;
 import Bots.BasicBot;
 import Bots.Bot;
 import Bots.DummyBot;
+import Frontend.AudioPlayer;
 import Frontend.GameScene;
 import Listener.KeyboardListener;
 import Utilities.Data;
@@ -255,7 +256,8 @@ public class Game extends AnimationTimer {
     private void gameOver() {
         
         try {
-            
+            AudioPlayer player = new AudioPlayer("Phase 2/Assetes/gameover.wav");
+            player.play();
             BufferedWriter writer = new BufferedWriter(new FileWriter("Players.txt",true));
             String s = playerName+" : "+ getScore()+"\n";
             writer.write(s);
