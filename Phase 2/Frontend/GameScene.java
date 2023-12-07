@@ -1,22 +1,14 @@
 package Frontend;
 
 import  Backend.Game;
-import  Backend.Logic;
-import Testing.DataStorage;
-// import Testing.testing;
 import Utilities.Data;
 import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
-import javafx.animation.Animation;
 import javafx.animation.AnimationTimer;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.event.ActionEvent;
 import javafx.geometry.Insets;
 import javafx.scene.Group;
 import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -24,37 +16,21 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.CycleMethod;
-import javafx.scene.paint.LinearGradient;
-import javafx.scene.paint.Stop;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BackgroundPosition;
-import javafx.scene.layout.BackgroundRepeat;
-import javafx.scene.layout.BackgroundSize;
-import javafx.scene.layout.Border;
-import javafx.scene.layout.BorderStroke;
-import javafx.scene.layout.BorderStrokeStyle;
-import javafx.scene.layout.BorderWidths;
 import javafx.scene.layout.CornerRadii;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import javafx.util.Duration;
-import Testing.DataStorage;
 
 
 public class GameScene extends MyScene {
     
 private AudioPlayer audioPlayer;
 private boolean isInitialized = false;
-private Canvas nextPieceCanvas;
 private Group nextPieceGroup;
 
     Stage stage;
@@ -70,14 +46,7 @@ private Group nextPieceGroup;
     int level = 90;
 
     String name;
-   // --------test----------
-
-
-    static DataStorage dataStorage = new DataStorage();
-    
-    
-
-    //--------test----------
+  
     public GameScene(int width, int height, Stage stage,String name) {
         
         super(width, height);
@@ -114,7 +83,7 @@ private Group nextPieceGroup;
         goBackButton();
         restartButton();
         quitButton();
-        music();
+        musicOn();
         animation();
     }
 
@@ -199,11 +168,6 @@ private Group nextPieceGroup;
         else if(i==20) {return Color.PINK;}
         else {return Color.GRAY;}
     }
-
-//--------testing--------
-
-
-//--------testing--------
    
     public void setState(int[][] state) {
         if(state == null)
@@ -258,7 +222,6 @@ Button quitButton;
         }
 
 
-        //private Button quitButton = new Button();
       
         public void exit (Stage stage){
         Alert alert = new Alert(AlertType.CONFIRMATION);
@@ -283,7 +246,6 @@ Button pause;
         pause.setScaleY(1.5);
         pause.setTranslateX(650);
         pause.setTranslateY(600);
-        // Focus no
         disableFocus();
 
         root.getChildren().add(pause);
@@ -297,10 +259,14 @@ Button pause;
 
     
 
-    public void music(){
-        // String musicFile = "Phase 2/Assetes/LittleDoYouKnowCryBaby.mp3";
-        // audioPlayer = new AudioPlayer(musicFile);
-        // audioPlayer.play();
+    public void musicOn(){
+        String musicFile = "Phase 2/Assetes/LittleDoYouKnowCryBaby.wav";
+        audioPlayer = new AudioPlayer(musicFile);
+        audioPlayer.play();
+    }
+    public void musicOff(){
+        
+        audioPlayer.stop();
     }
 
     Button goBackButton;   
@@ -359,7 +325,7 @@ Button repeatButton;
         int nextPieceID = Data.getID(nextPiece);
         int[][] shape = Data.getShape(nextPiece);
         double cellSize = 40; 
-
+        
         for (int i = 0; i < shape.length; i++) {
             for (int j = 0; j < shape[i].length; j++) {
                 if (shape[i][j] == 1) {
@@ -369,6 +335,7 @@ Button repeatButton;
                 }
             }
         }
+
     }
 
     private void disableFocus() {
@@ -381,46 +348,49 @@ Button repeatButton;
     private int currentImageIndex = 0;
     private int currentX = 500;
     private void animation(){
+        pathes = new String[65];
+        for (int i = 1; i <= pathes.length; i++) {
+            if(i<22) 
+                pathes[i-1] = path+"e" + i+".png";
+            else
+                pathes[i-1] = path + i+".png";
+        }
         ImageView imageView = new ImageView();
         root.getChildren().add(imageView);
         AnimationTimer timeline = new AnimationTimer() {
-
+            private long lastUpdateTime = 0;
+            private long frameInterval = 10000000000L / 90 ;
+            int counter = 0;
             @Override
-            public void handle(long arg0) {
-               if(currentX < 0) currentX =800;
-                    if(currentImageIndex>=IMAGE_PATHS.length) currentImageIndex = 0;
+            public void handle(long currentTime) {
+            //    if(currentX < 0) currentX =800;
+            if (currentTime - lastUpdateTime >= frameInterval) {
+                    if(currentImageIndex>=pathes.length) currentImageIndex = 0;
                     // Load the next image
                     URL url;
                     try {
-                        url = new File(IMAGE_PATHS[currentImageIndex]).toURI().toURL();
+                        url = new File(pathes[currentImageIndex]).toURI().toURL();
                          Image nextImage = new Image(url.toExternalForm());
                     imageView.setImage(nextImage); 
-                    currentImageIndex = (currentImageIndex + 1) % IMAGE_PATHS.length;
+                    currentImageIndex = (currentImageIndex + 1);
                     imageView.setTranslateX(currentX);
-                    currentX--;
+                    lastUpdateTime = currentTime;
+                    System.out.println(counter++);
                     } catch (MalformedURLException e) {
-                        // TODO Auto-generated catch block
                         e.printStackTrace();
                     }
                    
                     
                     // Move to the next image index (looping back to the first image if needed)
                    
-            }
+            }}
         };
         
         timeline.start();
     }
 
-    private static final String[] IMAGE_PATHS = {"Phase 2/Assetes/Sprite/sprite1.png",
-                                                 "Phase 2/Assetes/Sprite/sprite2.png",
-                                                 "Phase 2/Assetes/Sprite/sprite3.png",
-                                                 "Phase 2/Assetes/Sprite/sprite4.png",
-                                                 "Phase 2/Assetes/Sprite/sprite5.png",
-                                                 "Phase 2/Assetes/Sprite/sprite6.png",
-                                                 "Phase 2/Assetes/Sprite/sprite7.png",
-                                                 "Phase 2/Assetes/Sprite/sprite8.png",
-                                                 "Phase 2/Assetes/Sprite/sprite9.png",
-                                                 "Phase 2/Assetes/Sprite/sprite10.png"
-                                                  };
+    String path = "Phase 2/Assetes/Sprite/sprit";
+    
+
+    private String[] pathes;
 }

@@ -6,7 +6,7 @@ public class Board {
     
     private int width;
     private int height;
-    private int[][] field;// Change the size of it
+    private int[][] field; //Change the size of it
     private Piece currentPiece;
     private Piece nextPiece;
 

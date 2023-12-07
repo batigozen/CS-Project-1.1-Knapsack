@@ -4,29 +4,28 @@ package GeneticAlgorithm;
 
 public class GA {
 
-    String target;
     int popMax;
     float mutationRate;
     Population population;
     String bot;
+    double[] vector;
     public GA(String bot){
         this.bot = bot;
     }
 
+    public GA(String bot,double[] vector){
+        this.bot = bot;
+        this.vector = vector;
+    }
+
     public Character[] start(){
-        // File file = new File("Experiments.csv");
-        // PrintWriter out = new PrintWriter(file);
-        // int x = 1;
-        // for (int i = 0; i < 1000; i += 10) {
 
-        target = "HELLO WORLD";
-        // if (i > 100) {
-        // x++;
-        // }
-        popMax = 100;
+        popMax = 1000;
         mutationRate = 0.02f;
-        population = new Population( mutationRate, popMax, bot);
-
+        if(bot.equalsIgnoreCase("AdvancedBot")||bot.equalsIgnoreCase("a"))
+            population = new Population( mutationRate, popMax, bot,vector);
+        else
+            population = new Population( mutationRate, popMax, bot);
         long time = System.currentTimeMillis();
         while (!population.finished()) {
             population.naturalSelection();
@@ -42,15 +41,13 @@ public class GA {
 
         System.out.println(time1 + "," + popMax + "," + mutationRate + "," + population.getGenerations());
 
-        // }
-        // out.close();
         return population.getBestArray();
     }
 
     
-    private static void printProgress(int progress) {
-        // System.out.print("\033[H\033[2J");  
-        // System.out.flush();  
+    private void printProgress(int progress) {
+        System.out.print("\033[H\033[2J");  
+        System.out.flush();  
         System.out.print("\u001B[34m");
         System.out.println("Finding best sequence in progress "+progress+"%");
         for(int i = 0; i < progress; i++){

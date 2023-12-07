@@ -1,43 +1,45 @@
-// package Testing;
+package Testing;
 
-// import java.io.BufferedWriter;
-// import java.io.FileWriter;
-// import java.io.IOException;
-// import java.text.SimpleDateFormat;
-// import java.util.Date;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import GeneticAlgorithm.GA;
+import java.util.*;
 
-// import Backend.Game;
-// import Backend.Logic;
-// import Frontend.IntroScene;
-
-// // bot = "p" = Player;
-// // bot = "d" = Dummy Bot;
-// // bot = "b" = Basic Bot;
-// // bot = "a" = Advanced Bot; 
-
-// import Backend.Logic;
-
-// public class testing {
+public class testing {
     
 
-// public static void main(String[] args) {
+public static void main(String[] args) {
     
-// //     testing testing = new testing();
-// //     int score = Logic.getScore();
-// //     testing.writeScoreToFile(score);
-// // }
+   
 
-// public void writeScoreToFile(int score) {
-//     String fileName = "game_scores.txt"; 
-//     //SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
-//     //String dateString = formatter.format(new Date());
+    Set<String> seq = new HashSet<>();
+    try (BufferedWriter writer = new BufferedWriter(new FileWriter("BasicBot1.csv", true))) {
+        for (int i = 0; i < 50; i++) {
+           
+            GA ga = new GA("b");
+            Character[] chars = ga.start();
+            String line = "";
+            
+            for (int j = 0; j < chars.length; j++) {
+                if(j==chars.length-1)
+                    line+= chars[j]+"\n";
+                else
+                    line+= chars[j]+",";
+            }
+            if(!seq.contains(line)){
+                seq.add(line);
+                writer.append(line);
+            }
+        }
+        
+       
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    
+    
+}
 
-//     try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true))) {
-//         String line = score + "," + "\n";
-//         writer.write(line);
-//     } catch (IOException e) {
-//         e.printStackTrace();
-//     }
-// }
 
-// }
+}

@@ -1,23 +1,17 @@
 package Backend;
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.Random;
 import Bots.AdvancedBot;
 import Bots.BasicBot;
 import Bots.Bot;
 import Bots.DummyBot;
-import Bots.GABot.BotTrainer;
 import Frontend.GameScene;
-import GeneticAlgorithm.GA;
 import Listener.KeyboardListener;
 import Utilities.Data;
 import javafx.animation.AnimationTimer;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
+import java.util.*;
+import java.io.*;
 public class Game extends AnimationTimer {
     
     Board board;
@@ -63,27 +57,68 @@ public class Game extends AnimationTimer {
         if(botName.equalsIgnoreCase("Dummy")||botName.equalsIgnoreCase("D"))
             this.bot = new DummyBot(this);
         else if(botName.equalsIgnoreCase("BasicBot")||botName.equalsIgnoreCase("B")){
-            GA ga = new GA(botName);
-            Character[] bestSeq = ga.start();
-            genes = new char[bestSeq.length];
-            for (int i = 0; i < bestSeq.length; i++) {
-                this.genes[i]=bestSeq[i];
-            }
-            this.bot = new BasicBot(this,gui);
+            Scanner scanner;
+                try {
+                    scanner = new Scanner(new File("BasicBot1.csv"));
+                    List<String> list = new ArrayList<>();
+
+                    while (scanner.hasNext()) {
+                        list.add(scanner.nextLine());
+                    }
+                    String line = list.get(4);
+
+                String[] split = line.split(",");
+                
+                this.genes = new char[12];
+                for (int i = 0; i < split.length; i++) {
+                    
+                        this.genes[i] = split[i].charAt(0);
+                }
+                
+                
+                this.bot = new BasicBot(this,gui);
+                scanner.close();
+            
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                }
+                
+            
+                
+            
+            
         }
         else if(botName.equalsIgnoreCase("AdvancedBot")||botName.equalsIgnoreCase("a"))
             {
-                BotTrainer kid = new BotTrainer();
-            double[] array=kid.start();
-
-            this.bot = new AdvancedBot(this,gui);
-            ((AdvancedBot) bot).setVector(array);
-            GA ga = new GA(botName);
-            Character[] bestSeq = ga.start();
-            genes=new char[bestSeq.length];
-            for (int i = 0; i < bestSeq.length; i++) {
-                this.genes[i]=bestSeq[i];
-            }
+                Scanner scanner;
+                try {
+                    scanner = new Scanner(new File("AdvancedBot.csv"));
+                    List<String> list = new ArrayList<>();
+                    while (scanner.hasNext()) {
+                        list.add(scanner.nextLine());
+                    }
+                    String line = list.get(0);
+                    
+                String[] split = line.split(",");
+                double[] vector= new double[4];
+                this.genes = new char[12];
+                for (int i = 0; i < split.length; i++) {
+                    if(i<4){System.out.println(split[i]);
+                        vector[i] = Double.parseDouble(split[i]);}
+                    else
+                        this.genes[i-4] = split[i].charAt(0);
+                }
+                
+                
+                this.bot = new AdvancedBot(this,gui);
+                ((AdvancedBot) bot).setVector(vector);
+                scanner.close();
+            
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                }
+                
+            
                 
             }
             frameInterval = 100000000000L/level;
@@ -109,13 +144,12 @@ public class Game extends AnimationTimer {
 
     }
 
-    public Game(String botName,int width,int height,Character[] genes, Stage stage){
+    public Game(String botName,int width,int height,Character[] genes, Stage stage,double[] vector){
         this.width = width;
         this.height = height;
         board = new Board(width, height);
         logic = new Logic(board,this);
         
-        gui = new GameScene(height, width,stage,botName);
         startPlayer =false;
         startBot = true;
         keyboardOn = true;
@@ -123,8 +157,10 @@ public class Game extends AnimationTimer {
             this.bot = new DummyBot(this);
         else if(botName.equalsIgnoreCase("BasicBot")||botName.equalsIgnoreCase("B"))
             this.bot = new BasicBot(this,gui);
-        else if(botName.equalsIgnoreCase("AdvancedBot")||botName.equalsIgnoreCase("a"))
+        else if(botName.equalsIgnoreCase("AdvancedBot")||botName.equalsIgnoreCase("a")){
             this.bot = new AdvancedBot(this,gui);
+            ((AdvancedBot)bot).setVector(vector);
+        }
         this.genes = new char[genes.length];
         for (int i = 0; i < genes.length; i++) {
             this.genes[i] = genes[i];
@@ -219,13 +255,13 @@ public class Game extends AnimationTimer {
     private void gameOver() {
         
         try {
-            File file = new File("Players.txt");
-            BufferedWriter writer = new BufferedWriter(new FileWriter("Players.txt",true));
             
+            BufferedWriter writer = new BufferedWriter(new FileWriter("Players.txt",true));
             String s = playerName+" : "+ getScore()+"\n";
             writer.write(s);
-            
             writer.close();
+
+            
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -243,7 +279,6 @@ public class Game extends AnimationTimer {
                     addPieceToBoard();
                     
                     updateGUI();
-                    // bot.play();
                     return;
                 }
                 else {

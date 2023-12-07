@@ -13,14 +13,11 @@ import  Backend.Piece;
 
 public class AdvancedBot extends Bot{
 
-    // double a = -0.51006;
-    // double b = 0.76066;
-    // double c = -0.35663;
-    // double d = -0.184483;
-    double a=-0.9230448005227385 ;
-    double b=0.015878346501673635 ;
-    double c=-0.37711016546288456 ;
-    double d=-0.09405959765239758 ;
+   
+    double a;
+    double b ;
+    double c ;
+    double d ;
 
 
     Map<Double,Piece> moves;

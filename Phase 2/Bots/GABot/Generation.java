@@ -52,7 +52,6 @@ public class Generation {
       if (population[i].fitness == maxFitness) {
         for (int j = 0; j < n; j++) { // and pick two random numbers
           matingPool.add(population[i]);
-          // System.out.println("population[i] = " + population[i].getPhrase());
         }
       }
     }

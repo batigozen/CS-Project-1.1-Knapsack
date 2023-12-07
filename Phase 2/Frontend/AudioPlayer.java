@@ -1,35 +1,34 @@
 package Frontend;
 
 
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import java.io.File;
 
-public class AudioPlayer {
-    private MediaPlayer mediaPlayer;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 
+public class AudioPlayer {
+    // private MediaPlayer mediaPlayer;
+Clip clip;
     public AudioPlayer(String musicFile) {
         try {
-            Media sound = new Media(new File(musicFile).toURI().toString());
-            System.out.println("URI String: " + sound);
-            mediaPlayer = new MediaPlayer(sound);
+            File musicPath = new File(musicFile);
+            AudioInputStream aStream = AudioSystem.getAudioInputStream(musicPath);
+            clip = AudioSystem.getClip();
+            clip.open(aStream);
+           
         } catch (Exception e) {
             System.err.println("Error with playing audio: " + e.getMessage());
         }
     }
 
     public void play() {
-        if (mediaPlayer != null) {
-            mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE); // Loop indefinitely
-            mediaPlayer.play();
-        }
+        clip.start();
     }
 
     public void stop() {
-        if (mediaPlayer != null) {
-            mediaPlayer.stop();
-        }
+        clip.stop();
     }
 
-    // Additional methods like pause, resume, setVolume should follow here, perhaps 
+    
 }

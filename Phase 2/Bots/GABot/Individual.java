@@ -44,9 +44,7 @@ public class Individual{
     
     fitness =game.getScore();
     fitness = map(fitness, 0, 2200, 0, 1);
-    // System.out.println("Fitness "+fitness +" , score "+ game.getScore()+", cleared lines: "+ game.getLogic().getClearedLines());
-    // System.out.println(counter++);
-    // fitness = (float) Math.pow(fitness, 5);
+  
     
   }
 

@@ -86,7 +86,6 @@ public class Logic {
             runNaiveGravity();
             cascadeGravity();
             clearRow();
-            // System.out.println(score);
         }
             
         

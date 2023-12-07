@@ -186,7 +186,7 @@ public class IntroScene extends MyScene {
         MenuItem level3 = new MenuItem("Level3");
         MenuItem level2 = new MenuItem("Level2");
         levelList.getItems().addAll(level1, level2, level3);
-
+        
         // Give the menue items an action
         level1.setOnAction(e -> level = 100);
         level2.setOnAction(e -> level = 400);
@@ -206,21 +206,6 @@ public class IntroScene extends MyScene {
         root.getChildren().add(levelButtonDificulty);
     }
 
-    // public void exit (ActionEvent event){
-    // Button exitButton = new Button("Exit");
-    // exitButton.setPrefSize(100, 50);
-    // exitButton.setTranslateX(200);
-    // exitButton.setTranslateY(100);
-    // Alert alert = new Alert(AlertType.CONFIRMATION);
-    // alert.setTitle("Exiting");
-    // alert.setHeaderText("You are about to exit Pentomino Tetris");
-    // alert.setContentText("Do you really want to exit the game?");
-
-    // if(alert.showAndWait().get() == ButtonType.OK){
-    // stage = (Stage) OpeningPane.getScene().getWindow();
-    // System.out.println("You succefully left the Game");
-    // stage.close();
-    // }
-    // }
+  
 
 }

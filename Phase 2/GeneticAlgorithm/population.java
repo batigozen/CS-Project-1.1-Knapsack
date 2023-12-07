@@ -11,6 +11,7 @@ public class Population {
   boolean finished;
   int perfectScore;
   String bot;
+  double[] vector;
   Population(float m, int num,String bot) {
     mutationRate = m;
     population = new DNA[num];
@@ -18,6 +19,23 @@ public class Population {
     for (int i = 0; i < population.length; i++) {
       population[i] = new DNA(bot);
     }
+    calcFitness();
+    matingPool = new ArrayList<DNA>();
+    finished = false;
+    generations = 0;
+
+    perfectScore = 1;
+  }
+
+  Population(float m, int num,String bot,double[] vector) {
+    mutationRate = m;
+    population = new DNA[num];
+    this.bot = bot;
+    this.vector = vector;
+    for (int i = 0; i < population.length; i++) {
+      population[i] = new DNA(bot,vector);
+    }
+
     calcFitness();
     matingPool = new ArrayList<DNA>();
     finished = false;
@@ -53,7 +71,6 @@ public class Population {
       if (population[i].fitness == maxFitness) {
         for (int j = 0; j < n; j++) { // and pick two random numbers
           matingPool.add(population[i]);
-          // System.out.println("population[i] = " + population[i].getPhrase());
         }
       }
     }
@@ -69,7 +86,6 @@ public class Population {
   void generate() {
     // Refill the population with children from the mating pool
     for (int i = 0; i < population.length; i++) {
-      // Random random = new Random();
       int a = (int) (Math.random() * matingPool.size());
       int b = (int) (Math.random() * matingPool.size());
       DNA partnerA = matingPool.get(a);

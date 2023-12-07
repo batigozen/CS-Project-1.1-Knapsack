@@ -2,10 +2,6 @@ package Phase3.MyBackend;
 
 import java.util.*;
 
-import Backend.Coordinate;
-import Backend.Piece;
-import Utilities.Helper;
-
 public class Container {
     int[][][] field;
 

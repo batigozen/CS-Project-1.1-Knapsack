@@ -12,7 +12,7 @@ public class DNA {
   Character[] genes;
   float fitness;
   String bot;
-
+  double[] vector;
   DNA(String bot) {
     this.bot = bot;
     genes = new Character[12];
@@ -24,27 +24,37 @@ public class DNA {
     list.toArray(genes);
     }
 
+  DNA(String bot, double[] vector) {
+    this.bot = bot;
+    genes = new Character[12];
+    for (int i = 0; i < genes.length; i++) {
+      genes[i] = Data.PENTLETTERS[i];
+    }
+    List<Character> list = Arrays.asList(genes);
+    Collections.shuffle(list);
+    list.toArray(genes);
+    this.vector = vector;
+    }
+
   String getPhrase() {
     return Arrays.toString(genes);
   }
 
   void fitness() {
-
-    Game game = new Game(bot,15, 5,genes,null);
+    Game game;
+    if(bot.equalsIgnoreCase("a")||bot.equalsIgnoreCase("AdvancedBot"))
+      game = new Game(bot,15, 5,genes,null,vector);
     
-    
+    else
+      game = new Game(bot,15, 5,genes,null,null);
     for (int i = 0; i < genes.length*2; i++) {
       game.runFitnessBot();
     }
 
-    // while (!game.runFitnessBot() && game.getScore()<5000) {
-      
-    // }
-    fitness =game.getLogic().getClearedLines();
+   
+    fitness =game.getScore();
     fitness = map(fitness, 0, 13, 0, 1);
-    // System.out.println("Fitness "+fitness +" , score "+ game.getScore()+", cleared lines: "+ game.getLogic().getClearedLines());
-    // System.out.println(counter++);
-    // fitness = (float) Math.pow(fitness, 5);
+   
   }
 
   public DNA orderCrossover(DNA parent2) {
@@ -76,7 +86,11 @@ public class DNA {
         }
 
     }
-    DNA child = new DNA(bot);
+    DNA child;
+    if(vector!=null)
+      child = new DNA(bot,vector);
+    else
+      child = new DNA(bot);
     child.setGenes(offspringGenes);
     return child;
 }

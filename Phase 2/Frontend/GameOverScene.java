@@ -8,8 +8,6 @@ public class GameOverScene extends MyScene{
     
     @Override
     public void drawScene() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'drawScene'");
     }
     
 }

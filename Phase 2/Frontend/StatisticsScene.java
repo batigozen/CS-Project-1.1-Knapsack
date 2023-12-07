@@ -2,19 +2,11 @@ package Frontend;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.Scanner;
+import java.util.*;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
 import javafx.scene.layout.Background;
-import javafx.scene.layout.Border;
-import javafx.scene.layout.BorderImage;
-import javafx.scene.layout.BorderStroke;
-import javafx.scene.layout.BorderStrokeStyle;
-import javafx.scene.layout.BorderWidths;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
@@ -41,18 +33,25 @@ public class StatisticsScene extends MyScene {
         list=new ListView<>();
         list.setTranslateY(23);
         root.getChildren().add(list);
+        Map<String,Integer> map = new HashMap<>();
         try {
             Scanner scanner = new Scanner(file);
             
-            
             while (scanner.hasNextLine()) {
-                
-                list.getItems().add(scanner.nextLine());
+                String[] line =scanner.nextLine().split(": ");
+                int value = Integer.parseInt(line[1]);
+                if(!map.containsKey(line[0])){
+                    map.put(line[0],value);
+                }
             }
-                    
+
+            Map<String,Integer> sorted = sortByValues(map);
+           
+            for (String s : sorted.keySet()) {
+                list.getItems().add(s +": "+ sorted.get(s));
                 
-                
-                
+            }
+
             scanner.close();
             
             
@@ -72,6 +71,24 @@ public class StatisticsScene extends MyScene {
         root.getChildren().add(r);
         root.getChildren().add(menuBar);
         
+    }
+
+    private Map<String, Integer> sortByValues(Map<String, Integer> map) {
+
+        List<Map.Entry<String, Integer>> entryList = new ArrayList<>(map.entrySet());
+
+        Comparator<Map.Entry<String, Integer>> valueComparator = Comparator.comparing(Map.Entry::getValue);
+
+
+        entryList.sort(valueComparator.reversed());
+        
+        Map<String, Integer> sortedMap = new LinkedHashMap<>();
+
+        for (Map.Entry<String, Integer> entry : entryList) {
+            sortedMap.put(entry.getKey(), entry.getValue());
+        }
+
+        return sortedMap;
     }
 }
 
