@@ -9,7 +9,7 @@ public class BotTrainer {
     Generation population;
     public BotTrainer(){
         popMax = 100;
-        mutationRate = 0.002f;
+        mutationRate = 0.02f;
         population = new Generation( mutationRate, popMax);
 
     }
@@ -18,12 +18,11 @@ public class BotTrainer {
        
 
         
-        while (!population.finished()&&population.generations<50) {
+        while (!population.finished()&&population.generations<500) {
             population.naturalSelection();
             population.generate();
             population.calcFitness();
             System.out.println(population.getBest());
-            printProgress(population.generations*2);
         }
 
         System.out.println(population.getGenerations());
@@ -33,16 +32,6 @@ public class BotTrainer {
     }
 
 
-    private static void printProgress(int progress) {
-        System.out.print("\033[H\033[2J");  
-        System.out.flush();  
-        System.out.print("\u001B[31m");
-        System.out.println("Training bot in progress "+progress+"%");
-        for(int i = 0; i < progress; i++){
-            System.out.print("█");
-            
-        }
-        System.out.println("\u001B[0m");
-    }
+   
 
 }

@@ -79,3 +79,13 @@ d : 4
 #scas : 10
 #scas : 7
 #scas : 63
+#as : 0
+#wd : 2
+#sda : 2
+#sdd : 3
+d : 1
+d : 0
+d : 2
+d : 1
+#a : 0
+#sasa : 0

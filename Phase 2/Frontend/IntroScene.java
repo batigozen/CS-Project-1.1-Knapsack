@@ -105,7 +105,7 @@ public class IntroScene extends MyScene {
                     GameScene gameScene = new GameScene(width, height, stage, name);
                     Game game;
 
-                    game = new Game(15, 5, gameScene, level, name);
+                    game = new Game(15, 5, gameScene, level,stage, name);
                     gameScene.setGame(game);
 
                     stage.setScene(gameScene.getScene());
@@ -120,7 +120,7 @@ public class IntroScene extends MyScene {
                 GameScene gameScene = new GameScene(width, height, stage, bot);
                 Game game;
 
-                game = new Game(bot, 15, 5, gameScene, level);
+                game = new Game(bot, 15, 5, gameScene, level, stage);
                 gameScene.setGame(game);
 
                 stage.setScene(gameScene.getScene());

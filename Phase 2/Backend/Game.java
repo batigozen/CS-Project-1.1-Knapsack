@@ -5,7 +5,9 @@ import Bots.BasicBot;
 import Bots.Bot;
 import Bots.DummyBot;
 import Frontend.AudioPlayer;
+import Frontend.GameOverScene;
 import Frontend.GameScene;
+import Frontend.MyScene;
 import Listener.KeyboardListener;
 import Utilities.Data;
 import javafx.animation.AnimationTimer;
@@ -29,9 +31,11 @@ public class Game extends AnimationTimer {
     String playerName;
     int level = 90;
     String name;
-    public Game(int width,int height,GameScene gui,int level, String playername){
+    Stage stage;
+    public Game(int width,int height,GameScene gui,int level,Stage stage, String playername){
         this.width = width;
         this.height = height;
+        this.stage = stage;
         board = new Board(width, height);
         logic = new Logic(board,this);
         
@@ -45,9 +49,10 @@ public class Game extends AnimationTimer {
     }
     
 
-    public Game(String botName,int width,int height,GameScene gui,int level){
+    public Game(String botName,int width,int height,GameScene gui,int level,Stage stage){
         this.width = width;
         this.height = height;
+        this.stage = stage;
         board = new Board(width, height);
         logic = new Logic(board,this);
         
@@ -93,12 +98,12 @@ public class Game extends AnimationTimer {
             {
                 Scanner scanner;
                 try {
-                    scanner = new Scanner(new File("AdvancedBot.csv"));
+                    scanner = new Scanner(new File("AdvancedBot1.csv"));
                     List<String> list = new ArrayList<>();
                     while (scanner.hasNext()) {
                         list.add(scanner.nextLine());
                     }
-                    String line = list.get(0);
+                    String line = list.get(1);
                     
                 String[] split = line.split(",");
                 double[] vector= new double[4];
@@ -262,7 +267,11 @@ public class Game extends AnimationTimer {
             String s = playerName+" : "+ getScore()+"\n";
             writer.write(s);
             writer.close();
-
+            MyScene gameoverScene = new GameOverScene(15, 16,stage,playerName);
+            gui.musicOff();
+            
+            stage.setScene(gameoverScene.getScene());
+            
             
         } catch (IOException e) {
             e.printStackTrace();
@@ -439,7 +448,8 @@ public class Game extends AnimationTimer {
     public void moveDown() {
         if(keyboardOn|| startBot)  {
         logic.moveDown();
-    updateGUI();}
+//    updateGUI();
+}
     }
 
     public void moveDownOne(){
@@ -451,7 +461,8 @@ public class Game extends AnimationTimer {
     public void rotate() {
         if(keyboardOn || startBot){
         logic.rotate();
-    updateGUI();}
+    // updateGUI();
+}
     }
 
 

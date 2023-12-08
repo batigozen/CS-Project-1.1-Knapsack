@@ -314,11 +314,11 @@ Button repeatButton;
             GameScene gameScene = new GameScene(width, height, stage,name);
            
             if(bot.equals("p")){
-                game = new Game(15,5,gameScene, level,name);
+                game = new Game(15,5,gameScene, level,stage,name);
                 gameScene.setGame(game);
             }
             else{
-                game = new Game(bot,15,5,gameScene, level);
+                game = new Game(bot,15,5,gameScene, level,stage);
                 gameScene.setGame(game);
             }
     
@@ -449,6 +449,7 @@ Button repeatButton;
         timeline.start();
     }
 
+   
     String pathDance = "Phase 2/Assetes/Sprite/sprit";
     String pathSad = "Phase 2/Assetes/SpriteSad/sprite";
     

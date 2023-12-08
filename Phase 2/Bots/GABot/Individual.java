@@ -37,13 +37,13 @@ public class Individual{
     Game game = new Game("a",15, 5);
     game.setVector(genes);
     
-    while (!game.runFitnessBot() && game.getScore()<=200) {
+    while (!game.runFitnessBot() && game.getScore()<=1000) {
         
     }
       
     
     fitness =game.getScore();
-    fitness = map(fitness, 0, 2200, 0, 1);
+    fitness = map(fitness, 0, 1000, 0, 1);
   
     
   }
