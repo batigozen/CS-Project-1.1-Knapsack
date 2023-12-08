@@ -73,8 +73,12 @@ private Group nextPieceGroup;
                 state[i][j] = -1;
             }
         }
+
         gameBoard = new Group();
+
         root.getChildren().add(gameBoard);
+        
+     
         nextPieceGroup();
     }
 
@@ -84,7 +88,8 @@ private Group nextPieceGroup;
         restartButton();
         quitButton();
         musicOn();
-        animation();
+        animationDance();
+        animationSad();
     }
 
 
@@ -92,44 +97,51 @@ private Group nextPieceGroup;
     public void drawScene() {
         
         gameBoard.getChildren().clear();
-        nextPieceGroup.getChildren().clear();
+        Rectangle infoBox = new Rectangle(350, 100, 300,400);
+                infoBox.setFill(Color.BLACK);
+                infoBox.setStroke(Color.WHITE);
+                gameBoard.getChildren().add(infoBox);
+    
         for (int i = 0; i <= state.length; i++)
         {
             Line l =new Line(i * size, 0, i * size, state[0].length * size);
+            l.setStroke(Color.WHITE);
             gameBoard.getChildren().add(l);
         }
         for (int i = 0; i <= state[0].length; i++)
         {
             Line l =new Line(0, i * size, state.length * size, i * size);
+            l.setStroke(Color.WHITE);
             gameBoard.getChildren().add(l);
         }
        for (int i = 0; i < state.length; i++)
         {
             for (int j = 0; j < state[0].length; j++)
             {
-                if(state[i][j] == -1) continue;
+                if(state[i][j] == -1) {
+                    continue;
+                };
 
                 Rectangle r = new Rectangle(i * size + 1, j * size + 1, size - 1, size - 1);
                 
                 r.setFill(getColorOfID(state[i][j]));
                 gameBoard.getChildren().add(r);
 
-                Rectangle infoBox = new Rectangle(350, 100, 300,400);
-                infoBox.setFill(Color.WHITE);
-                infoBox.setStroke(Color.WHITE);
-                gameBoard.getChildren().add(infoBox);
+                
     
       
         
             }
         }
         if(game!= null){
+
             Text scoreText = new Text("Score = " + game.getScore());
             scoreText.setFont(new Font(35)); 
             scoreText.setTranslateX(400); 
             scoreText.setTranslateY(150);
+            scoreText.setFill(Color.BEIGE);
             gameBoard.getChildren().add(scoreText);  
-
+            
             Text gameLevel = new Text("Level = " + game.getScore());
             scoreText.setFont(new Font(35)); 
             scoreText.setTranslateX(400); 
@@ -137,7 +149,7 @@ private Group nextPieceGroup;
             gameBoard.getChildren().add(gameLevel);  
 
 
-       
+            nextPieceGroup.getChildren().clear();
             char nextPiece = game.getNextPieceName(); 
             updateNextPieceDisplay(nextPiece);
         }
@@ -145,6 +157,7 @@ private Group nextPieceGroup;
 
 
     private void nextPieceGroup() {
+       
         nextPieceGroup = new Group();
         nextPieceGroup.setTranslateX(420); 
         nextPieceGroup.setTranslateY(250); 
@@ -217,6 +230,7 @@ Button quitButton;
         disableFocus();
         root.getChildren().add(quitButton);
         quitButton.setOnAction(e -> {
+            musicOff();
         exit(stage);
         });
         }
@@ -251,8 +265,8 @@ Button pause;
         root.getChildren().add(pause);
         pause.setOnAction(e->{
             if(game!=null) {
-                if(!paused) {game.stop();paused = true;} 
-                else {game.start();paused = false;}
+                if(!paused) {game.stop();paused = true;musicOff();} 
+                else {game.start();paused = false;musicOn();}
             }
         });
     }
@@ -275,6 +289,8 @@ Button pause;
         disableFocus();
         goBackButton.setOnAction(e -> {
             game.stop();
+            musicOff();
+            game = null;
         IntroScene introScene = new IntroScene(15, 15, stage);  
         
         stage.setScene(introScene.getScene());
@@ -292,9 +308,11 @@ Button repeatButton;
     public void restartButton(){
         
         repeatButton.setOnAction(e -> {
+            musicOff();
             this.game.stop();
+            this.game = null;
             GameScene gameScene = new GameScene(width, height, stage,name);
-            Game game;
+           
             if(bot.equals("p")){
                 game = new Game(15,5,gameScene, level,name);
                 gameScene.setGame(game);
@@ -345,15 +363,15 @@ Button repeatButton;
         repeatButton.setFocusTraversable(false);
     }
 
-    private int currentImageIndex = 0;
-    private int currentX = 500;
-    private void animation(){
-        pathes = new String[65];
-        for (int i = 1; i <= pathes.length; i++) {
+    private int currentImageIndexDance = 0;
+    private int currentXDance = 500;
+    private void animationDance(){
+        pathesDance = new String[65];
+        for (int i = 1; i <= pathesDance.length; i++) {
             if(i<22) 
-                pathes[i-1] = path+"e" + i+".png";
+                pathesDance[i-1] = pathDance+"e" + i+".png";
             else
-                pathes[i-1] = path + i+".png";
+                pathesDance[i-1] = pathDance + i+".png";
         }
         ImageView imageView = new ImageView();
         root.getChildren().add(imageView);
@@ -364,15 +382,15 @@ Button repeatButton;
             public void handle(long currentTime) {
             //    if(currentX < 0) currentX =800;
             if (currentTime - lastUpdateTime >= frameInterval) {
-                    if(currentImageIndex>=pathes.length) currentImageIndex = 0;
+                    if(currentImageIndexDance>=pathesDance.length) currentImageIndexDance = 0;
                     // Load the next image
                     URL url;
                     try {
-                        url = new File(pathes[currentImageIndex]).toURI().toURL();
+                        url = new File(pathesDance[currentImageIndexDance]).toURI().toURL();
                          Image nextImage = new Image(url.toExternalForm());
                     imageView.setImage(nextImage); 
-                    currentImageIndex = (currentImageIndex + 1);
-                    imageView.setTranslateX(currentX);
+                    currentImageIndexDance = (currentImageIndexDance + 1);
+                    imageView.setTranslateX(currentXDance);
                     lastUpdateTime = currentTime;
                     } catch (MalformedURLException e) {
                         e.printStackTrace();
@@ -387,8 +405,53 @@ Button repeatButton;
         timeline.start();
     }
 
-    String path = "Phase 2/Assetes/Sprite/sprit";
+
+    private int currentImageIndexSad = 0;
+    private int currentXSad = 530;
+    private int currentYSad = 520;
+    String[] pathesSad;
+    private void animationSad(){
+        pathesSad = new String[31];
+        for (int i = 1; i <= pathesSad.length; i++) {
+            pathesSad[i-1] = pathSad + i+".png";
+        }
+        ImageView imageView = new ImageView();
+        imageView.setTranslateX(currentXSad);
+        imageView.setTranslateY(currentYSad);
+        root.getChildren().add(imageView);
+        AnimationTimer timeline = new AnimationTimer() {
+            private long lastUpdateTime = 0;
+            private long frameInterval = 10000000000L / 90 ;
+            @Override
+            public void handle(long currentTime) {
+            //    if(currentX < 0) currentX =800;
+            if (currentTime - lastUpdateTime >= frameInterval) {
+                    if(currentImageIndexSad>=pathesSad.length) currentImageIndexSad = 0;
+                    // Load the next image
+                    URL url;
+                    try {
+                        url = new File(pathesSad[currentImageIndexSad]).toURI().toURL();
+                         Image nextImage = new Image(url.toExternalForm());
+                    imageView.setImage(nextImage); 
+                    currentImageIndexSad = (currentImageIndexSad + 1);
+                    
+                    lastUpdateTime = currentTime;
+                    } catch (MalformedURLException e) {
+                        e.printStackTrace();
+                    }
+                   
+                    
+                    // Move to the next image index (looping back to the first image if needed)
+                   
+            }}
+        };
+        
+        timeline.start();
+    }
+
+    String pathDance = "Phase 2/Assetes/Sprite/sprit";
+    String pathSad = "Phase 2/Assetes/SpriteSad/sprite";
     
 
-    private String[] pathes;
+    private String[] pathesDance;
 }
