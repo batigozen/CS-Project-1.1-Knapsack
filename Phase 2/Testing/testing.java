@@ -16,35 +16,22 @@ public static void main(String[] args) {
     
    
 
-    try (BufferedWriter writer = new BufferedWriter(new FileWriter("AdvancedBotExperiment.csv", true))) {
-        
-        for (int i = 0; i <1000 ; i++) {
+        int max = 0;
+        for (int i = 0; i <5000 ; i++) {
             
             Game gameAdvanced = new Game("a", 15, 5);
-            double[] vector = {-0.01780226807138896,0.015979968740646666,-0.018496172434321223,-0.0031385116984760097};
+            double[] vector = {-0.005964869288861863,0.011203137719682288,-0.01573291703777835,-0.013968605801162215};
             gameAdvanced.setVector(vector);
             while (!gameAdvanced.runFitnessBot()) {
                 
             } 
-            Game gameBasic = new Game("b", 15, 5);
-            while (!gameBasic.runFitnessBot()) {
-                
-            } 
+            if(gameAdvanced.getScore()> max) {max = gameAdvanced.getScore();System.out.println(max);}
 
-            Game gameDummy = new Game("d", 15, 5);
-            while (!gameDummy.runFitnessBot()) {
-                
-            } 
-
-            writer.append(gameAdvanced.getScore()+","+gameBasic.getScore()+","+gameDummy.getScore()+"\n");
             printProgress(i/10);
         }
+        System.out.println(max);
         
-        
-       
-    } catch (IOException e) {
-        e.printStackTrace();
-    }
+    
     
     
 }

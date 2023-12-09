@@ -109,7 +109,7 @@ public class Game extends AnimationTimer {
                 double[] vector= new double[4];
                 this.genes = new char[12];
                 for (int i = 0; i < split.length; i++) {
-                    if(i<4){System.out.println(split[i]);
+                    if(i<4){
                         vector[i] = Double.parseDouble(split[i]);}
                     else
                         this.genes[i-4] = split[i].charAt(0);

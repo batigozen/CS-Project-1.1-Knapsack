@@ -133,7 +133,7 @@ public class IntroScene extends MyScene {
     }
 
     private void statisticButton() {
-        Button statisticButton = new Button("Statistics");
+        Button statisticButton = new Button("Scores");
         Image statsButton = new Image("/Assetes/statsbutton.png");
         ImageView statGraph = new ImageView(statsButton);
         statisticButton.setGraphic(statGraph);
