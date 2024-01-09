@@ -21,7 +21,7 @@ public class Main3 extends Application {
     public void start(Stage stage) throws Exception {
         int[][][] contaner = new int[10][10][10];
         MyGUI g = new MyGUI(10,10,10);
-        g.setContainer(contaner);
+        // g.setContainer(contaner);
         Scene s = new Scene(g.getGroup(),800,800);
         stage.setScene(s);
         stage.setTitle("Phase 3");

@@ -49,8 +49,8 @@ public class MyGUI {
     public void setContainer(int[][][] container) {
         for (int i = 0; i < container.length; i++) 
             for (int j = 0; j < container[0].length; j++) 
-                for(int k= 0;k<container[i][j].length;k++){
-                    this.container[i][j][k] = new Random().nextInt(12);}
+                for(int k= 0;k<container[i][j].length;k++)
+                    this.container[i][j][k] = container[i][j][k];
 
         draw();
     }
