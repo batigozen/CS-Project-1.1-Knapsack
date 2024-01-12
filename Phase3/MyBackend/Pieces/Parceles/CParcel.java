@@ -9,6 +9,12 @@ public class CParcel extends Piece3D {
         super(shape, id, name, coordinate, value);
     }
 
+    public CParcel() {
+        // TODO add the right data here and dont forget to set the shape right
+        super(new int[5][5][5], 2,'P',new Coordinate3D(),3);
+        
+    }
+
     
     
 }

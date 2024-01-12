@@ -1,4 +1,4 @@
-package Phase3.MyBackend.GeneticAlgorithm3D.Knapsack;
+package Phase3.MyBackend.GeneticAlgorithm3D;
 
 
 import java.util.ArrayList;
@@ -200,7 +200,6 @@ void mutate(float mutationRate) {
     
     for (int i = 0; i < genes.size(); i++) {
         float check1 = rand.nextFloat();
-        if()
         if(check1<mutationRate){
             genes.remove(i);
             Piece3D parcel;

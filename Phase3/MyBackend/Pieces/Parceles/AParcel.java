@@ -10,7 +10,8 @@ public class AParcel extends Piece3D {
         
     }
     public AParcel(){
-        super(new Piece3D(null){});
+        // TODO add the right data here and dont forget to set the shape right
+        super(new int[5][5][5], 2,'P',new Coordinate3D(),3);
     }
     
 }

@@ -1,4 +1,4 @@
-package Phase3.MyBackend.GeneticAlgorithm3D.Knapsack;
+package Phase3.MyBackend.GeneticAlgorithm3D;
 
 import java.util.*;
 
