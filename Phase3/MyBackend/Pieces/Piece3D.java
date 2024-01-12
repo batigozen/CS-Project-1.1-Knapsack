@@ -1,4 +1,4 @@
-package Phase3.MyBackend;
+package Phase3.MyBackend.Pieces;
 
 public class Piece3D {
 
@@ -6,12 +6,14 @@ private int[][][] shape;
 private int id;
 private char name;
 private Coordinate3D coordinate;
+private int value;
 
-public Piece3D(int[][][] shape, int id, char name, Coordinate3D coordinate) {
+public Piece3D(int[][][] shape, int id, char name, Coordinate3D coordinate,int value) {
     this.shape = shape;
     this.id = id;
     this.name = name;
     this.coordinate = coordinate;
+    this.value = value;
 }
 
 public Piece3D(Piece3D piece) {
@@ -31,7 +33,9 @@ public Piece3D(Piece3D piece) {
 
 public Piece3D copy(){
     
-    return new Piece3D(this);
+    return new Piece3D(this) {
+        
+    };
 }
 
 public int[][][] getShape() {

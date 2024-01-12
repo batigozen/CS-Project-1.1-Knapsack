@@ -2,6 +2,9 @@ package Phase3.MyBackend;
 
 import java.util.*;
 
+import Phase3.MyBackend.Pieces.Coordinate3D;
+import Phase3.MyBackend.Pieces.Piece3D;
+
 public class Container {
     int[][][] field;
 
@@ -18,7 +21,7 @@ public class Container {
         this.height = height;
         this.depth = depth;
         this.field = new int[depth][height][width];
-        emptythis();
+        empty();
         pieces = new HashSet<>();
     }
 
@@ -32,7 +35,7 @@ public class Container {
                     this.field[i][j][k] = container.field[i][j][k];
     }
 
-    private void emptythis() {
+    public void empty() {
         for (int i = 0; i < field.length; i++) {
             for (int j = 0; j < field[0].length; j++) {
                 for(int k = 0; k < field[0][0].length; k++){
@@ -48,9 +51,9 @@ public class Container {
     public void removePiece3D(Piece3D piece3D) {
         int[][][] shape = piece3D.getShape();
 
-        int x = piece3D.getCoordinate().x;
-        int y = piece3D.getCoordinate().y;
-        int z = piece3D.getCoordinate().z;
+        int x = piece3D.getCoordinate().getX();
+        int y = piece3D.getCoordinate().getY();
+        int z = piece3D.getCoordinate().getZ();
 
         for (int i = 0; i < shape.length; i++) {
             for (int j = 0; j < shape[i].length; j++) {
@@ -63,12 +66,12 @@ public class Container {
         }
     }
 
-    protected void addPiece3D(Piece3D piece3D){
+    public void addPiece3D(Piece3D piece3D){
         int[][][] shape = piece3D.getShape();
 
-        int x = piece3D.getCoordinate().x;
-        int y = piece3D.getCoordinate().y;
-        int z = piece3D.getCoordinate().z;
+        int x = piece3D.getCoordinate().getX();
+        int y = piece3D.getCoordinate().getY();
+        int z = piece3D.getCoordinate().getZ();
 
         int id = piece3D.getId();
 
@@ -84,14 +87,14 @@ public class Container {
         }
     }
 
-    protected boolean addPiece3D(Piece3D piece3D, Coordinate3D c) {
+    public boolean addPiece3D(Piece3D piece3D, Coordinate3D c) {
         
         if(isPlaceable(piece3D, c)) return false;
         int[][][] shape = piece3D.getShape();
 
-        int x = piece3D.getCoordinate().x;
-        int y = piece3D.getCoordinate().y;
-        int z = piece3D.getCoordinate().z;
+        int x = piece3D.getCoordinate().getX();
+        int y = piece3D.getCoordinate().getY();
+        int z = piece3D.getCoordinate().getZ();
 
         int id = piece3D.getId();
 
@@ -108,7 +111,7 @@ public class Container {
         return true;
     }
 
-    protected int[][][] copyField() {
+    public int[][][] copyField() {
         int[][][] copyField = new int[field.length][field[0].length][field[0][0].length];
         for (int i = 0; i < field.length; i++) 
             for (int j = 0; j < field[0].length; j++) 
@@ -136,6 +139,12 @@ public class Container {
 
     public void setHeight(int height) {
         this.height = height;
+    }
+    public int getDepth() {
+        return depth;
+    }
+    public void setDepth(int depth) {
+        this.depth = depth;
     }
 
     public int[][][] getField() {
@@ -172,7 +181,7 @@ public class Container {
         int rows = shape[0].length;
         int cols = shape[0][0].length;
     
-        int x = c.x , y = c.y , z= c.z;
+        int x = c.getX() , y = c.getY() , z= c.getZ();
         
         // Check if the piece can be added to the specified position on the board
         for (int i = 0; i < depth; i++) {

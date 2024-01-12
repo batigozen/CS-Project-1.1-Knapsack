@@ -1,0 +1,177 @@
+package Phase3.MyBackend.MySolvers;
+
+
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import Phase3.MyBackend.Container;
+import Phase3.MyBackend.Pieces.Piece3D;
+
+
+/**
+ * The DLXSolver class represents a solver for a specific problem using the Dancing Links (DLX) algorithm.
+ * It extends the ISolver class and implements the algorithm to solve the exact cover problem using DLX.
+ * 
+ * The DLXSolver is designed to work with a matrix where each column represents a constraint, and each row
+ * represents a potential solution. The goal is to find a combination of rows that satisfies all constraints
+ * exactly once.
+ * 
+ * @author Group 40
+ * @version 1.0
+ */
+
+
+public class DLXSolver extends Solver {
+    
+    int[][] matrix;
+    ArrayList<Header> headers;
+    int[][][] container;
+    
+    Header firstHeader = new Header();
+    List<Integer> rows = new ArrayList<Integer>();
+    Map<Integer,int[][][]> solutions;
+    MatrixBuilder matrixBuilder;
+    Piece3D[] pieces;
+    public DLXSolver(int WIDTH, int HEIGHT,int DEPTH,char[] input) {
+        super(WIDTH, HEIGHT,DEPTH, input);
+
+
+        matrixBuilder = new MatrixBuilder(new Container(WIDTH,HEIGHT,DEPTH), pieces);
+        headers = new ArrayList<>();
+        solutions = new HashMap<>();
+    }
+
+
+    /**
+     * Creates the DLX data structure to represent the problem matrix.
+     */
+    public void createDLXStructure() {
+        Header prevHeader = firstHeader;
+        for (int i = 0; i < matrix[0].length; i++) {
+            Header nextHeader = new Header(i);
+            headers.add(i, nextHeader);
+            prevHeader.linkHorizontally(nextHeader);
+            prevHeader = nextHeader;
+        }
+        for (int i = 0; i < matrix.length; i++) {
+            Node prevNode = null;
+            for (int j = 0; j < matrix[0].length; j++) {
+                if (matrix[i][j] == 1) {
+                    Header header = headers.get(j);
+                    Node node = new Node(i, header);
+                    header.size++;
+                    if (prevNode == null) {
+                        prevNode = node;
+                    }
+                    header.up.linkVertically(node);
+                    prevNode.linkHorizontally(node);
+                }
+            }
+        }
+    }
+
+    /**
+     * Finds an exact cover for the problem using the DLX algorithm.
+     *
+     * @return true if an exact cover is found, false otherwise.
+     */
+    public void findExactCover() {
+        if (firstHeader.right == firstHeader) {
+            addSolution();
+            return;
+        }
+        Header h = getMinHeader(); 
+        h.unlink();
+        for (Node i = h.down; i != h; i = i.down) {
+            rows.add(i.rowID);
+            for (Node j = i.right; j != i; j = j.right) {
+                j.header.unlink();
+            }
+
+            findExactCover();
+
+            rows.remove(rows.size() - 1);
+            for (Node k = i.left; k != i; k = k.left) {
+                k.header.link();
+            }
+        }
+        h.link();
+    }
+
+    private void addSolution() {
+        for (Integer integer : rows) {
+            int[] row = matrix[integer];
+            rowToField(row);
+        }
+        int value = getValue();
+
+        solutions.put(value, container.clone());
+        
+    }
+
+
+    private int getValue() {
+        return 0;
+    }
+
+
+    /**
+     * Retrieves the final field representing the solution.
+     */
+    private void getFinalField() {
+        for (Integer integer : rows) {
+            int[] row = matrix[integer];
+            rowToField(row);
+        }
+    }
+
+    /**
+     * Converts a row from the matrix to the final field representation.
+     *
+     * @param row The row to convert.
+     */
+    private void rowToField(int[] row) {
+        
+
+        
+        
+    }
+
+    /**
+     * Gets the header with the minimum size.
+     *
+     * @return The header with the minimum size.
+     */
+    private Header getMinHeader() {
+        int minValue = Integer.MAX_VALUE;
+        Header minHeader = null;
+        for (Header i = (Header) firstHeader.right; i != firstHeader; i = (Header) i.right) {
+            if (i.size < minValue) {
+                minHeader = i;
+                minValue = i.size;
+            }
+            if (minValue == 0) {
+                return minHeader;
+            }
+        }
+        return minHeader;
+    }
+
+    @Override
+    public boolean solve() {
+        createDLXStructure();
+        long time = System.currentTimeMillis();
+        findExactCover();
+        System.out.println(System.currentTimeMillis() - time);
+
+        return false;
+    }
+
+
+    public int[][][] getSolution() {
+        return null;
+    }
+}
