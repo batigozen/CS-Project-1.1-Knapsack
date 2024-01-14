@@ -7,7 +7,6 @@ import java.util.Random;
 
 import Phase3.MyBackend.Container;
 import Phase3.MyBackend.MySolvers.DLXSolver;
-import Phase3.MyBackend.Pieces.Coordinate3D;
 import Phase3.MyBackend.Pieces.Piece3D;
 import Phase3.MyBackend.Pieces.Parceles.AParcel;
 import Phase3.MyBackend.Pieces.Parceles.BParcel;
@@ -55,19 +54,25 @@ public class DNA {
   }
 
   private void initParcels(){
-    int aSpace = 16;
+        int aSpace = 16;
         int bSpace = 24;
         int cSpace = 27;
-        // 16 24 27
         
         int numParA = rand.nextInt(volume/aSpace);
-        int emptySpacesAfterA = volume/numParA;
+
+
+        int emptySpacesAfterA = volume;
+        if(numParA != 0)
+            emptySpacesAfterA = volume/numParA;
 
         
         int numParB = rand.nextInt(emptySpacesAfterA/bSpace);
-        int emptySpacesAfterB = volume/numParB;
 
+        int emptySpacesAfterB = emptySpacesAfterA;
+        if(numParB!=0)
+            emptySpacesAfterB = volume/numParB;
 
+        
         int numParC = rand.nextInt(emptySpacesAfterB/cSpace);
 
 
@@ -83,17 +88,21 @@ public class DNA {
   }
 
   private void initPentominos(){
+
         int lSpace = 1;
         int pSpace = 1;
         int tSpace = 1;
         // 3 4 5         l p t
         
         int numParA = rand.nextInt(volume/lSpace);
-        int emptySpacesAfterA = volume/numParA;
-
+        int emptySpacesAfterA = volume;
+        if(numParA != 0)
+            emptySpacesAfterA = volume/numParA;
         
         int numParB = rand.nextInt(emptySpacesAfterA/pSpace);
-        int emptySpacesAfterB = volume/numParB;
+        int emptySpacesAfterB = emptySpacesAfterA;
+        if(numParB != 0)
+            emptySpacesAfterB = volume/numParB;
 
 
         int numParC = rand.nextInt(emptySpacesAfterB/tSpace);
@@ -117,7 +126,7 @@ public class DNA {
 
 
 protected void calcFitness() {
-    DLXSolver solver = new DLXSolver(width,height,depth, null);
+    DLXSolver solver = new DLXSolver(width,height,depth, genes);
     solver.solve();
     int[][][] container = solver.getSolution();
     for (int i = 0; i < container.length; i++) {
@@ -129,6 +138,7 @@ protected void calcFitness() {
         }
     }
 
+   System.out.println(fitness);
    fitness =  map(fitness, 0, volume, 0, 1);
 
 }

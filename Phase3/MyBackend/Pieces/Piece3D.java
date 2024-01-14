@@ -1,12 +1,15 @@
 package Phase3.MyBackend.Pieces;
 
-public class Piece3D {
+import Phase3.MyBackend.Pieces.Parceles.AParcel;
 
-private int[][][] shape;
+public abstract class Piece3D {
+
+protected int[][][] shape;
 private int id;
 private char name;
 private Coordinate3D coordinate;
 private int value;
+int[][][][] allPossibilities;
 
 public Piece3D(int[][][] shape, int id, char name, Coordinate3D coordinate,int value) {
     this.shape = shape;
@@ -14,6 +17,7 @@ public Piece3D(int[][][] shape, int id, char name, Coordinate3D coordinate,int v
     this.name = name;
     this.coordinate = coordinate;
     this.value = value;
+    allPossibilities = allMutations();
 }
 
 public Piece3D(Piece3D piece) {
@@ -29,15 +33,23 @@ public Piece3D(Piece3D piece) {
     this.id = piece.id;
     this.name = piece.name;
     this.coordinate = new Coordinate3D(piece.coordinate.x, piece.coordinate.y,piece.coordinate.z);
+    allPossibilities = allMutations();
 }
 
-public Piece3D copy(){
-    
-    return new Piece3D(this) {
-        
-    };
-}
+public abstract Piece3D copy();
 
+public abstract int[][][][] allMutations();
+
+
+public int[][][][] getAllPossibilities() {
+    return allPossibilities;
+}
+public int getValue() {
+    return value;
+}
+public void setValue(int value) {
+    this.value = value;
+}
 public int[][][] getShape() {
     return shape;
 }
@@ -54,6 +66,48 @@ public void setShape(int[][][] shape) {
     }
     
 }
+
+
+public int[][][] rotateX(int[][][] parcelArray) {
+    int[][][] rotateArray = new int[parcelArray.length][parcelArray[0][0].length][parcelArray[0].length];
+    for (int i = 0; i < rotateArray.length; i++) {
+        for (int j = 0; j < rotateArray[0].length; j++) {
+            for (int k = 0; k < rotateArray[0][0].length; k++) {
+                rotateArray[i][j][k] = parcelArray[i][rotateArray[0][0].length - 1 - k][j];
+            }
+        }
+    }
+    return rotateArray;
+}
+
+
+
+public int[][][] rotateY(int[][][] parcelArray) {
+    int[][][] rotateArray = new int[parcelArray[0].length][parcelArray.length][parcelArray[0][0].length];
+    for (int i = 0; i < rotateArray.length; i++) {
+        for (int j = 0; j < rotateArray[0].length; j++) {
+            for (int k = 0; k < rotateArray[0][0].length; k++) {
+                rotateArray[i][j][k] = parcelArray[j][rotateArray.length - 1 - i][k];
+            }
+        }
+    }
+    return rotateArray;
+}
+
+
+
+public int[][][] rotateZ(int[][][] parcelArray) {
+    int[][][] rotateArray = new int[parcelArray[0][0].length][parcelArray[0].length][parcelArray.length];
+    for (int i = 0; i < rotateArray.length; i++) {
+        for (int j = 0; j < rotateArray[0].length; j++) {
+            for (int k = 0; k < rotateArray[0][0].length; k++) {
+                rotateArray[i][j][k] = parcelArray[k][j][rotateArray.length - 1 - i];
+            }
+        }
+    }
+    return rotateArray;
+}
+
 
 public int getId() {
     return id;

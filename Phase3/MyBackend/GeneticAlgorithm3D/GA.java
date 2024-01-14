@@ -24,7 +24,7 @@ public class GA {
 
     public List<Piece3D> start(){
 
-        popMax = 1000;
+        popMax = 200;
         mutationRate = 0.02f;
         population = new Population(width, height, depth, mutationRate, popMax, type);
         long time = System.currentTimeMillis();
@@ -57,6 +57,12 @@ public class GA {
             
         }
         System.out.println("\u001B[0m");
+    }
+
+
+    public static void main(String[] args) {
+        GA g = new GA(5, 8, 33, "Pent");
+        g.start();
     }
 }
 

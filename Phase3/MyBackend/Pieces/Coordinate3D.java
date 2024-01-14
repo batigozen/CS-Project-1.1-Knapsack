@@ -2,8 +2,8 @@ package Phase3.MyBackend.Pieces;
 
 public class Coordinate3D {
     public int x;
-    int y;
-    int z;
+    public int y;
+    public int z;
 
     public Coordinate3D() {
     }

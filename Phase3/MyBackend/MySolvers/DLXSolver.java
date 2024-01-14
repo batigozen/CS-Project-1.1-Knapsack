@@ -34,14 +34,16 @@ public class DLXSolver extends Solver {
     List<Integer> rows = new ArrayList<Integer>();
     Map<Integer,int[][][]> solutions;
     MatrixBuilder matrixBuilder;
+
     Piece3D[] pieces;
-    public DLXSolver(int WIDTH, int HEIGHT,int DEPTH,char[] input) {
+    public DLXSolver(int WIDTH, int HEIGHT,int DEPTH,List<Piece3D> input) {
+
         super(WIDTH, HEIGHT,DEPTH, input);
-
-
-        matrixBuilder = new MatrixBuilder(new Container(WIDTH,HEIGHT,DEPTH), pieces);
+        matrixBuilder = new MatrixBuilder(new Container(WIDTH,HEIGHT,DEPTH), input);
         headers = new ArrayList<>();
         solutions = new HashMap<>();
+
+        matrix = matrixBuilder.allPentominoMatrix();
     }
 
 
@@ -80,7 +82,7 @@ public class DLXSolver extends Solver {
      */
     public void findExactCover() {
         if (firstHeader.right == firstHeader) {
-            addSolution();
+            getFinalField();
             return;
         }
         Header h = getMinHeader(); 
@@ -101,31 +103,23 @@ public class DLXSolver extends Solver {
         h.link();
     }
 
-    private void addSolution() {
-        for (Integer integer : rows) {
-            int[] row = matrix[integer];
-            rowToField(row);
-        }
-        int value = getValue();
+    
 
-        solutions.put(value, container.clone());
-        
-    }
-
-
-    private int getValue() {
-        return 0;
-    }
 
 
     /**
      * Retrieves the final field representing the solution.
      */
     private void getFinalField() {
+
+        int[][][] container = new int[DEPTH][HEIGHT][WIDTH];
+        int value = 0;
         for (Integer integer : rows) {
             int[] row = matrix[integer];
-            rowToField(row);
+            value+= rowToField(row ,container);
         }
+        solutions.put(value, container);
+
     }
 
     /**
@@ -133,10 +127,31 @@ public class DLXSolver extends Solver {
      *
      * @param row The row to convert.
      */
-    private void rowToField(int[] row) {
+    private int rowToField(int[] row, int[][][] container) {
         
 
+        int index = input.length;
+        int id = 0;
+        for (int i = 0; i < input.length; i++) {
+            if (row[i] == 1)
+                id = i;
+        }
+        int value = 0;
         
+        for (int i = 0; i < container.length; i++) {
+            for (int j = 0; j < container[0].length; j++) {
+                for (int k = 0; k < container.length; k++) {
+                    if (row[index] == 1){
+                        container[i][j][k] = id;
+                        value++;
+                    }
+                    index++;
+                }
+                
+            }
+        }
+
+        return value;
         
     }
 
@@ -166,12 +181,23 @@ public class DLXSolver extends Solver {
         long time = System.currentTimeMillis();
         findExactCover();
         System.out.println(System.currentTimeMillis() - time);
-
+        int max = 0;
+        for (Integer value : solutions.keySet()) {
+            if(value> max) max = value;
+        }
+        
+        
         return false;
     }
 
 
     public int[][][] getSolution() {
-        return null;
+        createDLXStructure();
+        findExactCover();
+        int max = 0;
+        for (Integer value : solutions.keySet()) {
+            if(value> max) max = value;
+        }
+        return solutions.get(max);
     }
 }

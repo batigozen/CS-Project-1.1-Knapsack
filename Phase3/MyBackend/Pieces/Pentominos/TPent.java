@@ -1,18 +1,34 @@
 package Phase3.MyBackend.Pieces.Pentominos;
 
+import Phase3.Data3D.PentominosData;
 import Phase3.MyBackend.Pieces.Coordinate3D;
 import Phase3.MyBackend.Pieces.Piece3D;
 
 public class TPent extends Piece3D {
 
-    public TPent(int[][][] shape, int id, char name, Coordinate3D coordinate, int value) {
-        super(shape, id, name, coordinate, value);
-        //TODO Auto-generated constructor stub
+    public TPent() {
+        super(PentominosData.shapeT, 5,'T',new Coordinate3D(),5);
+        
     }
 
-    public TPent() {
-        // TODO add the right data here and dont forget to set the shape right
-        super(new int[5][5][5], 2,'P',new Coordinate3D(),3);
-    }
+    public int[][][][] allMutations() {
+        int[][][][] allPossibilities = { shape, rotateX(shape), rotateY(shape), rotateZ(shape),
+                rotateY(rotateX(shape)), rotateZ(rotateX(shape)), rotateY(rotateZ(shape)), rotateX(rotateX(shape)),
+                rotateX(rotateX(rotateX(shape))), rotateY(rotateX(rotateX(shape))),
+                rotateZ(rotateX(rotateX(shape))), rotateY(rotateY(rotateY(rotateX(shape))))
+        };
+
+        return allPossibilities;
+    };
+
+
+   
+
+    @Override
+    public Piece3D copy() {
+       Piece3D piece3d = new TPent();
+       piece3d.setCoordinate(new Coordinate3D(getCoordinate()));
+        return piece3d;
+    };
     
 }

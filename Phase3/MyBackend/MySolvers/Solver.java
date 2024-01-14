@@ -1,5 +1,7 @@
 package Phase3.MyBackend.MySolvers;
 
+import java.util.List;
+
 import Phase3.MyBackend.Pieces.Piece3D;
 
 public abstract class Solver implements ISolver {
@@ -9,13 +11,14 @@ public abstract class Solver implements ISolver {
     final int DEPTH;
     
     char[] input;
-    Piece3D[] pieces;
-    public Solver(final int WIDTH,final int HEIGHT,int DEPTH, char[] input) {
+    List<Piece3D> pieces;
+    public Solver(final int WIDTH,final int HEIGHT,int DEPTH, List<Piece3D> input) {
         this.WIDTH = WIDTH;
         this.HEIGHT = HEIGHT;
         this.DEPTH = DEPTH;
-        this.input = input;
-        pieces = initPieces();
+        // this.input = input;
+        // pieces = initPieces();
+        pieces = input;
     }
 
     

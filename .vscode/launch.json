@@ -6,12 +6,32 @@
     "configurations": [
         {
             "type": "java",
+            "name": "GA",
+            "request": "launch",
+            "mainClass": "Phase3.MyBackend.GeneticAlgorithm3D.GA",
+            "projectName": "project-1.1_afb5a5b8"
+        },
+        {
+            "type": "java",
+            "name": "PentominoDatabase",
+            "request": "launch",
+            "mainClass": "Phase1.src.Phase1.DataConstructor.PentominoDatabase",
+            "projectName": "project-1.1_afb5a5b8"
+        },
+        {
+            "type": "java",
+            "name": "DLXMain",
+            "request": "launch",
+            "mainClass": "Phase1.src.Phase1.Solvers.DLX.DLXMain",
+            "projectName": "project-1.1_afb5a5b8"
+        },
+        {
+            "type": "java",
             "name": "Main3",
             "request": "launch",
             "mainClass": "Phase3.Main3",
             "projectName": "project-1.1_afb5a5b8",
             "vmArgs": "--module-path F:\\Users\\alfaa\\Downloads\\openjfx-21.0.1_windows-x64_bin-sdk\\javafx-sdk-21.0.1\\lib --add-modules javafx.controls,javafx.fxml"
-        
         },
         {
             "type": "java",

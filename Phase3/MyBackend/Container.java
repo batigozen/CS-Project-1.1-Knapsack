@@ -14,7 +14,7 @@ public class Container {
     private int width;
     private int height;
     private int depth;
-    Set<Character> pieces;
+    List<Character> pieces;
     // Methods
     public Container(int depth ,int height, int width) {
         this.width = width;
@@ -22,7 +22,7 @@ public class Container {
         this.depth = depth;
         this.field = new int[depth][height][width];
         empty();
-        pieces = new HashSet<>();
+        pieces = new ArrayList<>();
     }
 
     public Container(Container container){
@@ -64,51 +64,51 @@ public class Container {
                 
             }
         }
+        pieces.remove(piece3D.getName());
     }
 
     public void addPiece3D(Piece3D piece3D){
         int[][][] shape = piece3D.getShape();
-
-        int x = piece3D.getCoordinate().getX();
-        int y = piece3D.getCoordinate().getY();
-        int z = piece3D.getCoordinate().getZ();
-
-        int id = piece3D.getId();
-
+        int x = piece3D.getCoordinate().x;
+        int y = piece3D.getCoordinate().y;
+        int z = piece3D.getCoordinate().z;
         for (int i = 0; i < shape.length; i++) {
-            for (int j = 0; j < shape[i].length; j++) {
-                for (int k = 0; k < shape[i][j].length; k++) {
-                    
-                
-                if(shape[i][j][k]==1)
-                    field[x + i][y + j][z+k] =id;
+            for (int j = 0; j < shape[0].length; j++) {
+                for (int k = 0; k < shape[0][0].length; k++) {
+                    if (shape[i][j][k] == 1) {
+                        field[x + i][y + j][k + z] = piece3D.getId();
+                    }
                 }
             }
         }
+        pieces.add(piece3D.getName());
     }
 
     public boolean addPiece3D(Piece3D piece3D, Coordinate3D c) {
         
-        if(isPlaceable(piece3D, c)) return false;
+        // if(!isPlaceable(piece3D, c)) return false;
         int[][][] shape = piece3D.getShape();
 
-        int x = piece3D.getCoordinate().getX();
-        int y = piece3D.getCoordinate().getY();
-        int z = piece3D.getCoordinate().getZ();
+        int x = c.getX();
+        int y = c.getY();
+        int z = c.getZ();
 
         int id = piece3D.getId();
-
+       
         for (int i = 0; i < shape.length; i++) {
-            for (int j = 0; j < shape[i].length; j++) {
-                for (int k = 0; k < shape[i][j].length; k++) {
-                    if(shape[i][j][k]==1)
-                    field[x + i][y + j][z+k] =id;
+            for (int j = 0; j < shape[0].length; j++) {
+                for (int k = 0; k < shape[0][0].length; k++) {
+                    if (shape[i][j][k] == 1) {
+                        field[x + i][y + j][k + z] = id;
+                    }
                 }
-                
             }
         }
         piece3D.setCoordinate(c);
+        pieces.add(piece3D.getName());
         return true;
+        
+        
     }
 
     public int[][][] copyField() {
@@ -165,7 +165,7 @@ public class Container {
     }
 
     public int[][][] getCopyField() {
-        int[][][] copyField = new int[field.length][field[0].length][field[0][0].length];
+        int[][][] copyField = new int[depth][height][width];
     
         for (int i = 0; i < field.length; i++) 
             for (int j = 0; j < field[0].length; j++) 
@@ -177,61 +177,36 @@ public class Container {
 
     public boolean isPlaceable(Piece3D piece, Coordinate3D c) {
         int[][][] shape = piece.getShape();
-        int depth = shape.length;
-        int rows = shape[0].length;
-        int cols = shape[0][0].length;
     
+        // boolean hor = shape.length <= field.length - c.z;
+		// boolean ver = shape[0].length <= field[0].length - c.y;
+        // boolean zAxis = shape[0][0].length <= field[0][0].length -c.x;
+		// if(!hor||!ver||!zAxis)
+		// 	return false;
         int x = c.getX() , y = c.getY() , z= c.getZ();
+
+        if(z+shape.length>depth || y+shape[0].length>height || x+shape[0][0].length>width) {
+            return false;
+        }
+
+        // System.out.println("z+shape.length"+ z+shape.length+ " depth "+depth 
+        // + " y+shape[0].length " +y+shape[0].length+" height "+ height + " x+shape[0][0].length "+x+shape[0][0].length +" width "+ width);
         
-        // Check if the piece can be added to the specified position on the board
-        for (int i = 0; i < depth; i++) {
-            
-            
-            for (int j = 0; j < rows; j++) {
-                for (int k = 0; k < cols; k++) {
-                    int newX = x + i;
-                    int newY = y + j;
-                    int newZ = z + k;
-                    // Check for out-of-bounds
-                    if (newX < 0 || newY < 0|| newZ<0 || newX >= field.length || newY >= field[0].length||newZ >= field[0][0].length) {
-                        return false;
+        for (int i = 0; i < shape.length; i++) { //Length
+            for (int j = 0; j < shape[0].length; j++) { //Height
+                for (int k = 0; k < shape[0][0].length; k++) { //Width
+                    if (z + i < field.length && y + j < field[0].length && x + k < field[0][0].length) {
+                        if (shape[i][j][k] == 1 && field[z + i][y + j][x + k] != -1) {
+                            return false;
+                        }
                     }
-                
-                    // Check for collision with occupied cells
-                    if (field[newX][newY][newZ] != -1) {
-                        return false;
-                    }
+                    // else return false;
                 }
             }
         }
-    
         return true;
     }
 
-    public static void rotate90Counterclockwise(int[][][] piece) {
-        int depth = piece.length;
-        int rows = piece[0].length;
-        int cols = piece[0][0].length;
-    
-        int[][][] rotatedPiece = new int[depth][cols][rows];
-    
-        for (int d = 0; d < depth; d++) {
-            for (int i = 0; i < rows; i++) {
-                for (int j = 0; j < cols; j++) {
-                    rotatedPiece[d][cols - 1 - j][i] = piece[d][i][j];
-                }
-            }
-        }
-    
-        // Copy the rotated piece back to the original piece
-        for (int d = 0; d < depth; d++) {
-            for (int i = 0; i < cols; i++) {
-                for (int j = 0; j < rows; j++) {
-                    piece[d][i][j] = rotatedPiece[d][i][j];
-                }
-            }
-        }
-    }
     
     public void movePieceToCoordinate(Piece3D piece, Coordinate3D c) {
         Coordinate3D coordinate3d = piece.getCoordinate();
@@ -240,5 +215,23 @@ public class Container {
 
     }
 
+    public String giveUsedPieces(){
+        int countA = 0, countB = 0, countC = 0, countL = 0, countP = 0, countT = 0;
+        for(int i=0; i<depth; i++){
+            for(int j=0; j<height; j++){
+                for(int k=0; k<width; k++){
+                    if(field[i][j][k] == 0) countA++;
+                    else if(field[i][j][k] == 1) countB++;
+                    else if(field[i][j][k] == 2) countC++;
+                    else if(field[i][j][k] == 3) countL++;
+                    else if(field[i][j][k] == 4) countP++;
+                    else if(field[i][j][k] == 5) countT++;
+                }
+            }
+        }
+        int sumValue = countA/16*3 + countB/24*4 + countC/27*5 + countL/5*3 + countP/5*4 + countT/5*5;
+        
+        return "";
+    }
     
 }

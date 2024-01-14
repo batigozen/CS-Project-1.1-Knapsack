@@ -8,6 +8,7 @@ import Phase3.MyBackend.Pieces.Piece3D;
 
 
 public class Population {
+
   float mutationRate;
   DNA[] population;
   ArrayList<DNA> matingPool;
@@ -15,7 +16,7 @@ public class Population {
   boolean finished;
   int perfectScore;
   String tybe;
-  double[] vector;
+
   Population(int width,int height,int depth,float m, int num,String tybe) {
     mutationRate = m;
     population = new DNA[num];
@@ -33,12 +34,25 @@ public class Population {
 
   
   void calcFitness() {
+    // List<Thread> threads = new ArrayList<>();
+
+    
     for (int i = 0; i < population.length; i++) {
-      
-          population[i].calcFitness();
-        
-      
+      population[i].calcFitness();
+          // FitnessCalculator calculator = new FitnessCalculator(population[i]);
+          // Thread thread = new Thread(calculator);
+          // thread.start();
+          // threads.add(thread);
     }
+
+  //   for (Thread thread : threads) {
+  //     try {
+  //         thread.join();
+  //     } catch (InterruptedException e) {
+  //         e.printStackTrace();
+  //     }
+  // }
+
   }
 
   void naturalSelection() {
@@ -61,6 +75,8 @@ public class Population {
           matingPool.add(population[i]);
         }
       }
+      System.out.println(matingPool.size());
+      System.out.println(maxFitness);
     }
   }
 
@@ -134,4 +150,20 @@ public class Population {
   }
 
 
+  /**
+   * InnerPopulation
+   */
+  public class FitnessCalculator implements Runnable{
+    DNA dnas;
+    FitnessCalculator(DNA dnas){
+      this.dnas = dnas;
+    }
+    @Override
+    public void run() {
+      dnas.calcFitness();
+    }
+
+
+    
+  }
 }

@@ -7,7 +7,6 @@ import javafx.stage.Stage;
 
 public class Main3 extends Application {
   
-    private double mouseX, mouseY;
 
     
     @Override
