@@ -1,5 +1,6 @@
 package Phase3.MyFrontend;
 
+import Phase3.MyBackend.MySolvers.DLXSolver;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.Group;
@@ -9,7 +10,6 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -19,7 +19,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.PhongMaterial;
 import javafx.scene.shape.Box;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.transform.Rotate;
 import javafx.scene.transform.Scale;
 
@@ -33,9 +32,7 @@ public class MyScene {
     
     public MyScene(){
         
-        group = new Group();
-        
-
+        intGroup();
       
         borderPane = initBorderPane();
 
@@ -44,13 +41,28 @@ public class MyScene {
         initLabel();
         initVariableBoxes();
         initMainLayout();
-        mainLayout.getChildren().add(group);
         scene = new Scene(mainLayout, 1000, 700, Color.BLUEVIOLET);
         
         initButtEng();
 
        
         mousy();
+
+        
+    }
+
+
+
+
+    private void intGroup() {
+        group = new Group();
+        
+        group.setTranslateX(20);
+        group.setTranslateY(10);
+        group.setTranslateZ(90);
+
+        Scale scale = new Scale(0.8, 0.8, 0.8); 
+        group.getTransforms().add(scale);
 
         
     }
@@ -70,7 +82,21 @@ public class MyScene {
         buttonsEng.setPrefWidth(190);
 
 
-        but1.setOnAction(e -> {});
+        but1.setOnAction(e -> {
+            DLXSolver solver = new DLXSolver(5, 8, 33, "Pe");
+            solver.solve();
+            int[][][] solution = solver.bestSolution();
+            initCube(solution);
+            System.out.println("Finished");
+            for (int i = 0; i < solution.length; i++) {
+                for (int j = 0; j < solution[0].length; j++) {
+                    for (int j2 = 0; j2 < solution[0][0].length; j2++) {
+                        System.out.print(solution[i][j][j2] + " ");
+                    }
+                }
+            }
+
+        });
     }
 
 
@@ -80,7 +106,7 @@ public class MyScene {
         mainLayout = new BorderPane();
         
         mainLayout.setRight(borderPane);
-
+        mainLayout.setCenter(group);
         BackgroundFill backgroundFill = new BackgroundFill(Color.PURPLE, null, null);
         Background background = new Background(backgroundFill);
         mainLayout.setBackground(background);
@@ -233,7 +259,8 @@ public class MyScene {
     Group group;
     int size = 20;
     public void initCube(int[][][] container) {
-        group = new Group();
+        
+        group.getChildren().clear();
         for (int i = 0; i < container.length; i++) {
             for (int j = 0; j < container[0].length; j++) {
                 for (int k = 0; k < container[0][0].length; k++) {
@@ -243,9 +270,9 @@ public class MyScene {
                     box.setTranslateY(j * size );
                     box.setTranslateZ(k * size);
                     PhongMaterial material = new PhongMaterial();
-                    material.setDiffuseColor(Color.BLUE); 
-                    material.setSpecularColor(Color.rgb(200, 200, 200)); 
-                    material.setDiffuseColor(new Color(0, 0, 1, 0.5));
+                    material.setDiffuseColor(getColor(container[i][j][k])); 
+                    material.setSpecularPower(7);
+                    material.setSpecularColor(getColor(container[i][j][k]));
                     box.setMaterial(material);
 
                     group.getChildren().add(box);
@@ -255,16 +282,7 @@ public class MyScene {
 
         
         
-        group.setTranslateX(20);
-        group.setTranslateY(10);
-        group.setTranslateZ(90);
-
-        Scale scale = new Scale(3.0, 3.0, 3.0); 
-        group.getTransforms().add(scale);
-
         
-        DropShadow dropShadow = new DropShadow();
-        group.setEffect(dropShadow);
 
         
     }
@@ -272,6 +290,19 @@ public class MyScene {
 
 
     
+    private Color getColor(int i) {
+        if(i==1) {return Color.ORANGE;}
+        else if(i==2) {return Color.YELLOW;}
+        else if(i==3) {return Color.GREEN;}
+        else if(i==4) {return Color.SEAGREEN;}
+        else if(i==5) {return Color.BLUE;}
+        else if(i==6) {return Color.RED;}
+        else return Color.GRAY;
+    }
+
+
+
+
     public Scene getScene() {
         return scene;
     }

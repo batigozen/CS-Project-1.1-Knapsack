@@ -7,15 +7,24 @@ import Phase3.MyBackend.Pieces.Piece3D;
 public class TPent extends Piece3D {
 
     public TPent() {
-        super(PentominosData.shapeT, 5,'T',new Coordinate3D(),5);
+        super(PentominosData.shapeT, 6,'T',new Coordinate3D(),5);
         
     }
 
     public int[][][][] allMutations() {
-        int[][][][] allPossibilities = { shape, rotateX(shape), rotateY(shape), rotateZ(shape),
-                rotateY(rotateX(shape)), rotateZ(rotateX(shape)), rotateY(rotateZ(shape)), rotateX(rotateX(shape)),
-                rotateX(rotateX(rotateX(shape))), rotateY(rotateX(rotateX(shape))),
-                rotateZ(rotateX(rotateX(shape))), rotateY(rotateY(rotateY(rotateX(shape))))
+        int[][][][] allPossibilities = { shape, rotateY(shape),rotateX(shape),
+            rotateZ(shape), rotateY(rotateX(shape)),rotateX(rotateX(shape)), rotateZ(rotateX(shape)), rotateX(rotateY(shape)),
+            rotateY(rotateY(shape)),
+            rotateZ(rotateZ(shape)), rotateX(rotateX(rotateX(shape))), rotateY(rotateZ(shape)),
+            rotateY(rotateX(rotateX(shape))),
+            rotateZ(rotateX(rotateX(shape))), rotateX(rotateY(rotateX(shape))),
+            rotateY(rotateY(rotateX(shape))), rotateZ(rotateZ(rotateX(shape))),
+            rotateX(rotateX(rotateY(shape))),
+            rotateY(rotateY(rotateY(shape))), rotateZ(rotateZ(rotateZ(shape))),
+            rotateY(rotateX(rotateX(rotateX(shape)))),
+            rotateX(rotateY(rotateX(rotateX(shape)))),
+            rotateX(rotateX(rotateY(rotateX(shape)))),
+            rotateY(rotateY(rotateY(rotateX(shape))))
         };
 
         return allPossibilities;

@@ -9,7 +9,7 @@ public class AParcel extends Piece3D {
 
     
     public AParcel(){
-        super(ParcelsData.ParcelA, 0,'A',new Coordinate3D(),3);
+        super(ParcelsData.ParcelA, 1,'A',new Coordinate3D(),3);
         
     }
 

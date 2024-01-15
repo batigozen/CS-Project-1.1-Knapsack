@@ -10,7 +10,7 @@ public class CParcel extends Piece3D {
     int[][][][] allPossibilities; 
     public CParcel() {
         
-        super(ParcelsData.parcelC,2,'C',new Coordinate3D(),5);
+        super(ParcelsData.parcelC,3,'C',new Coordinate3D(),5);
         allPossibilities = allMutations();
     }
 

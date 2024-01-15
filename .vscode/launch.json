@@ -6,6 +6,14 @@
     "configurations": [
         {
             "type": "java",
+            "name": "DLXSolver",
+            "request": "launch",
+            "mainClass": "Phase3.MyBackend.MySolvers.DLXSolver",
+            "projectName": "project-1.1_afb5a5b8",
+            "vmArgs": ["-Xmx4g"]
+        },
+        {
+            "type": "java",
             "name": "GA",
             "request": "launch",
             "mainClass": "Phase3.MyBackend.GeneticAlgorithm3D.GA",

@@ -1,6 +1,5 @@
 package Phase3.MyBackend.Pieces;
 
-import Phase3.MyBackend.Pieces.Parceles.AParcel;
 
 public abstract class Piece3D {
 

@@ -5,7 +5,7 @@ import Phase1.src.Phase1.GUI.UI;
 public class DLXMain {
     
     public static void main(String[] args) {
-        char[] input = new char[]{'Y','N','F','X','U','V','P','T','W','Z','L'};
+        char[] input = new char[]{'I','Y','N','F','X','U','V','P','T','W','Z','L'};
         DLXSolver so = new DLXSolver(12, 5, input);
         // System.out.println(Arrays.deepToString(so.matrix));
         // System.out.println(so.matrix.length + " " + so.matrix[0].length);

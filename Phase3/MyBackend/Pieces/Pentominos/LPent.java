@@ -9,7 +9,7 @@ public class LPent extends Piece3D {
     
 
     public LPent() {
-        super(PentominosData.shapeL, 3,'L',new Coordinate3D(),3);
+        super(PentominosData.shapeL, 4,'L',new Coordinate3D(),3);
     }
 
     @Override

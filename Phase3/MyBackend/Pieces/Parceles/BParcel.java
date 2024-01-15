@@ -10,7 +10,7 @@ public class BParcel extends Piece3D {
     
 
     public BParcel() {
-        super(ParcelsData.parcelB, 1,'B',new Coordinate3D(),4);
+        super(ParcelsData.parcelB, 2,'B',new Coordinate3D(),4);
         
     }
 

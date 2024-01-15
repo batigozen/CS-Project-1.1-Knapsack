@@ -14,15 +14,13 @@ public class Container {
     private int width;
     private int height;
     private int depth;
-    List<Character> pieces;
     // Methods
     public Container(int depth ,int height, int width) {
         this.width = width;
         this.height = height;
         this.depth = depth;
         this.field = new int[depth][height][width];
-        empty();
-        pieces = new ArrayList<>();
+        
     }
 
     public Container(Container container){
@@ -39,7 +37,7 @@ public class Container {
         for (int i = 0; i < field.length; i++) {
             for (int j = 0; j < field[0].length; j++) {
                 for(int k = 0; k < field[0][0].length; k++){
-                    field[i][j][k] = -1;
+                    field[i][j][k] = 0;
                 }
             }
         }
@@ -64,7 +62,6 @@ public class Container {
                 
             }
         }
-        pieces.remove(piece3D.getName());
     }
 
     public void addPiece3D(Piece3D piece3D){
@@ -81,12 +78,11 @@ public class Container {
                 }
             }
         }
-        pieces.add(piece3D.getName());
     }
 
     public boolean addPiece3D(Piece3D piece3D, Coordinate3D c) {
         
-        // if(!isPlaceable(piece3D, c)) return false;
+        if(!isPlaceable(piece3D, c)) return false;
         int[][][] shape = piece3D.getShape();
 
         int x = c.getX();
@@ -99,13 +95,34 @@ public class Container {
             for (int j = 0; j < shape[0].length; j++) {
                 for (int k = 0; k < shape[0][0].length; k++) {
                     if (shape[i][j][k] == 1) {
-                        field[x + i][y + j][k + z] = id;
+                        field[z + i][y + j][k + x] = id;
                     }
                 }
             }
         }
         piece3D.setCoordinate(c);
-        pieces.add(piece3D.getName());
+        return true;
+        
+        
+    }
+
+    public boolean addPiece3D(Piece3D piece3D, int x, int y, int z) {
+        
+        if(!isPlaceable(piece3D, x,y,z)) return false;
+        int[][][] shape = piece3D.getShape();
+
+        
+        int id = piece3D.getId();
+       
+        for (int i = 0; i < shape.length; i++) {
+            for (int j = 0; j < shape[0].length; j++) {
+                for (int k = 0; k < shape[0][0].length; k++) {
+                    if (shape[i][j][k] == 1) {
+                        field[z + i][y + j][k + x] = id;
+                    }
+                }
+            }
+        }
         return true;
         
         
@@ -177,12 +194,6 @@ public class Container {
 
     public boolean isPlaceable(Piece3D piece, Coordinate3D c) {
         int[][][] shape = piece.getShape();
-    
-        // boolean hor = shape.length <= field.length - c.z;
-		// boolean ver = shape[0].length <= field[0].length - c.y;
-        // boolean zAxis = shape[0][0].length <= field[0][0].length -c.x;
-		// if(!hor||!ver||!zAxis)
-		// 	return false;
         int x = c.getX() , y = c.getY() , z= c.getZ();
 
         if(z+shape.length>depth || y+shape[0].length>height || x+shape[0][0].length>width) {
@@ -204,6 +215,31 @@ public class Container {
                 }
             }
         }
+        return true;
+    }
+
+    public boolean isPlaceable(Piece3D piece, int x, int y, int z) {
+        int[][][] shape = piece.getShape();
+        
+        if(z+shape.length>depth || y+shape[0].length>height || x+shape[0][0].length>width) {
+            return false;
+        }
+
+        // System.out.println("z+shape.length"+ z+shape.length+ " depth "+depth 
+        // + " y+shape[0].length " +y+shape[0].length+" height "+ height + " x+shape[0][0].length "+x+shape[0][0].length +" width "+ width);
+        
+        // for (int i = 0; i < shape.length; i++) { //Length
+        //     for (int j = 0; j < shape[0].length; j++) { //Height
+        //         for (int k = 0; k < shape[0][0].length; k++) { //Width
+                    
+        //                 if (shape[i][j][k] == 1 && field[z + i][y + j][x + k] != -1) {
+        //                     return false;
+        //                 }
+                    
+        //             // else return false;
+        //         }
+        //     }
+        // }
         return true;
     }
 
