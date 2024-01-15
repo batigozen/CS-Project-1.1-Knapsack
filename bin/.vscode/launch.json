@@ -6,18 +6,33 @@
     "configurations": [
         {
             "type": "java",
+            "name": "DNA",
+            "request": "launch",
+            "mainClass": "Phase3.MyBackend.GeneticAlgorithm3D.DNA",
+            "projectName": "project-1.1_afb5a5b8",
+            "vmArgs": [
+                "-Xmx4g"
+            ]
+        },
+        {
+            "type": "java",
             "name": "DLXSolver",
             "request": "launch",
             "mainClass": "Phase3.MyBackend.MySolvers.DLXSolver",
             "projectName": "project-1.1_afb5a5b8",
-            "vmArgs": ["-Xmx4g"]
+            "vmArgs": [
+                "-Xmx4g"
+            ]
         },
         {
             "type": "java",
             "name": "GA",
             "request": "launch",
             "mainClass": "Phase3.MyBackend.GeneticAlgorithm3D.GA",
-            "projectName": "project-1.1_afb5a5b8"
+            "projectName": "project-1.1_afb5a5b8",
+            "vmArgs": [
+                "-Xmx16g"
+            ]
         },
         {
             "type": "java",

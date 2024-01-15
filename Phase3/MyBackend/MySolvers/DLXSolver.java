@@ -46,6 +46,15 @@ public class DLXSolver extends Solver {
         bestSolution = new ArrayList<>();
     }
 
+    public DLXSolver(int WIDTH, int HEIGHT,int DEPTH,String type,byte[][] matrix){
+        super(WIDTH, HEIGHT,DEPTH,type);
+        headers = new ArrayList<>();
+        solutions = new HashMap<>();
+        this.matrix = matrix;
+        partialSolutions = new ArrayList<>();
+        bestSolution = new ArrayList<>();
+    }
+
 
     /**
      * Creates the DLX data structure to represent the problem matrix.
@@ -78,24 +87,23 @@ public class DLXSolver extends Solver {
     long startTime = System.currentTimeMillis();
     private boolean exact = true;
     public void solvePartial() {
-        // if (totalValue(partialSolutions) > totalValue(bestSolution)) {
-        //     ArrayList<Integer> temp = new ArrayList<>(partialSolutions);
-        //     bestSolution = temp;
-        // }
+        
         Header h = getMinHeader();
         h.unlink();
         for (Node i = h.down; i != h; i = i.down) {
-            partialSolutions.add(i.rowID);
+            bestSolution.add(i.rowID);
             for (Node j = i.right; j != i; j = j.right) {
                 j.header.unlink();
             }
+            
+            getFinalField(bestSolution);
             solvePartial();
-            if (System.currentTimeMillis() - startTime >=120*1000L) {
+            if (System.currentTimeMillis() - startTime >=50*1000L) {
                 return;
             } else {
                 System.out.print("\r loading...");
             }
-            partialSolutions.remove(partialSolutions.size() - 1);
+            bestSolution.remove(bestSolution.size() - 1);
             for (Node k = i.left; k != i; k = k.left) {
                 k.header.link();
             }
@@ -107,12 +115,6 @@ public class DLXSolver extends Solver {
     public void solveBest() {
         if (firstHeader.right == firstHeader) {
             getFinalField(bestSolution);
-            //  if (totalValue(partialSolutions) > totalValue(bestSolution)) {
-            //     ArrayList<Integer> temp = new ArrayList<>(partialSolutions);
-            //     bestSolution = temp;
-            //     getFinalField(temp);
-            //     System.out.println(" trying best");
-            // }
             return;
         }
         Header h = getMinHeader();
@@ -123,7 +125,7 @@ public class DLXSolver extends Solver {
                 j.header.unlink();
             }
             solveBest();
-            if (System.currentTimeMillis() - startTime >= 120*1000L) {
+            if (System.currentTimeMillis() - startTime >= 60*1000L) {
                 getFinalField(bestSolution);
                 return;
             } else {
@@ -183,7 +185,7 @@ public class DLXSolver extends Solver {
             rowToField(row);
         }
         
-        solutions.put(totalValue(finalContainer)/2, finalContainer);
+        solutions.put(totalValue(finalContainer), finalContainer);
 
     }
 
@@ -233,15 +235,15 @@ public class DLXSolver extends Solver {
         return minHeader;
     }
 
+   
+
     @Override
     public boolean solve() {
         if (type.equals("P")) {
             
             createDLXStructure();
             solvePartial();
-            
-            // getFinalField();
-
+            getFinalField(bestSolution);
             return true;
         } else {
             
@@ -262,6 +264,7 @@ public class DLXSolver extends Solver {
 
 
     public int[][][] getSolution() {
+
        return finalContainer;
     }
 
@@ -273,10 +276,26 @@ public class DLXSolver extends Solver {
         for (int i = 0; i < finalContainer.length; i++) {
             for (int j = 0; j < finalContainer[0].length; j++) {
                 for (int j2 = 0; j2 < finalContainer[0][0].length; j2++) {
-                    if(finalContainer[i][j][j2] == 0) continue;
 
-                    else{
-                        switch (finalContainer[i][j][j2]) {
+                    if(finalContainer[i][j][j2] == 0) 
+                        continue;
+
+                    else
+                        count(finalContainer[i][j][j2]);
+                }
+            }
+        }
+        // System.out.println("L "+countL + " P " + countP+" T "+ countT+" ");
+        countA /= 16; countB /= 24 ;countC /= 27; countL /= 5; countP /= 5; countT /= 5;
+        // System.out.println("L "+countL + " P " + countP+" T "+ countT+" ");
+        int total = countA*3 + countB*4 + countC*5 + (countL*3)+(countP*4)+ countT*5;
+        return total;
+    }
+
+    
+    private void count(int i){
+
+        switch (i) {
                         case 1:
                             countA++;
                             break;
@@ -295,27 +314,32 @@ public class DLXSolver extends Solver {
                         case 6:
                             countT++;
                             break;
-
-                    }
-                }
-            }
         }
     }
-        countA /= 16; countB /= 24 ;countC /= 27; countL /= 1; countP /= 1; countT /= 1;
-
-        int total = countA*3 + countB*4 + countC*5 + countL*3+countP*4+ countT*5;
-        return total;
-    }
-
-    
 
     public int[][][] bestSolution(){
         int i = 0;
         for (Integer value : solutions.keySet()) {
+            System.out.println(value);
             if(value> i) i = value;
         }
-
+        System.out.println("best value = "+  i+"\n");
+        bestValue = i;
         return solutions.get(i);
     }
+
+    public int getBestValue() {
+        int i = 0;
+        for (Integer value : solutions.keySet()) {
+            System.out.println(value);
+            if(value> i) i = value;
+        }
+        int[][][] bestSolution = solutions.get(i);
+        bestValue = i;
+        solutions.clear();
+        solutions.put(bestValue, bestSolution);
+        return bestValue;
+    }
+    int bestValue;
    
 }

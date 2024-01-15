@@ -1,10 +1,5 @@
 package Phase3.MyBackend.GeneticAlgorithm3D;
-
-
-
 import java.util.*;
-
-import Phase3.MyBackend.Pieces.Piece3D;
 
 
 public class Population {
@@ -17,12 +12,12 @@ public class Population {
   int perfectScore;
   String tybe;
 
-  Population(int width,int height,int depth,float m, int num,String tybe) {
+  Population(float m, int num,String tybe) {
     mutationRate = m;
     population = new DNA[num];
     this.tybe = tybe;
     for (int i = 0; i < population.length; i++) {
-      population[i] = new DNA(depth,height,width,tybe);
+      population[i] = new DNA(tybe);
     }
     calcFitness();
     matingPool = new ArrayList<DNA>();
@@ -34,24 +29,24 @@ public class Population {
 
   
   void calcFitness() {
-    // List<Thread> threads = new ArrayList<>();
+    List<Thread> threads = new ArrayList<>();
 
     
     for (int i = 0; i < population.length; i++) {
-      population[i].calcFitness();
-          // FitnessCalculator calculator = new FitnessCalculator(population[i]);
-          // Thread thread = new Thread(calculator);
-          // thread.start();
-          // threads.add(thread);
+      // population[i].calcFitness();
+          FitnessCalculator calculator = new FitnessCalculator(population[i]);
+          Thread thread = new Thread(calculator);
+          thread.start();
+          threads.add(thread);
     }
 
-  //   for (Thread thread : threads) {
-  //     try {
-  //         thread.join();
-  //     } catch (InterruptedException e) {
-  //         e.printStackTrace();
-  //     }
-  // }
+    for (Thread thread : threads) {
+      try {
+          thread.join();
+      } catch (InterruptedException e) {
+          e.printStackTrace();
+      }
+  }
 
   }
 
@@ -75,7 +70,6 @@ public class Population {
           matingPool.add(population[i]);
         }
       }
-      System.out.println(matingPool.size());
       System.out.println(maxFitness);
     }
   }
@@ -94,7 +88,7 @@ public class Population {
       int b = (int) (Math.random() * matingPool.size());
       DNA partnerA = matingPool.get(a);
       DNA partnerB = matingPool.get(b);
-      DNA child = partnerA.crossover(partnerB);
+      DNA child = partnerA.orderCrossover(partnerB);
       child.mutate(mutationRate);
       population[i] = child;
     }
@@ -113,11 +107,10 @@ public class Population {
 
     if (worldrecord >= perfectScore)
       finished = true;
-    System.out.println("fitness "+ population[index].fitness);
     return population[index];
   }
 
-  List<Piece3D> getBestArray() {
+  List<byte[]> getBestArray() {
     float worldrecord = 0.0f;
     int index = 0;
     for (int i = 0; i < population.length; i++) {
@@ -129,7 +122,6 @@ public class Population {
 
     if (worldrecord >= perfectScore)
       finished = true;
-    System.out.println("fitness "+ population[index].fitness);
     return population[index].genes;
   }
 

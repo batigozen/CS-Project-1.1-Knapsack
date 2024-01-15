@@ -1,8 +1,9 @@
 package Phase3.MyBackend.GeneticAlgorithm3D;
 
 import java.util.*;
-
-import Phase3.MyBackend.Pieces.Piece3D;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 
 
 
@@ -22,11 +23,11 @@ public class GA {
         this.width = width;
     }
 
-    public List<Piece3D> start(){
+    public List<byte[]> start(){
 
-        popMax = 200;
+        popMax = 50;
         mutationRate = 0.02f;
-        population = new Population(width, height, depth, mutationRate, popMax, type);
+        population = new Population(mutationRate, popMax, type);
         long time = System.currentTimeMillis();
         while (!population.finished()) {
             population.naturalSelection();
@@ -34,10 +35,23 @@ public class GA {
             population.calcFitness();
             System.out.println(population.getBest());
             printProgress(population.generations);
+            if(System.currentTimeMillis() - time > 2*60 * 60 * 1000) break;
         }
 
         System.out.println(population.getGenerations());
         System.out.println(population.getBest());
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("BestAnswer.txt"))) {
+            for (byte[] bs : population.getBestArray()) {
+                for (int i = 0; i < bs.length; i++) {
+                    writer.write(bs[i]+",");
+                }
+                writer.write("\n");
+            }
+            
+            System.out.println("Data has been written to the file successfully.");
+        } catch (IOException e) {
+            System.err.println("Error writing to the file: " + e.getMessage());
+        }
         long time1 = System.currentTimeMillis() - time;
 
         System.out.println(time1 + "," + popMax + "," + mutationRate + "," + population.getGenerations());
