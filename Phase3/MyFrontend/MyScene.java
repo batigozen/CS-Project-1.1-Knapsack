@@ -83,7 +83,7 @@ public class MyScene {
 
 
         but1.setOnAction(e -> {
-            DLXSolver solver = new DLXSolver(5, 8, 33, "P");
+            DLXSolver solver = new DLXSolver("P");
             solver.solve();
             int[][][] solution = solver.bestSolution();
             initCube(solution);

@@ -23,9 +23,9 @@ public class GA {
         this.width = width;
     }
 
-    public List<byte[]> start(){
+    public List<Integer> start(){
 
-        popMax = 50;
+        popMax = 100;
         mutationRate = 0.02f;
         population = new Population(mutationRate, popMax, type);
         long time = System.currentTimeMillis();
@@ -33,18 +33,18 @@ public class GA {
             population.naturalSelection();
             population.generate();
             population.calcFitness();
-            System.out.println(population.getBest());
-            printProgress(population.generations);
-            if(System.currentTimeMillis() - time > 2*60 * 60 * 1000) break;
+            // System.out.println(population.getBest());
+            printProgress(population.generations,time);
+            if(System.currentTimeMillis() - time > 3*60 * 60 * 1000) break;
         }
 
         System.out.println(population.getGenerations());
         System.out.println(population.getBest());
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("BestAnswer.txt"))) {
-            for (byte[] bs : population.getBestArray()) {
-                for (int i = 0; i < bs.length; i++) {
-                    writer.write(bs[i]+",");
-                }
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("BestAnswer1.txt"))) {
+            for (Integer bs : population.getBestArray()) {
+                
+                    writer.write(bs+",");
+                
                 writer.write("\n");
             }
             
@@ -60,12 +60,13 @@ public class GA {
     }
 
     
-    private void printProgress(int progress) {
+    private void printProgress(int progress, long time) {
         System.out.print("\033[H\033[2J");  
         System.out.flush();  
         System.out.print("\u001B[34m");
         System.out.println("Finding best sequence in progress "+progress+"%");
-        for(int i = 0; i < progress; i++){
+       int range =(int) Population.map( System.currentTimeMillis() -time, 0, 5 * 60 * 1000, 0, 100);
+        for(int i = 0; i < range; i++){
             // Something that allows user input/interaction capable to stop the progressbar
             System.out.print("█");
             

@@ -31,7 +31,7 @@
             "mainClass": "Phase3.MyBackend.GeneticAlgorithm3D.GA",
             "projectName": "project-1.1_afb5a5b8",
             "vmArgs": [
-                "-Xmx16g"
+                "-Xmx8g"
             ]
         },
         {

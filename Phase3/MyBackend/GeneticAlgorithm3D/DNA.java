@@ -1,6 +1,5 @@
 package Phase3.MyBackend.GeneticAlgorithm3D;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
@@ -11,38 +10,55 @@ import Phase3.MyBackend.MySolvers.MatrixBuilder;
 
 
 public class DNA {
-  List<byte[]> genes;
-  byte[][] matrix;
+  List<Integer> genes;
+  
   float fitness;
   MatrixBuilder builder;
   String type;
+
+  static int count = 0;
   DNA(String type) {
     this.type = type;
     builder = new MatrixBuilder(new Container(33,8,5), type);
+    int size = MatrixBuilder.pentominos.size();
+    genes = new ArrayList<>(size);
+    for (int i = 0; i < size; i++) {
+      genes.add(i);
+    }
     
-    genes = builder.shuffled();
+    
+    if(count != 0) {
+      Collections.shuffle(genes);
+    }
+    else count++;
     
   }
 
   void calcFitness() {
-    byte[][] matrix = new byte[genes.size()][];
-        for (int i = 0; i < matrix.length; i++) {
-            matrix[i] = genes.get(i);
-        }
+    
+    int count =0;
+    while (fitness<1000 && count<100) {
+      DLXSolver solver = new DLXSolver(type, genes);
+      solver.solve();
+      fitness = solver.getBestValue();
+      if(fitness<1000)
+        Collections.shuffle(genes);
+      count++;
+      
+    }
+    System.out.println(fitness);
 
     
-    DLXSolver solver = new DLXSolver(5, 8, 33, type, matrix);
-    solver.solve();
-    fitness = solver.getBestValue();
-   
+    
+    
     fitness = map(fitness, 0, 1320, 0, 1);
-   
+    
   }
 
   public DNA orderCrossover(DNA parent2) {
     Random random = new Random();
     int length = genes.size();
-    List<byte[]> offspringGenes = new ArrayList<>(genes);
+    List<Integer> offspringGenes = new ArrayList<>(genes);
 
     // Step 2: Randomly choose two crossover points
     int point1 = random.nextInt(length);
@@ -100,10 +116,10 @@ public class DNA {
     return index;
   }
  
-  public void setGenes(List<byte[]> genes) {
+  public void setGenes(List<Integer> genes) {
 
     this.genes.clear();
-    for (byte[] bs : genes) {
+    for (Integer bs : genes) {
         this.genes.add(bs);
     }
       

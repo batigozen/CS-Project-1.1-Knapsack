@@ -34,19 +34,20 @@ public class Population {
     
     for (int i = 0; i < population.length; i++) {
       // population[i].calcFitness();
+      
           FitnessCalculator calculator = new FitnessCalculator(population[i]);
           Thread thread = new Thread(calculator);
           thread.start();
           threads.add(thread);
+          try {
+            thread.join();
+          } catch (InterruptedException e) {
+            e.printStackTrace();
+          }
+          
     }
 
-    for (Thread thread : threads) {
-      try {
-          thread.join();
-      } catch (InterruptedException e) {
-          e.printStackTrace();
-      }
-  }
+    
 
   }
 
@@ -110,7 +111,7 @@ public class Population {
     return population[index];
   }
 
-  List<byte[]> getBestArray() {
+  List<Integer> getBestArray() {
     float worldrecord = 0.0f;
     int index = 0;
     for (int i = 0; i < population.length; i++) {
