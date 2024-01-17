@@ -44,6 +44,7 @@ public class DLXSolver{
         else matrix = MatrixBuilder.matrixPentominos;
         partialSolutions = new ArrayList<>();
         bestSolution = new ArrayList<>();
+        createDLXStructure();
     }
 
 
@@ -103,32 +104,32 @@ public class DLXSolver{
     }
 
     long startTime = System.currentTimeMillis();
-    private boolean exact = true;
+    // private boolean exact = true;
 
-    public void solvePartial() {
+    // public void solvePartial() {
         
-        Header h = getMinHeader();
-        h.unlink();
-        for (Node i = h.down; i != h; i = i.down) {
-            bestSolution.add(i.rowID);
-            for (Node j = i.right; j != i; j = j.right) {
-                j.header.unlink();
-            }
+    //     Header h = getMinHeader();
+    //     h.unlink();
+    //     for (Node i = h.down; i != h; i = i.down) {
+    //         bestSolution.add(i.rowID);
+    //         for (Node j = i.right; j != i; j = j.right) {
+    //             j.header.unlink();
+    //         }
             
-            getFinalField(bestSolution);
-            solvePartial();
-            if (System.currentTimeMillis() - startTime >=3*1000L) {
-                return;
-            } else {
-                System.out.print("\r loading...");
-            }
-            bestSolution.remove(bestSolution.size() - 1);
-            for (Node k = i.left; k != i; k = k.left) {
-                k.header.link();
-            }
-        }
-        h.link();
-    }
+    //         getFinalField(bestSolution);
+    //         solvePartial();
+    //         if (System.currentTimeMillis() - startTime >=3*1000L) {
+    //             return;
+    //         } else {
+    //             System.out.print("\r loading...");
+    //         }
+    //         bestSolution.remove(bestSolution.size() - 1);
+    //         for (Node k = i.left; k != i; k = k.left) {
+    //             k.header.link();
+    //         }
+    //     }
+    //     h.link();
+    // }
 
 
     public void solveBest() {
@@ -157,37 +158,37 @@ public class DLXSolver{
         }
         h.link();
     }
-    /**
-     * Finds an exact cover for the problem using the DLX algorithm.
-     *
-     * @return true if an exact cover is found, false otherwise.
-     */
-    public boolean exactCover() {
-        if (firstHeader.right == firstHeader) {
-            bestSolution = partialSolutions;
-            getFinalField(bestSolution);
-            System.out.println("Found a solution wow");
-            return true;
-        }
-        Header h = getMinHeader();
-        h.unlink();
+    // /**
+    //  * Finds an exact cover for the problem using the DLX algorithm.
+    //  *
+    //  * @return true if an exact cover is found, false otherwise.
+    //  */
+    // public boolean exactCover() {
+    //     if (firstHeader.right == firstHeader) {
+    //         bestSolution = partialSolutions;
+    //         getFinalField(bestSolution);
+    //         System.out.println("Found a solution wow");
+    //         return true;
+    //     }
+    //     Header h = getMinHeader();
+    //     h.unlink();
        
-        for (Node i = h.down; i != h; i = i.down) {
-            partialSolutions.add(i.rowID);
-            for (Node j = i.right; j != i; j = j.right) {
-                j.header.unlink();
-            }
+    //     for (Node i = h.down; i != h; i = i.down) {
+    //         partialSolutions.add(i.rowID);
+    //         for (Node j = i.right; j != i; j = j.right) {
+    //             j.header.unlink();
+    //         }
             
-            if(exactCover()) return true;
+    //         if(exactCover()) return true;
             
-            partialSolutions.remove(partialSolutions.size() - 1);
-            for (Node k = i.left; k != i; k = k.left) {
-                k.header.link();
-            }
-        }
-        h.link();
-        return false;
-    }
+    //         partialSolutions.remove(partialSolutions.size() - 1);
+    //         for (Node k = i.left; k != i; k = k.left) {
+    //             k.header.link();
+    //         }
+    //     }
+    //     h.link();
+    //     return false;
+    // }
 
     
 
@@ -257,15 +258,8 @@ public class DLXSolver{
    
 
     public boolean solve() {
-        if (type.equals("P")) {
-            
-            solvePartial();
-            getFinalField(bestSolution);
-            return true;
-        } else {
-                solveBest();
-        }
-
+        
+        solveBest();
 
         return false;
     }

@@ -29,21 +29,20 @@ public class Population {
 
   
   void calcFitness() {
-    List<Thread> threads = new ArrayList<>();
-
+    
     
     for (int i = 0; i < population.length; i++) {
-      // population[i].calcFitness();
+      population[i].calcFitness();
       
-          FitnessCalculator calculator = new FitnessCalculator(population[i]);
-          Thread thread = new Thread(calculator);
-          thread.start();
-          threads.add(thread);
-          try {
-            thread.join();
-          } catch (InterruptedException e) {
-            e.printStackTrace();
-          }
+          // FitnessCalculator calculator = new FitnessCalculator(population[i]);
+          // Thread thread = new Thread(calculator);
+          // thread.start();
+          // threads.add(thread);
+          // try {
+          //   thread.join();
+          // } catch (InterruptedException e) {
+          //   e.printStackTrace();
+          // }
           
     }
 
@@ -71,7 +70,6 @@ public class Population {
           matingPool.add(population[i]);
         }
       }
-      System.out.println(maxFitness);
     }
   }
 
@@ -89,7 +87,7 @@ public class Population {
       int b = (int) (Math.random() * matingPool.size());
       DNA partnerA = matingPool.get(a);
       DNA partnerB = matingPool.get(b);
-      DNA child = partnerA.orderCrossover(partnerB);
+      DNA child = partnerA.crossover(partnerB);
       child.mutate(mutationRate);
       population[i] = child;
     }
@@ -111,7 +109,7 @@ public class Population {
     return population[index];
   }
 
-  List<Integer> getBestArray() {
+  int[] getBestArray() {
     float worldrecord = 0.0f;
     int index = 0;
     for (int i = 0; i < population.length; i++) {

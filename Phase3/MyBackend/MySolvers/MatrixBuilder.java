@@ -19,19 +19,19 @@ public class MatrixBuilder {
     
     List<Piece3D> input; 
     Container container;
-
     public MatrixBuilder(Container container,String type){
        
         this.input = new ArrayList<>();
         if(!type.equalsIgnoreCase("P")){
-            input.add(new PPent());
+
             input.add(new TPent());
-            input.add(new LPent());
+            input.add(new PPent());
+            input.add(new LPent());            
         }
         else{
             input.add(new AParcel());
             input.add(new BParcel());
-            input.add(new CParcel());
+            input.add(new CParcel());         
             
         }
         
@@ -50,7 +50,7 @@ public class MatrixBuilder {
         if(!type.equalsIgnoreCase("P")){
             input.add(new PPent());
             input.add(new TPent());
-            input.add(new LPent());
+            // input.add(new LPent());
         }
         else{
             input.add(new AParcel());

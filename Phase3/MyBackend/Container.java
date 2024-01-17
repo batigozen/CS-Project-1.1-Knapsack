@@ -46,22 +46,27 @@ public class Container {
     
 
     
-    public void removePiece3D(Piece3D piece3D) {
+    public void removePiece3D(Piece3D piece3D, Coordinate3D c) {
+       
+
+        int x = c.getX();
+        int y = c.getY();
+        int z = c.getZ();
+
         int[][][] shape = piece3D.getShape();
 
-        int x = piece3D.getCoordinate().getX();
-        int y = piece3D.getCoordinate().getY();
-        int z = piece3D.getCoordinate().getZ();
-
+        
+       
         for (int i = 0; i < shape.length; i++) {
-            for (int j = 0; j < shape[i].length; j++) {
-                for (int k = 0; k < shape[i][j].length; k++) {
-                    if(shape[i][j][k]==1)
-                        field[x + i][y + j][z+k] =-1;
+            for (int j = 0; j < shape[0].length; j++) {
+                for (int k = 0; k < shape[0][0].length; k++) {
+                    if (shape[i][j][k] == 1) {
+                        field[z + i][y + j][k + x] = 0;
+                    }
                 }
-                
             }
         }
+
     }
 
     public void addPiece3D(Piece3D piece3D){
@@ -73,7 +78,7 @@ public class Container {
             for (int j = 0; j < shape[0].length; j++) {
                 for (int k = 0; k < shape[0][0].length; k++) {
                     if (shape[i][j][k] == 1) {
-                        field[x + i][y + j][k + z] = piece3D.getId();
+                        field[z + i][y + j][k + x] = piece3D.getId();
                     }
                 }
             }
@@ -123,6 +128,8 @@ public class Container {
                 }
             }
         }
+
+        piece3D.setCoordinate(new Coordinate3D(x,y,z));
         return true;
         
         
@@ -133,7 +140,7 @@ public class Container {
         for (int i = 0; i < field.length; i++) 
             for (int j = 0; j < field[0].length; j++) 
                 for(int k =0; k<field[0][0].length;k++)
-                    copyField[i][j] = field[i][j];
+                    copyField[i][j][k] = field[i][j][k];
             
         return copyField;
 
@@ -207,11 +214,10 @@ public class Container {
             for (int j = 0; j < shape[0].length; j++) { //Height
                 for (int k = 0; k < shape[0][0].length; k++) { //Width
                     if (z + i < field.length && y + j < field[0].length && x + k < field[0][0].length) {
-                        if (shape[i][j][k] == 1 && field[z + i][y + j][x + k] != -1) {
+                        if (shape[i][j][k] == 1 && field[z + i][y + j][x + k] != 0) {
                             return false;
                         }
                     }
-                    // else return false;
                 }
             }
         }
@@ -225,49 +231,78 @@ public class Container {
             return false;
         }
 
-        // System.out.println("z+shape.length"+ z+shape.length+ " depth "+depth 
-        // + " y+shape[0].length " +y+shape[0].length+" height "+ height + " x+shape[0][0].length "+x+shape[0][0].length +" width "+ width);
-        
-        // for (int i = 0; i < shape.length; i++) { //Length
-        //     for (int j = 0; j < shape[0].length; j++) { //Height
-        //         for (int k = 0; k < shape[0][0].length; k++) { //Width
-                    
-        //                 if (shape[i][j][k] == 1 && field[z + i][y + j][x + k] != -1) {
-        //                     return false;
-        //                 }
-                    
-        //             // else return false;
-        //         }
-        //     }
-        // }
+        for (int i = 0; i < shape.length; i++) { //Length
+            for (int j = 0; j < shape[0].length; j++) { //Height
+                for (int k = 0; k < shape[0][0].length; k++) { //Width
+                    if (z + i < field.length && y + j < field[0].length && x + k < field[0][0].length) {
+                        if (shape[i][j][k] == 1 && field[z + i][y + j][x + k] != 0) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
         return true;
     }
 
     
-    public void movePieceToCoordinate(Piece3D piece, Coordinate3D c) {
-        Coordinate3D coordinate3d = piece.getCoordinate();
-        removePiece3D(piece);
-        if(!addPiece3D(piece, c)) addPiece3D(piece, coordinate3d);
 
-    }
+    int countA = 0, countB = 0, countC = 0, countL = 0, countP = 0, countT = 0;
+   
+    public int totalValue() {
 
-    public String giveUsedPieces(){
-        int countA = 0, countB = 0, countC = 0, countL = 0, countP = 0, countT = 0;
-        for(int i=0; i<depth; i++){
-            for(int j=0; j<height; j++){
-                for(int k=0; k<width; k++){
-                    if(field[i][j][k] == 0) countA++;
-                    else if(field[i][j][k] == 1) countB++;
-                    else if(field[i][j][k] == 2) countC++;
-                    else if(field[i][j][k] == 3) countL++;
-                    else if(field[i][j][k] == 4) countP++;
-                    else if(field[i][j][k] == 5) countT++;
+        
+        countA = 0; countB = 0; countC = 0; countL = 0; countP = 0; countT = 0;
+        for (int i = 0; i < field.length; i++) {
+            for (int j = 0; j < field[0].length; j++) {
+                for (int j2 = 0; j2 < field[0][0].length; j2++) {
+
+                    if(field[i][j][j2] == 0) 
+                        continue;
+
+                    else
+                        count(field[i][j][j2]);
                 }
             }
         }
-        int sumValue = countA/16*3 + countB/24*4 + countC/27*5 + countL/5*3 + countP/5*4 + countT/5*5;
-        
-        return "";
+
+        countA /= 16; countB /= 24 ;countC /= 27; countL /= 5; countP /= 5; countT /= 5;
+        int total = countA*3 + countB*4 + countC*5 + (countL*3)+(countP*4)+ countT*5;
+
+        return total;
     }
+
+    public String usedPieces(){
+        int total = totalValue();
+        String s = "Total value = " + total +"\n"+ "A = " + countA + " B = "+ 
+        countB+ " C = "+ countC+ " L = "+ countL+ " P = "+ countP+ " T = "+ countT;
+         
+        return s;
+    }
+    
+    private void count(int i){
+
+        switch (i) {
+                        case 1:
+                            countA++;
+                            break;
+                        case 2:
+                            countB++;
+                            break;
+                        case 3:
+                            countC++;
+                            break;
+                        case 4:
+                            countL++;
+                            break;
+                        case 5:
+                            countP++;
+                            break;
+                        case 6:
+                            countT++;
+                            break;
+        }
+    }
+
     
 }

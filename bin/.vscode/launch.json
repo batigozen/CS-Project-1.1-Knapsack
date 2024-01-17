@@ -6,6 +6,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "GreedyWithBacktracking",
+            "request": "launch",
+            "mainClass": "Phase3.MyBackend.MySolvers.GreedyWithBacktracking",
+            "projectName": "project-1.1_afb5a5b8"
+        },
+        {
+            "type": "java",
+            "name": "Greedy",
+            "request": "launch",
+            "mainClass": "Phase3.MyBackend.MySolvers.Greedy",
+            "projectName": "project-1.1_afb5a5b8"
+        },
+        {
+            "type": "java",
             "name": "DNA",
             "request": "launch",
             "mainClass": "Phase3.MyBackend.GeneticAlgorithm3D.DNA",

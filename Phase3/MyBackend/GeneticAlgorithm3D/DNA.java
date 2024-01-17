@@ -1,128 +1,119 @@
 package Phase3.MyBackend.GeneticAlgorithm3D;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
+
+import static Phase3.Data3D.MyData.depth;
+import static Phase3.Data3D.MyData.height;
+import static Phase3.Data3D.MyData.width;
+
+import java.util.*;
 
 import Phase3.MyBackend.Container;
-import Phase3.MyBackend.MySolvers.DLXSolver;
-import Phase3.MyBackend.MySolvers.MatrixBuilder;
+import Phase3.MyBackend.MySolvers.Greedy;
+import Phase3.MyBackend.MySolvers.ISolver;
 
 
 public class DNA {
-  List<Integer> genes;
-  
+  int[] genes;
+  Random rand;
   float fitness;
-  MatrixBuilder builder;
   String type;
 
   static int count = 0;
   DNA(String type) {
+    rand  = new Random();
     this.type = type;
-    builder = new MatrixBuilder(new Container(33,8,5), type);
-    int size = MatrixBuilder.pentominos.size();
-    genes = new ArrayList<>(size);
-    for (int i = 0; i < size; i++) {
-      genes.add(i);
+    genes = new int[6];
+    if(type.equals("P")){
+      for (int i = 0; i < 3; i++) {
+        genes[i] = rand.nextInt(100);
+      }
+    }
+    else{
+      for (int i = 3; i < genes.length; i++) {
+        genes[i] = rand.nextInt(300);
+      }
     }
     
     
-    if(count != 0) {
-      Collections.shuffle(genes);
-    }
-    else count++;
     
   }
 
   void calcFitness() {
-    
-    int count =0;
-    while (fitness<1000 && count<100) {
-      DLXSolver solver = new DLXSolver(type, genes);
-      solver.solve();
-      fitness = solver.getBestValue();
-      if(fitness<1000)
-        Collections.shuffle(genes);
-      count++;
-      
-    }
-    System.out.println(fitness);
+    ISolver.c.empty();
+    Greedy greedyBot = new Greedy(type);
+    greedyBot.setParcelAmounts(genes);
+    greedyBot.recursiveBacktracking();
+    fitness = greedyBot.c.totalValue();
 
+    if(type.equals("P"))
+      fitness = map(fitness, 0, 240, 0, 1); 
     
-    
-    
-    fitness = map(fitness, 0, 1320, 0, 1);
+    else
+      fitness = map(fitness, 0, 1320, 0, 1);
     
   }
 
-  public DNA orderCrossover(DNA parent2) {
-    Random random = new Random();
-    int length = genes.size();
-    List<Integer> offspringGenes = new ArrayList<>(genes);
+  DNA crossover(DNA partner) {
 
-    // Step 2: Randomly choose two crossover points
-    int point1 = random.nextInt(length);
-    int point2 = random.nextInt(length);
-    int start = Math.min(point1, point2);
-    int end = Math.max(point1, point2);
+    DNA child = new DNA(type);
 
-    // Step 3: Copy genetic material between crossover points
-    for (int i = start; i <= end; i++) {
-        offspringGenes.add(i, genes.get(i));
+    int Xpoint;
+    if(type.equals("P")){
+      Xpoint = rand.nextInt(3);
+      for (int i = 0; i < 3; i++) {
+        if (i > Xpoint) {
+          child.genes[i] = genes[i];
+        } else {
+          child.genes[i] = partner.genes[i];
+        }
+      }
     }
 
+    else{
+      Xpoint = rand.nextInt(7);
+      while (Xpoint<3) {
+        Xpoint = rand.nextInt(7);
+      }
+      for (int i = 3; i < genes.length; i++) {
+        if (i > Xpoint) {
+          child.genes[i] = genes[i];
+        } else {
+          child.genes[i] = partner.genes[i];
+        }
+      }
+    }
     
 
 
-    // Step 4: Fill in remaining positions from the other parent
-    int index = 0;
-    for (int i = 0; i < length; i++) {
-        if (index == start) {
-            index = end + 1;
-        }
-
-        if (!offspringGenes.contains(parent2.genes.get(i))) {
-            offspringGenes.add(index , parent2.genes.get(i));
-            index++;
-        }
-
-    }
-    DNA child =new DNA(type);
-    child.setGenes(offspringGenes);
+    
     return child;
-}
+  }
 
 
 
   void mutate(float mutationRate) {
     
-    for (int i = 0; i < genes.size(); i++) {
-      Random rand = new Random();
-      double random = rand.nextDouble();
-      if (random < mutationRate) {
-        
-        int index = getIndex(i);
-        Collections.swap(genes,i,index);
+
+    if(type.equals("P")){
+      for (int i = 0; i < 3; i++) {
+        double random = Math.random();
+        if (random < mutationRate)
+          genes[i] = rand.nextInt(100);
       }
     }
+    else{
+      for (int i = 3; i < genes.length; i++) {
+        double random = Math.random();
+        if (random < mutationRate)
+          genes[i] = rand.nextInt(350);
+      }
+    }
+    
   }
 
-  int getIndex(int i){
-    Random random = new Random();
-    int index = random.nextInt(genes.size());
-    while (index==i) {
-      index = random.nextInt(genes.size());
-    }
-    return index;
-  }
- 
-  public void setGenes(List<Integer> genes) {
-
-    this.genes.clear();
-    for (Integer bs : genes) {
-        this.genes.add(bs);
-    }
-      
+  @Override
+  public String toString() {
+      // TODO Auto-generated method stub
+      return Arrays.toString(genes);
   }
 
   public static float map(float value, float rangeStart, float rangeEnd, float toRangeStart, float toRangeEnd) {

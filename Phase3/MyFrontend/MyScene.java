@@ -1,6 +1,7 @@
 package Phase3.MyFrontend;
 
 import Phase3.MyBackend.MySolvers.DLXSolver;
+import Phase3.MyBackend.MySolvers.Greedy;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.Group;
@@ -29,6 +30,8 @@ public class MyScene {
     BorderPane borderPane;
     BorderPane mainLayout;
     String algo;
+    private boolean dlxSelected;
+    private String type = "P";
     
     public MyScene(){
         
@@ -83,11 +86,18 @@ public class MyScene {
 
 
         but1.setOnAction(e -> {
-            DLXSolver solver = new DLXSolver("P");
+            if(dlxSelected){
+            DLXSolver solver = new DLXSolver(type);
             solver.solve();
             int[][][] solution = solver.bestSolution();
             initCube(solution);
             System.out.println("Finished");
+            }
+            else{
+                Greedy greedy = new Greedy(type);
+                greedy.solve();
+                initCube(greedy.c.getField());
+            }
             
 
         });
