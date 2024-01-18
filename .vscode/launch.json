@@ -6,6 +6,34 @@
     "configurations": [
         {
             "type": "java",
+            "name": "MyData",
+            "request": "launch",
+            "mainClass": "Phase3.Data3D.MyData",
+            "projectName": "project-1.1_afb5a5b8"
+        },
+        {
+            "type": "java",
+            "name": "Trainer",
+            "request": "launch",
+            "mainClass": "Phase3.MyBackend.GeneticAlgorithmForDLX.Trainer",
+            "projectName": "project-1.1_afb5a5b8"
+        },
+        {
+            "type": "java",
+            "name": "HillClimbing",
+            "request": "launch",
+            "mainClass": "Phase3.MyBackend.MySolvers.HC.HillClimbing",
+            "projectName": "project-1.1_afb5a5b8"
+        },
+        {
+            "type": "java",
+            "name": "SumCombinationFinder",
+            "request": "launch",
+            "mainClass": "Phase3.MyBackend.MySolvers.SumCombinationFinder",
+            "projectName": "project-1.1_afb5a5b8"
+        },
+        {
+            "type": "java",
             "name": "GreedyWithBacktracking",
             "request": "launch",
             "mainClass": "Phase3.MyBackend.MySolvers.GreedyWithBacktracking",

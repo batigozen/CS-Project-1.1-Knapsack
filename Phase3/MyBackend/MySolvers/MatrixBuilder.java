@@ -19,16 +19,17 @@ public class MatrixBuilder {
     
     List<Piece3D> input; 
     Container container;
+    
     public MatrixBuilder(Container container,String type){
        
         this.input = new ArrayList<>();
         if(!type.equalsIgnoreCase("P")){
-
             input.add(new TPent());
             input.add(new PPent());
-            input.add(new LPent());            
+            // input.add(new LPent());            
         }
         else{
+
             input.add(new AParcel());
             input.add(new BParcel());
             input.add(new CParcel());         
@@ -48,14 +49,17 @@ public class MatrixBuilder {
         // Iterate over each piece
         List<Piece3D> input = new ArrayList<>();
         if(!type.equalsIgnoreCase("P")){
-            input.add(new PPent());
             input.add(new TPent());
+            input.add(new PPent());
+            
             // input.add(new LPent());
         }
         else{
-            input.add(new AParcel());
-            input.add(new BParcel());
             input.add(new CParcel());
+            input.add(new BParcel());
+            input.add(new AParcel());
+            
+            
         }
         for (Piece3D piece : input) {
             // Iterate over each mutation of the piece
@@ -67,7 +71,7 @@ public class MatrixBuilder {
                         for (int x = 0; x < width; x++) {
                             
                             // Reset the container to its original state
-                            originalContainer.empty();
+                            
                             // Attempt to add the piece to the container at the current position
                             if (originalContainer.addPiece3D(piece, x, y, z)) {
                                 byte[] row = new byte[(width * height * depth)];
@@ -85,6 +89,7 @@ public class MatrixBuilder {
                                     }
                                 }
                                 rows.add(row);
+                                originalContainer.empty();
                             }
                         }
                     }

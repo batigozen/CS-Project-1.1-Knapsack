@@ -54,7 +54,7 @@ public class DLXSolver{
         headers = new ArrayList<>();
         solutions = new HashMap<>();
         if(type.equals("P")){
-            for (int i = 0; i < indexes.size(); i++) {
+            for (int i = 0; i < MatrixBuilder.parcels.size(); i++) {
                 Collections.swap(MatrixBuilder.parcels,i,indexes.get(i));
             }
             matrix = MatrixBuilder.to2dMatrix(MatrixBuilder.parcels);
@@ -62,13 +62,14 @@ public class DLXSolver{
         }
          
         else{
-
+            
             for (int i = 0; i < MatrixBuilder.pentominos.size(); i++) {
                 Collections.swap(MatrixBuilder.pentominos,i,indexes.get(i));
             }
             matrix = MatrixBuilder.to2dMatrix(MatrixBuilder.pentominos);
-            MatrixBuilder.pentominos = new ArrayList<>(MatrixBuilder.pentominos);
+            MatrixBuilder.pentominos = new ArrayList<>(MatrixBuilder.pentominosCopy);
         } 
+
         partialSolutions = new ArrayList<>();
         bestSolution = new ArrayList<>();
         createDLXStructure();
@@ -104,33 +105,7 @@ public class DLXSolver{
     }
 
     long startTime = System.currentTimeMillis();
-    // private boolean exact = true;
-
-    // public void solvePartial() {
-        
-    //     Header h = getMinHeader();
-    //     h.unlink();
-    //     for (Node i = h.down; i != h; i = i.down) {
-    //         bestSolution.add(i.rowID);
-    //         for (Node j = i.right; j != i; j = j.right) {
-    //             j.header.unlink();
-    //         }
-            
-    //         getFinalField(bestSolution);
-    //         solvePartial();
-    //         if (System.currentTimeMillis() - startTime >=3*1000L) {
-    //             return;
-    //         } else {
-    //             System.out.print("\r loading...");
-    //         }
-    //         bestSolution.remove(bestSolution.size() - 1);
-    //         for (Node k = i.left; k != i; k = k.left) {
-    //             k.header.link();
-    //         }
-    //     }
-    //     h.link();
-    // }
-
+   
 
     public void solveBest() {
         if (firstHeader.right == firstHeader) {
@@ -145,7 +120,7 @@ public class DLXSolver{
                 j.header.unlink();
             }
             solveBest();
-            if (System.currentTimeMillis() - startTime >= 5*500L) {
+            if (System.currentTimeMillis() - startTime >= 2*1000L) {
                 getFinalField(bestSolution);
                 return;
             } else {
@@ -158,38 +133,32 @@ public class DLXSolver{
         }
         h.link();
     }
-    // /**
-    //  * Finds an exact cover for the problem using the DLX algorithm.
-    //  *
-    //  * @return true if an exact cover is found, false otherwise.
-    //  */
-    // public boolean exactCover() {
-    //     if (firstHeader.right == firstHeader) {
-    //         bestSolution = partialSolutions;
-    //         getFinalField(bestSolution);
-    //         System.out.println("Found a solution wow");
-    //         return true;
-    //     }
-    //     Header h = getMinHeader();
-    //     h.unlink();
-       
-    //     for (Node i = h.down; i != h; i = i.down) {
-    //         partialSolutions.add(i.rowID);
-    //         for (Node j = i.right; j != i; j = j.right) {
-    //             j.header.unlink();
-    //         }
-            
-    //         if(exactCover()) return true;
-            
-    //         partialSolutions.remove(partialSolutions.size() - 1);
-    //         for (Node k = i.left; k != i; k = k.left) {
-    //             k.header.link();
-    //         }
-    //     }
-    //     h.link();
-    //     return false;
-    // }
+    
 
+    public void solveBestParcel() {
+        
+        getFinalField(bestSolution);
+        Header h = getMinHeader();
+        h.unlink();
+        for (Node i = h.down; i != h; i = i.down) {
+            bestSolution.add(i.rowID);
+            for (Node j = i.right; j != i; j = j.right) {
+                j.header.unlink();
+            }
+            solveBestParcel();
+            if (System.currentTimeMillis() - startTime >= 3*700L) {
+                getFinalField(bestSolution);
+                return;
+            } else {
+                // System.out.print("\rloading...");
+            }
+            bestSolution.remove(bestSolution.size() - 1);
+            for (Node k = i.left; k != i; k = k.left) {
+                k.header.link();
+            }
+        }
+        h.link();
+    }
     
 
 
@@ -258,8 +227,10 @@ public class DLXSolver{
    
 
     public boolean solve() {
-        
-        solveBest();
+        if(type.equals("P")) 
+            solveBestParcel();
+        else
+            solveBest();
 
         return false;
     }
@@ -322,7 +293,7 @@ public class DLXSolver{
     public int[][][] bestSolution(){
         int i = 0;
         for (Integer value : solutions.keySet()) {
-            System.out.println(value);
+            
             if(value> i) i = value;
         }
         System.out.println("best value = "+  i+"\n");
