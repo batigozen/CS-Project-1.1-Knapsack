@@ -363,19 +363,36 @@ public class MyScene {
 
 
 
-
+    String[] pents = new String[]{"parcelTex.jpg"};
     void drawPentominos(){
         
         try {
-            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/parcelTex.jpg"));
-            ImageView view = new ImageView(image);
-            view.setX(50); 
-            view.setY(25); 
-            view.setFitHeight(50); 
-            view.setFitWidth(20); 
-        
+            
             pentParcels.getChildren().clear();
+            for (int i = 0; i < pents.length; i++) {
+                
+            
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/"+pents[i]+"."));
+            ImageView view = new ImageView(image);
+            if(i == 0){
+                view.setX(50); 
+                view.setY(25); 
+
+            }
+            else if( i == 1){
+                view.setX(100); 
+                view.setY(25); 
+            }
+            else if( i == 2){
+                view.setX(50); 
+                view.setY(50); 
+            }
+
+            view.setFitHeight(50); 
+            view.setFitWidth(50); 
+        
             pentParcels.getChildren().add(view);
+            }
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         }
@@ -383,14 +400,89 @@ public class MyScene {
 
     }
 
+    String[] parcels = new String[]{"parcelTex.jpg"};
     void drawParcels(){
+        try {
+            
+            pentParcels.getChildren().clear();
+            for (int i = 0; i < parcels.length; i++) {
+                
+            
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/"+parcels[i]+"."));
+            ImageView view = new ImageView(image);
+            if(i == 0){
+                view.setX(50); 
+                view.setY(25); 
+
+            }
+            else if( i == 1){
+                view.setX(70); 
+                view.setY(25); 
+            }
+            else if( i == 2){
+                view.setX(50); 
+                view.setY(50); 
+            }
+            
+            view.setFitHeight(50); 
+            view.setFitWidth(50); 
+        
+            pentParcels.getChildren().add(view);
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        
+
 
     }
+
+    
     void drawGreed(){
+
+        try {
+            
+            algoGroup.getChildren().clear();
+            
+                
+            
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/greed.png"));
+            ImageView view = new ImageView(image);
+           
+                view.setX(110); 
+                view.setY(50); 
+                view.setFitHeight(70); 
+                view.setFitWidth(70); 
+        
+                algoGroup.getChildren().add(view);
+            
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        
+
 
     }
     void drawDancing(){
-
+        try {
+            
+            algoGroup.getChildren().clear();
+            
+                
+            
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/dancing.png"));
+            ImageView view = new ImageView(image);
+           
+                view.setX(110); 
+                view.setY(50); 
+                view.setFitHeight(70); 
+                view.setFitWidth(70); 
+        
+                algoGroup.getChildren().add(view);
+            
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
     }
 
 
