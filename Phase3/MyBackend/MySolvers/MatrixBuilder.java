@@ -56,7 +56,7 @@ public class MatrixBuilder {
         }
         else{
             input.add(new CParcel());
-            input.add(new BParcel());
+            input.add(new BParcel()); 
             input.add(new AParcel());
             
             

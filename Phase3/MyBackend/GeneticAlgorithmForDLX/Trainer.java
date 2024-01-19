@@ -13,19 +13,16 @@ public class Trainer {
     float mutationRate;
     Population population;
     String type;
-    int width, height, depth;
 
-    public Trainer(int width,int height,int depth,String type){
+    public Trainer(String type){
         this.type = type;
-        this.depth = depth;
-        this.height = height;
-        this.width = width;
+        counter++;
     }
 
     public List<Integer> start(){
 
         popMax = 100;
-        mutationRate = 0.02f;
+        mutationRate = 0.2f;
         population = new Population(mutationRate, popMax, type);
         long time = System.currentTimeMillis();
         while (!population.finished()) {
@@ -34,15 +31,15 @@ public class Trainer {
             population.calcFitness();
             // System.out.println(population.getBestArray().toString());
             // printProgress(population.generations,time);
-            if(System.currentTimeMillis() - time > 20*60 * 1000) break;
+            if(System.currentTimeMillis() - time >50 *60 * 1000) break;
             System.out.println(population.getBest().fitness);
         }
 
         System.out.println(population.getGenerations());
         System.out.println(population.getBest());
         try{
-            BufferedWriter writer = new BufferedWriter(new FileWriter("BestAnswerTextPar2.txt"));
-            FileOutputStream f = new FileOutputStream(new File("ListIntegerObjectPar2.txt"));
+            BufferedWriter writer = new BufferedWriter(new FileWriter("BestAnswerTextPent.txt"));
+            FileOutputStream f = new FileOutputStream(new File("ListIntegerObjectPent"+counter+".txt"));
 			ObjectOutputStream o = new ObjectOutputStream(f);
                 writer.write(population.getBestArray().toString());
                 o.writeObject(population.getBestArray());
@@ -73,9 +70,23 @@ public class Trainer {
         System.out.println("\u001B[0m");
     }
 
-
+    static int counter = 0;
     public static void main(String[] args) {
-        Trainer g = new Trainer(5, 8, 33, "P");
-        g.start();
+        Runnable runnable = new Runnable() {
+            @Override
+            public void run() {
+                Trainer g = new Trainer("Pe");
+        
+                g.start();
+            }
+        };
+            
+        for (int i = 0; i < 3; i++) {
+            Thread t1 = new Thread(runnable);
+            t1.start();
+        }
+       
+        
+        
     }
 }

@@ -7,8 +7,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import Phase3.MyBackend.Container;
 import static Phase3.Data3D.MyData.*;
 
 /**
@@ -33,16 +31,15 @@ public class DLXSolver{
     Header firstHeader = new Header();
     Map<Integer,int[][][]> solutions;
     MatrixBuilder matrixBuilder;
-    List<Integer> partialSolutions;
     List<Integer> bestSolution;
     String type;
+    long startTime = System.currentTimeMillis();
     public DLXSolver(String type) {
         this.type = type;
         headers = new ArrayList<>();
         solutions = new HashMap<>();
         if(type.equals("P"))  matrix = MatrixBuilder.matrixParcels;
         else matrix = MatrixBuilder.matrixPentominos;
-        partialSolutions = new ArrayList<>();
         bestSolution = new ArrayList<>();
         createDLXStructure();
     }
@@ -70,7 +67,6 @@ public class DLXSolver{
             MatrixBuilder.pentominos = new ArrayList<>(MatrixBuilder.pentominosCopy);
         } 
 
-        partialSolutions = new ArrayList<>();
         bestSolution = new ArrayList<>();
         createDLXStructure();
     }
@@ -79,7 +75,7 @@ public class DLXSolver{
     /**
      * Creates the DLX data structure to represent the problem matrix.
      */
-    public void createDLXStructure() {
+    private void createDLXStructure() {
         Header prevHeader = firstHeader;
         for (int i = 0; i < matrix[0].length; i++) {
             Header nextheader = new Header(i);
@@ -104,14 +100,16 @@ public class DLXSolver{
         }
     }
 
-    long startTime = System.currentTimeMillis();
+    
    
-
-    public void solveBest() {
+    private void solveBest() {
         if (firstHeader.right == firstHeader) {
-            getFinalField(bestSolution);
+           
+                getFinalField(bestSolution);
+           
             return;
         }
+
         Header h = getMinHeader();
         h.unlink();
         for (Node i = h.down; i != h; i = i.down) {
@@ -120,8 +118,7 @@ public class DLXSolver{
                 j.header.unlink();
             }
             solveBest();
-            if (System.currentTimeMillis() - startTime >= 2*1000L) {
-                getFinalField(bestSolution);
+            if (System.currentTimeMillis() - startTime >= 1*1000L) {
                 return;
             } else {
                 // System.out.print("\rloading...");
@@ -173,8 +170,9 @@ public class DLXSolver{
             byte[] row = matrix[integer];
             rowToField(row);
         }
-        
-        solutions.put(totalValue(finalContainer), finalContainer);
+        int val =totalValue(finalContainer);
+        solutions.put(val, finalContainer);
+
 
     }
 
@@ -227,7 +225,7 @@ public class DLXSolver{
    
 
     public boolean solve() {
-        if(type.equals("P")) 
+        if(type.equals("ofcP")) 
             solveBestParcel();
         else
             solveBest();
@@ -295,9 +293,12 @@ public class DLXSolver{
         for (Integer value : solutions.keySet()) {
             
             if(value> i) i = value;
+            System.out.println(value);
         }
         System.out.println("best value = "+  i+"\n");
         bestValue = i;
+        
+        
         return solutions.get(i);
     }
 
@@ -311,7 +312,7 @@ public class DLXSolver{
         bestValue = i;
         solutions.clear();
         solutions.put(bestValue, bestSolution);
-        // System.out.println(bestValue);
+        
         return bestValue;
     }
     int bestValue;

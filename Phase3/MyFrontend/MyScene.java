@@ -1,18 +1,25 @@
 package Phase3.MyFrontend;
 
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+
 import Phase3.Data3D.MyData;
 import Phase3.MyBackend.MySolvers.DLXSolver;
 import Phase3.MyBackend.MySolvers.Greedy;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.geometry.Point3D;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -22,6 +29,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.PhongMaterial;
 import javafx.scene.shape.Box;
+import javafx.scene.shape.Line;
 import javafx.scene.transform.Rotate;
 import javafx.scene.transform.Scale;
 
@@ -34,17 +42,24 @@ public class MyScene {
     String algo;
     private boolean dlxSelected = true;
     private String type = "Pe";
+    Group group;
+    int size = 20;
+
+    Group pentParcels;
+    Group algoGroup;
     
     public MyScene(){
         
         intGroup();
+        pentParcels = new Group();
+        algoGroup = new Group();
       
         borderPane = initBorderPane();
 
 
         initVBoxAlgo(); 
         initLabel();
-        initVariableBoxes();
+        
         initMainLayout();
         scene = new Scene(mainLayout, 1000, 700, Color.BLUEVIOLET);
         
@@ -65,7 +80,7 @@ public class MyScene {
         group.setTranslateX(20);
         group.setTranslateY(10);
         group.setTranslateZ(90);
-
+        
         Scale scale = new Scale(0.8, 0.8, 0.8); 
         group.getTransforms().add(scale);
 
@@ -76,15 +91,14 @@ public class MyScene {
 
 
     private void initButtEng() {
-        HBox buttonsEng = new HBox(100);
+        Group buttonsEng = new Group();
         Button but1 = new Button("Search");
-        Button but2 = new Button("Stop");
-        buttonsEng.getChildren().addAll(but1,but2);
+        
+        buttonsEng.getChildren().add(but1);
         borderPane.getChildren().addAll(buttonsEng);
         buttonsEng.setTranslateY(630);
-        buttonsEng.setTranslateX(100);
+        buttonsEng.setTranslateX(130);
       
-        buttonsEng.setPrefWidth(190);
 
 
         but1.setOnAction(e -> {
@@ -93,7 +107,7 @@ public class MyScene {
                 if(type.equals("P"))
                     solver = new DLXSolver(type,MyData.indecesParc);
                 else
-                    solver = new DLXSolver(type,MyData.indecesPent);
+                    solver = new DLXSolver("Pe",MyData.indecesPent);
                 solver.solve();
                 int[][][] solution = solver.bestSolution();
                 initCube(solution);
@@ -119,7 +133,7 @@ public class MyScene {
         
         mainLayout.setRight(borderPane);
         mainLayout.setCenter(group);
-        BackgroundFill backgroundFill = new BackgroundFill(Color.PURPLE, null, null);
+        BackgroundFill backgroundFill = new BackgroundFill(Color.AQUA, null, null);
         Background background = new Background(backgroundFill);
         mainLayout.setBackground(background);
     }
@@ -127,17 +141,7 @@ public class MyScene {
 
 
 
-    private void initVariableBoxes() {
-        VBox variableBoxes = new VBox(30); 
-        HBox valuesBoxes = initValuesBoxes();
-        HBox quantityBoxes = initQuantityBoxes();
-        
-        variableBoxes.getChildren().addAll(quantityBoxes, valuesBoxes);
-       
-        variableBoxes.setTranslateY(-100);
-        borderPane.setBottom(variableBoxes);
-        
-    }
+    
 
 
 
@@ -186,22 +190,53 @@ public class MyScene {
 
         ComboBox<String> shapeList = initShapList();
         
-
+        botList.setTranslateX(200);
+        shapeList.setTranslateX(0);
+        
+        botList.setTranslateY(40);
+        
+        algoGroup.setTranslateX(200);
+        algoGroup.setTranslateY(80);
+        
+        pentParcels.setTranslateX(0);
+        pentParcels.setTranslateY(80);
         
         
-
-        CheckBox checkBox = new CheckBox("Unlimited Amounts");
-        checkBox.setTextFill(Color.WHITE);
         VBox vbox = new VBox(15); 
-        vbox.getChildren().addAll(botList, shapeList,checkBox); 
+        vbox.getChildren().addAll(botList,shapeList,algoGroup,pentParcels); 
        
-        vbox.setTranslateY(100); vbox.setTranslateX(150);
+        vbox.setTranslateY(80); 
+        vbox.setTranslateX(50);
 
-        vbox.setPrefWidth(200);     
-        vbox.setMinWidth(180); 
-        vbox.setMaxWidth(180);
+        vbox.setPrefWidth(150);
         borderPane.setLeft(vbox);
-    
+
+        
+        
+
+        shapeList.setOnAction(e -> {
+                        String selectedShape = shapeList.getValue();
+                       
+                        if ("Pentominos".equals(selectedShape)) {
+                            type = "Pe";
+                            drawPentominos();
+                        } else if ("Parcels".equals(selectedShape)) {
+                            type = "P";
+                            drawParcels();
+                        }
+                    });
+
+        
+        botList.setOnAction(e -> {
+                        String selectedShape = botList.getValue();
+                        if (selectedShape.equals("Greedy")) {
+                            dlxSelected = false;
+                            drawGreed();
+                        } else if (selectedShape.equals("Dancing Links")) {
+                            dlxSelected = true;
+                            drawDancing();
+                        }
+                    });
     }
 
 
@@ -220,7 +255,7 @@ public class MyScene {
 
 
     private ComboBox<String> initAlgoList() {
-        ObservableList<String> options1 = FXCollections.observableArrayList( "Dancing Links","Genetic Algorithm" );
+        ObservableList<String> options1 = FXCollections.observableArrayList( "Dancing Links","Greedy" );
         ComboBox<String> botList = new ComboBox<>(options1);
         // botList.setStyle("-fx-font-family: 'Helvetica'; -fx-font-size: 16; FontWieght.EXTRA_BOLD; ");
         botList.setValue("Which Algorithm?");
@@ -233,7 +268,7 @@ public class MyScene {
 
     private BorderPane initBorderPane() {
         BorderPane borderPane = new BorderPane();
-        borderPane.setStyle("-fx-background-color: black; -fx-border-color: white; -fx-border-width: 2px; ");
+        borderPane.setStyle("-fx-background-color: navy; -fx-border-color: black; -fx-border-width: 2px; ");
         borderPane.setPrefWidth(250);
         return borderPane;
     }
@@ -241,38 +276,52 @@ public class MyScene {
 
 
 
-    private void mousy() {
-        group.setOnMousePressed(event -> {
-            mouseX = event.getSceneX();
-            mouseY = event.getSceneY();
-        });
+       private void mousy() {
+    group.setOnMousePressed(event -> {
+        mouseX = event.getSceneX();
+        mouseY = event.getSceneY();
+    });
 
-        group.setOnMouseDragged(event -> {
-            double deltaX = event.getSceneX() - mouseX;
-            double deltaY = event.getSceneY() - mouseY;
-
-            group.getTransforms().add(new Rotate(deltaX, Rotate.Y_AXIS));
-            group.getTransforms().add(new Rotate(-deltaY, Rotate.X_AXIS));
-
-            mouseX = event.getSceneX();
-            mouseY = event.getSceneY();
-        });
+    group.setOnMouseDragged(event -> {
+        double deltaX = event.getSceneX() - mouseX;
+        double deltaY = event.getSceneY() - mouseY;
 
        
-        group.setOnScroll((ScrollEvent event) -> {
-            double delta = event.getDeltaY();
-            double scaleFactor = (delta > 0) ? 1.1 : 0.9;
+        Point3D center = calculateCenter(group);
 
-            group.getTransforms().add(new Scale(scaleFactor, scaleFactor, scaleFactor, group.getTranslateX(), group.getTranslateY(), group.getTranslateZ()));
-        });
+        
+        Rotate rotateX = new Rotate(-deltaY, center.getX(), center.getY(), center.getZ(), Rotate.X_AXIS);
+        Rotate rotateY = new Rotate(deltaX, center.getX(), center.getY(), center.getZ(), Rotate.Y_AXIS);
+
+        group.getTransforms().addAll(rotateX, rotateY);
+
+        mouseX = event.getSceneX();
+        mouseY = event.getSceneY();
+    });
+}
+
+    private Point3D calculateCenter(Group group) {
+        double totalX = 0, totalY = 0, totalZ = 0;
+        int count = 0;
+        
+        for (Node node : group.getChildren()) {
+            if (node instanceof Box) {
+                Box box = (Box) node;
+                totalX += box.getTranslateX();
+                totalY += box.getTranslateY();
+                totalZ += box.getTranslateZ();
+                count++;
+            }
+        }
+    
+        return new Point3D(totalX / count, totalY / count, totalZ / count);
     }
 
-
-    Group group;
-    int size = 20;
+    
     public void initCube(int[][][] container) {
         
         group.getChildren().clear();
+         
         for (int i = 0; i < container.length; i++) {
             for (int j = 0; j < container[0].length; j++) {
                 for (int k = 0; k < container[0][0].length; k++) {
@@ -313,6 +362,36 @@ public class MyScene {
     }
 
 
+
+
+    void drawPentominos(){
+        
+        try {
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/parcelTex.jpg"));
+            ImageView view = new ImageView(image);
+            view.setX(50); 
+            view.setY(25); 
+            view.setFitHeight(50); 
+            view.setFitWidth(20); 
+        
+            pentParcels.getChildren().clear();
+            pentParcels.getChildren().add(view);
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        
+
+    }
+
+    void drawParcels(){
+
+    }
+    void drawGreed(){
+
+    }
+    void drawDancing(){
+
+    }
 
 
     public Scene getScene() {

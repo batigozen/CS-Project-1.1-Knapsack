@@ -43,10 +43,10 @@ public class Node {
      * @param rowInput The identifier of the row.
      * @param h        The header to which this node belongs.
      */
-    public Node(int rowInput, Header h) {
-        this(rowInput);
-        this.header = h;
-    }
+        public Node(int rowInput, Header h) {
+            this(rowInput);
+            this.header = h;
+        }
 
     /**
      * Unlinks the node from its row by adjusting the neighboring node references.

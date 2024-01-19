@@ -81,20 +81,20 @@ public class Population {
     return valueConv;
   }
 
-  boolean first = true;
+  int count = 0;
   void generate() {
     // Refill the population with children from the mating pool
     for (int i = 0; i < population.length; i++) {
       int a = (int) (Math.random() * matingPool.size());
       int b = (int) (Math.random() * matingPool.size());
-      if(population[i].fitness == maxFitness && first){first = false; continue;}
+      if(population[i].fitness == maxFitness && count <5){count++; continue;}
       Individual partnerA = matingPool.get(a);
       Individual partnerB = matingPool.get(b);
       Individual child = partnerA.orderCrossover(partnerB);
       child.mutate(mutationRate);
       population[i] = child;
     }
-    first = true;
+    count = 0;
     generations++;
   }
 

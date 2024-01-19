@@ -5,7 +5,6 @@
 package Phase3.Data3D;
 import java.util.*;
 import java.io.File;  // Import the File class
-import java.io.FileNotFoundException;  // Import this class to handle errors
 
 import java.io.FileInputStream;
 import java.io.ObjectInputStream;
@@ -16,9 +15,9 @@ public class MyData {
         public static final int height = 8;
         
 
-        public static List<Integer> indecesPent = read("ListIntegerObject.txt");
+        public static List<Integer> indecesPent = read("BestAnswer.bin");
 
-        public static List<Integer> indecesParc = read("ListIntegerObjectPar2.txt");
+        public static List<Integer> indecesParc = read("ListIntegerObjectPar.txt");
 
 
         private static List<Integer> read(String file){

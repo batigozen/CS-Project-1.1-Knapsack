@@ -20,17 +20,28 @@ public class Individual {
   static int counter = 0;
   Individual(String type) {
     this.type = type;
-    genes = new ArrayList<>(MyData.indecesParc);
 
-    // for (int i = 0; i < MatrixBuilder.parcels.size(); i++) {
-    //     genes.add(i);
+    genes = new ArrayList<>(MyData.indecesPent);
+
+    // int size;
+    // if(type.equals("P")) size = MatrixBuilder.parcels.size();
+    // else size = MatrixBuilder.pentominos.size();
+    
+    // for (int i = 0; i < size; i++) {
+    //     if(!genes.contains(i))
+    //       genes.add(i);
     // }
     
     
     
-    if(counter > 5) {
+    if(counter > 50 && counter<70) {
       Collections.shuffle(genes);
     }
+    else if(counter>70){
+      mutate(0.5f);
+      counter++;
+    }
+    
     else counter++;
     
   }
