@@ -34,6 +34,19 @@ public class Container {
                     this.field[i][j][k] = container.field[i][j][k];
     }
 
+
+    public Container(int[][][] container){
+        this.depth = container.length;
+        this.height= container[0].length;
+        this.width = container[0][0].length;
+        field = new int[depth][height][width];
+        for (int i = 0; i < field.length; i++) 
+            for (int j = 0; j < field[0].length; j++) 
+                for(int k =0; k<field[0][0].length;k++)
+                    this.field[i][j][k] = container[i][j][k];
+
+        
+    }
     public void empty() {
         for (int i = 0; i < field.length; i++) {
             for (int j = 0; j < field[0].length; j++) {
@@ -305,5 +318,23 @@ public class Container {
         }
     }
 
+    public int getCountA() {
+        return countA;
+    }
+    public int getCountB() {
+        return countB;
+    }
+    public int getCountC() {
+        return countC;
+    }
+    public int getCountL() {
+        return countL;
+    }
+    public int getCountP() {
+        return countP;
+    }
+    public int getCountT() {
+        return countT;
+    }
     
 }

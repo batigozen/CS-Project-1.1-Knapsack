@@ -112,6 +112,7 @@ public class MyScene {
                 int[][][] solution = solver.bestSolution();
                 initCube(solution);
                 System.out.println("Finished");
+                 solver.getText();
             }
             else{
                 
@@ -142,19 +143,6 @@ public class MyScene {
 
 
     
-
-
-
-
-    private HBox initQuantityBoxes() {
-        HBox quantityBoxes = new HBox(10); 
-        TextField quantityField1 = new TextField();
-        TextField quantityField2 = new TextField();
-        TextField quantityField3 = new TextField();
-        quantityBoxes.getChildren().addAll(quantityField1, quantityField2, quantityField3);
-        return quantityBoxes;
-    }
-
 
 
 
@@ -219,10 +207,10 @@ public class MyScene {
                        
                         if ("Pentominos".equals(selectedShape)) {
                             type = "Pe";
-                            // drawPentominos();
+                            drawPentominos();
                         } else if ("Parcels".equals(selectedShape)) {
                             type = "P";
-                            // drawParcels();
+                            drawParcels();
                         }
                     });
 
@@ -231,10 +219,10 @@ public class MyScene {
                         String selectedShape = botList.getValue();
                         if (selectedShape.equals("Greedy")) {
                             dlxSelected = false;
-                            // drawGreed();
+                            drawGreed();
                         } else if (selectedShape.equals("Dancing Links")) {
                             dlxSelected = true;
-                            // drawDancing();
+                            drawDancing();
                         }
                     });
     }
@@ -363,7 +351,7 @@ public class MyScene {
 
 
 
-    String[] pents = new String[]{"parcelTex.jpg"};
+    String[] pents = new String[]{"L","P","T"};
     void drawPentominos(){
         
         try {
@@ -372,7 +360,7 @@ public class MyScene {
             for (int i = 0; i < pents.length; i++) {
                 
             
-            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/"+pents[i]+"."));
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/"+pents[i]+".png"));
             ImageView view = new ImageView(image);
             if(i == 0){
                 view.setX(50); 
@@ -400,7 +388,7 @@ public class MyScene {
 
     }
 
-    String[] parcels = new String[]{"parcelTex.jpg"};
+    String[] parcels = new String[]{"A","B","C"};
     void drawParcels(){
         try {
             
@@ -408,7 +396,7 @@ public class MyScene {
             for (int i = 0; i < parcels.length; i++) {
                 
             
-            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/"+parcels[i]+"."));
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/"+parcels[i]+".png"));
             ImageView view = new ImageView(image);
             if(i == 0){
                 view.setX(50); 
@@ -446,7 +434,7 @@ public class MyScene {
             
                 
             
-            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/greed.png"));
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/greed.jpg"));
             ImageView view = new ImageView(image);
            
                 view.setX(110); 
@@ -470,7 +458,7 @@ public class MyScene {
             
                 
             
-            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/dancing.png"));
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/dancing.jpg"));
             ImageView view = new ImageView(image);
            
                 view.setX(110); 

@@ -7,6 +7,9 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import Phase3.MyBackend.Container;
+
 import static Phase3.Data3D.MyData.*;
 
 /**
@@ -143,7 +146,7 @@ public class DLXSolver{
                 j.header.unlink();
             }
             solveBestParcel();
-            if (System.currentTimeMillis() - startTime >= 3*700L) {
+            if (System.currentTimeMillis() - startTime >= 1*700L) {
                 getFinalField(bestSolution);
                 return;
             } else {
@@ -298,10 +301,15 @@ public class DLXSolver{
         System.out.println("best value = "+  i+"\n");
         bestValue = i;
         
-        
+        container1 = new Container(solutions.get(i));
+        System.out.println(container1.usedPieces());
         return solutions.get(i);
     }
+    Container container1;
 
+    public String getText(){
+        return container1.usedPieces();
+    }
     public int getBestValue() {
         int i = 0;
         for (Integer value : solutions.keySet()) {
