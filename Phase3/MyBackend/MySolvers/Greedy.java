@@ -4,8 +4,8 @@ package Phase3.MyBackend.MySolvers;
 // GreedyWithBacktracking
 
 
-// Imports
-import java.util.*;
+
+import Phase3.MyBackend.Container;
 import Phase3.MyBackend.Pieces.Coordinate3D;
 import Phase3.MyBackend.Pieces.Piece3D;
 import Phase3.MyBackend.Pieces.Parceles.AParcel;
@@ -17,6 +17,7 @@ import Phase3.MyBackend.Pieces.Pentominos.TPent;
 
 public class Greedy implements ISolver {
 
+    Container container = new Container(ISolver.c);
     public double totalValue = 0.0;
     private int[] parcelAmounts; // Testing
     private char[] sorted = { 'A', 'B', 'C', 'L', 'P', 'T' };
@@ -67,9 +68,9 @@ public class Greedy implements ISolver {
         
 
         char[] sorted = createSortedArray();
-        for (int z= 0; z < c.getField().length; z++) {
-            for (int y = 0; y < c.getField()[0].length; y++) {
-                for (int x = 0; x < c.getField()[0][0].length; x++) {
+        for (int z= 0; z < container.getField().length; z++) {
+            for (int y = 0; y < container.getField()[0].length; y++) {
+                for (int x = 0; x < container.getField()[0][0].length; x++) {
                     if(c.getField()[z][y][x] != 0) continue;
                     for (int l = 0; l < sorted.length; l++) {
                         if (parcelAmounts[l] == 0) {
@@ -80,7 +81,7 @@ public class Greedy implements ISolver {
                         int[][][][] allMutations = piece3d.allMutations();
                         for (int[][][] mutation : allMutations) {
                             piece3d.setShape(mutation);
-                            if(c.addPiece3D(piece3d,new Coordinate3D(x,y,z))){
+                            if(container.addPiece3D(piece3d,new Coordinate3D(x,y,z))){
                                 parcelAmounts[l] -= 1;
                                 
                                 recursiveBacktracking();
@@ -118,37 +119,32 @@ public class Greedy implements ISolver {
         }
     }
 
+    
+   
+
     /**
      * The method is used to determine which parcel is most valuable and creates a
-     * sorted array based on that;
-     * meanwhile, the value and amount order is also chaged as same as sorted array.
-     * Bubble sort is used in this method since there is only a few of samples
+     * sorted array based on that; meanwhile, the value and amount order is also
+     * changed
+     * as same as sorted array. Quick sort is used in this method.
      * 
-     * @return the accending char array based on its values
+     * @return the descending char array based on its values
      */
 
-    private char[] createSortedArray() {
-        // Create a copy of the 'values' array
+     private char[] createSortedArray() {
         double[] valPerVol = values.clone();
-
         char tempo;
         double temp;
         int temp2;
-
-        // Perform Bubble Sort
         for (int i = valPerVol.length - 1; i > 0; i--) {
             for (int j = 0; j < i; j++) {
-                // Compare adjacent elements based on values
                 if (valPerVol[j] < valPerVol[j + 1]) {
-                    // Swap values, 'sorted' array elements, and 'parcelAmounts' array elements
                     temp = valPerVol[j];
                     tempo = sorted[j];
                     temp2 = parcelAmounts[j];
-
                     valPerVol[j] = valPerVol[j + 1];
                     sorted[j] = sorted[j + 1];
                     parcelAmounts[j] = parcelAmounts[j + 1];
-
                     valPerVol[j + 1] = temp;
                     sorted[j + 1] = tempo;
                     parcelAmounts[j + 1] = temp2;
@@ -156,20 +152,10 @@ public class Greedy implements ISolver {
             }
         }
 
-        // Return the sorted array
         return sorted;
     }
 
-    public static void main(String[] args) {
-        long startTime = System.currentTimeMillis();
-        ISolver greedyBot = new Greedy("P");
-        greedyBot.solve();
-        System.out.println("Max Value: " + ISolver.c.totalValue());
-        System.out.println((ISolver.c.usedPieces()));
-        System.out.println();
-        long endTime = System.currentTimeMillis();
-        long timeTaken = endTime - startTime;
-        System.out.println("Time taken by greedy algorithm: " + timeTaken/1000 + " seconds");
-
-    }
+   public Container getContainer() {
+       return container;
+   }
 }

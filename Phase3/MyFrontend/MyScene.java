@@ -117,8 +117,8 @@ public class MyScene {
                 
                 Greedy greedy = new Greedy(type);
                 greedy.solve();
-                initCube(greedy.c.getField());
-                System.out.println(greedy.c.totalValue());
+                initCube(greedy.getContainer().getField());
+                System.out.println(greedy.getContainer().totalValue());
             }
             
 
@@ -219,10 +219,10 @@ public class MyScene {
                        
                         if ("Pentominos".equals(selectedShape)) {
                             type = "Pe";
-                            drawPentominos();
+                            // drawPentominos();
                         } else if ("Parcels".equals(selectedShape)) {
                             type = "P";
-                            drawParcels();
+                            // drawParcels();
                         }
                     });
 
@@ -231,10 +231,10 @@ public class MyScene {
                         String selectedShape = botList.getValue();
                         if (selectedShape.equals("Greedy")) {
                             dlxSelected = false;
-                            drawGreed();
+                            // drawGreed();
                         } else if (selectedShape.equals("Dancing Links")) {
                             dlxSelected = true;
-                            drawDancing();
+                            // drawDancing();
                         }
                     });
     }

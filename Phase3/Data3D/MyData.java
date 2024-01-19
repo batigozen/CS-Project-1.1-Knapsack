@@ -17,7 +17,7 @@ public class MyData {
 
         public static List<Integer> indecesPent = read("BestAnswer.bin");
 
-        public static List<Integer> indecesParc = read("ListIntegerObjectPar.txt");
+        public static List<Integer> indecesParc = read("ListIntegerObjectPar2.txt");
 
 
         private static List<Integer> read(String file){

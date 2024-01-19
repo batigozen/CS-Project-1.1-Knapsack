@@ -225,7 +225,7 @@ public class DLXSolver{
    
 
     public boolean solve() {
-        if(type.equals("ofcP")) 
+        if(type.equals("P")) 
             solveBestParcel();
         else
             solveBest();

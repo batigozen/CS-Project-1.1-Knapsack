@@ -27,6 +27,7 @@ public class Container {
         this.width = container.width;
         this.height= container.height;
         this.depth = container.depth;
+        field = new int[depth][height][width];
         for (int i = 0; i < field.length; i++) 
             for (int j = 0; j < field[0].length; j++) 
                 for(int k =0; k<field[0][0].length;k++)
