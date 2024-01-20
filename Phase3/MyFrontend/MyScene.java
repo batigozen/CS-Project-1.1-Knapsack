@@ -107,7 +107,7 @@ public class MyScene {
         Title.setStyle(
                 "-fx-font-family: 'Pathway Gothic One'; -fx-font-weight: bold ;-fx-font-size: 38; -fx-text-fill: white; -fx-letter-spacing: 0.8em;");
 
-        borderPane.setAlignment(Title, Pos.CENTER); // Center the text
+        BorderPane.setAlignment(Title, Pos.CENTER); // Center the text
         borderPane.setPadding(new Insets(14, 0, 0, 0));
         borderPane.setTop(Title);
 
