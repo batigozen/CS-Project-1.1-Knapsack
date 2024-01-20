@@ -8,13 +8,17 @@ public class LPent extends Piece3D {
 
     
 
+    // Constructor for LPent
     public LPent() {
         super(PentominosData.shapeL, 4,'L',new Coordinate3D(),3);
     }
 
+    // Method to define all mutations of LPent
     @Override
     public int[][][][] allMutations() {
         int[][][][] allPossibilities = {
+            // Original shape
+                // Rotations about the axes
                 shape, rotateY(shape),rotateX(shape),
                 rotateZ(shape), rotateY(rotateX(shape)),rotateX(rotateX(shape)), rotateZ(rotateX(shape)), rotateX(rotateY(shape)),
                 rotateY(rotateY(shape)),
@@ -32,6 +36,7 @@ public class LPent extends Piece3D {
      return allPossibilities;
     };
     
+    // Method to create a copy of the LPent
     @Override
     public Piece3D copy() {
        Piece3D piece3d = new LPent();

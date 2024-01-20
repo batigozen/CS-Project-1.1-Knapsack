@@ -1,6 +1,5 @@
 package Phase3.MyBackend.MySolvers;
 
-
 /**
  * The Header class represents a special type of node used in the Dancing Links (DLX) algorithm to
  * represent column headers in the exact cover problem. Each header corresponds to a column in the

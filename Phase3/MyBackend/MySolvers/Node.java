@@ -1,8 +1,6 @@
 package Phase3.MyBackend.MySolvers;
 
 
-
-
 /**
  * The Node class represents a basic node used in the Dancing Links (DLX) algorithm to construct the
  * doubly linked list data structure. Nodes are used to represent elements within the exact cover problem.

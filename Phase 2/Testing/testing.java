@@ -1,13 +1,6 @@
 package Testing;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
-
 import Backend.Game;
-import GeneticAlgorithm.GA;
-
-import Bots.GABot.BotTrainer;
 
 public class testing {
     

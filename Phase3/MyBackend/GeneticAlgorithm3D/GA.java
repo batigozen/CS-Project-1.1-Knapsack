@@ -1,28 +1,31 @@
 package Phase3.MyBackend.GeneticAlgorithm3D;
 
 import java.util.*;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 
-
-
-
+/**
+ * The GA class represents the Genetic Algorithm for solving the 3D knapsack problem.
+ */
 public class GA {
 
-    int popMax;
-    float mutationRate;
-    Population population;
-    String type;
-    int width, height, depth;
+    int popMax; // Maximum population size
+    float mutationRate; // Mutation rate for genetic operations
+    Population population; // Population of DNA sequences
+    String type; // Type of DNA, "P" for parcel genes or other types
+    int width, height, depth; // Dimensions of the 3D knapsack
 
-    public GA(int width,int height,int depth,String type){
+    /**
+     * Constructor for the GA class.
+     * @param type   The type of DNA, "P" for parcel genes or other types.
+     */
+    public GA(String type){
         this.type = type;
-        this.depth = depth;
-        this.height = height;
-        this.width = width;
     }
 
+    /**
+     * Start the genetic algorithm to find the best sequence for the 3D knapsack problem.
+     *
+     * @return An array representing the best sequence found by the genetic algorithm.
+     */
     public int[] start(){
 
         popMax = 100;
@@ -41,18 +44,7 @@ public class GA {
 
         System.out.println(population.getGenerations());
         System.out.println(population.getBest());
-        // try (BufferedWriter writer = new BufferedWriter(new FileWriter("BestAnswer1.txt"))) {
-        //     for (Integer bs : population.getBestArray()) {
-                
-        //             writer.write(bs+",");
-                
-        //         writer.write("\n");
-        //     }
-            
-        //     System.out.println("Data has been written to the file successfully.");
-        // } catch (IOException e) {
-        //     System.err.println("Error writing to the file: " + e.getMessage());
-        // }
+
         long time1 = System.currentTimeMillis() - time;
 
         System.out.println(time1 + "," + popMax + "," + mutationRate + "," + population.getGenerations());
@@ -60,25 +52,14 @@ public class GA {
         return population.getBestArray();
     }
 
-    
-    private void printProgress(int progress, long time) {
-        System.out.print("\033[H\033[2J");  
-        System.out.flush();  
-        System.out.print("\u001B[34m");
-        System.out.println("Finding best sequence in progress "+progress+"%");
-        int range =(int) Population.map( System.currentTimeMillis() -time, 0, 2 * 60 * 1000, 0, 100);
-        for(int i = 0; i < range; i++){
-            // Something that allows user input/interaction capable to stop the progressbar
-            System.out.print("█");
-            
-        }
-        System.out.println("\u001B[0m");
-    }
 
-
+    /**
+     * The main method to run the Genetic Algorithm for the 3D knapsack problem.
+     *
+     * @param args Command-line arguments.
+     */
     public static void main(String[] args) {
-        GA g = new GA(5, 8, 33, "P");
+        GA g = new GA("P");
         g.start();
     }
 }
-

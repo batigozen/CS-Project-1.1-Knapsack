@@ -1,18 +1,25 @@
 package Phase3.Data3D;
 
+/**
+ * The ParcelsData class contains static 3D arrays representing different parcels and methods
+ * to generate 3D rotations of specific parcels stored in 4D arrays.
+ */
 public class ParcelsData {
 
+    // 3D array representing Parcel A
    public static int[][][] ParcelA = {
                     {{1,1},{1,1},{1,1},{1,1}},
                     {{1,1},{1,1},{1,1},{1,1}}  
                 };
 
+    // 3D array representing Parcel B
     public static int[][][] parcelB =
                 {   
                     {{1,1,1,1},{1,1,1,1},{1,1,1,1}},
                     {{1,1,1,1},{1,1,1,1},{1,1,1,1}}
                 };
 
+    // 3D array representing Parcel C
     public static int[][][] parcelC =
             
                 {   
@@ -28,7 +35,7 @@ public class ParcelsData {
      * @return the address of the 4D array
      */
     public static int[][][][] parcelBRot(){
-        // 6 rotations
+        // 6 rotations of Parcel B stored in a 4D array
         int[][][][] parcelB =
             {
                 {   // int[2][3][4]
@@ -80,7 +87,6 @@ public class ParcelsData {
                     {{1,1,1},{1,1,1},{1,1,1}}
                 }
             };
-
         return parcelC;
     }
 }

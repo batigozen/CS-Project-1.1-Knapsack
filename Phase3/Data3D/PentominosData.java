@@ -1,60 +1,87 @@
 package Phase3.Data3D;
 
-
+/**
+ * The PentominosData class contains static 3D arrays representing different pentomino shapes,
+ * along with methods for rotating these shapes around the X, Y, and Z axes.
+ */
 public class PentominosData {
-    
 
-    // representations of parcels
+    // 3D array representing the L-shaped pentomino
     public static int[][][] shapeL = { { { 1 }, { 1 }, { 1 }, { 1 } }, { { 1 }, { 0 }, { 0 }, { 0 } } };
+    // 3D array representing the P-shaped pentomino
     public static int[][][] shapeP = { { { 1, 1 }, { 1, 1 }, { 1, 0 } } };
+    // 3D array representing the T-shaped pentomino
     public static int[][][] shapeT = { { { 1, 1, 1 }, { 0, 1, 0 }, { 0, 1, 0 } } };
  
     /**
-     * Method used to rotate a PentominoParcel around the X axis.
-     */
+    * Rotates a 3D parcel array around the X-axis.
+    *
+    * @param parcelArray The original 3D parcel array to be rotated.
+    * @return A new 3D array representing the rotated parcel around the X-axis.
+    */
     public static int[][][] rotateX(int[][][] parcelArray) {
+        // Create a new 3D array with dimensions swapped for rotation
         int[][][] rotateArray = new int[parcelArray.length][parcelArray[0][0].length][parcelArray[0].length];
+        // Iterate through the original array to perform the X-axis rotation
         for (int i = 0; i < rotateArray.length; i++) {
             for (int j = 0; j < rotateArray[0].length; j++) {
                 for (int k = 0; k < rotateArray[0][0].length; k++) {
+                    // Perform the X-axis rotation by swapping dimensions
                     rotateArray[i][j][k] = parcelArray[i][rotateArray[0][0].length - 1 - k][j];
                 }
             }
         }
+        // Return the rotated 3D array
         return rotateArray;
     }
 
     /**
-     * Method used to rotate a PentominoParcel around the Y axis.
-     */
+    * Rotates a 3D parcel array around the Y-axis.
+    *
+    * @param parcelArray The original 3D parcel array to be rotated.
+    * @return A new 3D array representing the rotated parcel around the Y-axis.
+    */
     public static int[][][] rotateY(int[][][] parcelArray) {
+        // Create a new 3D array with dimensions swapped for rotation
         int[][][] rotateArray = new int[parcelArray[0].length][parcelArray.length][parcelArray[0][0].length];
+        // Iterate through the original array to perform the Y-axis rotation
         for (int i = 0; i < rotateArray.length; i++) {
             for (int j = 0; j < rotateArray[0].length; j++) {
                 for (int k = 0; k < rotateArray[0][0].length; k++) {
+                    // Perform the Y-axis rotation by swapping dimensions
                     rotateArray[i][j][k] = parcelArray[j][rotateArray.length - 1 - i][k];
                 }
             }
         }
-        return rotateArray;
+        return rotateArray; // Return the rotated 3D array
     }
 
     /**
-     * Method used to rotate a PentominoParcel around the Z axis.
-     */
+    * Rotates a 3D parcel array around the Z-axis.
+    *
+    * @param parcelArray The original 3D parcel array to be rotated.
+    * @return A new 3D array representing the rotated parcel around the Z-axis.
+    */
     public static int[][][] rotateZ(int[][][] parcelArray) {
+        // Create a new 3D array with dimensions swapped for rotation
         int[][][] rotateArray = new int[parcelArray[0][0].length][parcelArray[0].length][parcelArray.length];
+        // Iterate through the original array to perform the Z-axis rotation
         for (int i = 0; i < rotateArray.length; i++) {
             for (int j = 0; j < rotateArray[0].length; j++) {
                 for (int k = 0; k < rotateArray[0][0].length; k++) {
+                    // Perform the Z-axis rotation by swapping dimensions
                     rotateArray[i][j][k] = parcelArray[k][j][rotateArray.length - 1 - i];
                 }
             }
         }
-        return rotateArray;
+        return rotateArray; // Return the rotated 3D array
     }
 
-    // all possible rotations parcel L
+    /**
+    * Generates all possible rotations of the L-shaped pentomino parcel.
+    *
+    * @return A 4D array containing all possible rotations of the L-shaped pentomino.
+    */
     public static int[][][][] parcelLRot() {
         int[][][][] allPossibilities = {
                 shapeL, rotateY(shapeL),rotateX(shapeL),
@@ -75,7 +102,11 @@ public class PentominosData {
     };
 
     
-    // all possible rotations parcel P
+    /**
+    * Generates all possible rotations of the P-shaped pentomino parcel.
+    *
+    * @return A 4D array containing all possible rotations of the P-shaped pentomino.
+    */
     public static int[][][][] parcelPRot() {
         int[][][][] allPossibilities = { shapeP, rotateX(shapeP), rotateY(shapeP),
                 rotateZ(shapeP), rotateX(rotateX(shapeP)),
@@ -97,18 +128,17 @@ public class PentominosData {
         return allPossibilities;
     };
 
-    // all possible rotations parcel T
+    /**
+    * Generates all possible rotations of the T-shaped pentomino parcel.
+    *
+    * @return A 4D array containing all possible rotations of the T-shaped pentomino.
+    */
     public static int[][][][] parcelTRot() {
         int[][][][] allPossibilities = { shapeT, rotateX(shapeT), rotateY(shapeT), rotateZ(shapeT),
                 rotateY(rotateX(shapeT)), rotateZ(rotateX(shapeT)), rotateY(rotateZ(shapeT)), rotateX(rotateX(shapeT)),
                 rotateX(rotateX(rotateX(shapeT))), rotateY(rotateX(rotateX(shapeT))),
                 rotateZ(rotateX(rotateX(shapeT))), rotateY(rotateY(rotateY(rotateX(shapeT))))
         };
-
         return allPossibilities;
-    };
-
-  
-
-   
+    }; 
 }
