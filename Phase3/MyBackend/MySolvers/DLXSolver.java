@@ -202,8 +202,8 @@ public class DLXSolver{
                 // If the time limit is reached, record the current solution and return
                 getFinalField(bestSolution);
                 return;
-            } else {
-            }
+            } 
+            
             // Backtrack: Undo the changes made for the current parcel
             bestSolution.remove(bestSolution.size() - 1);
             for (Node k = i.left; k != i; k = k.left) {
