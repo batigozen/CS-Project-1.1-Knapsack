@@ -177,7 +177,6 @@ public class MyScene {
                 solver.solve();
                 int[][][] solution = solver.bestSolution();
                 initCube(solution);
-                System.out.println("Finished");
                 solver.getText();
                 updateTotalValue(solver.getText());
             } else {

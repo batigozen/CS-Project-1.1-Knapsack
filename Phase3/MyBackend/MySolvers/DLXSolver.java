@@ -399,14 +399,11 @@ public class DLXSolver{
         for (Integer value : solutions.keySet()) {
             
             if(value> i) i = value;
-            System.out.println(value);
         }
-        System.out.println("best value = "+  i+"\n");
         bestValue = i;
         
         // Create a Container object with the best solution
         container1 = new Container(solutions.get(i));
-        System.out.println(container1.usedPieces());
         return solutions.get(i);
     }
     // Container object to store the best solution
