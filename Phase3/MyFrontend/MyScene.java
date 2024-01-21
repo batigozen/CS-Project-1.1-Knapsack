@@ -188,8 +188,8 @@ public class MyScene {
             }
 
             // Update the position of the label below the cubes
-            totalValueLabel.setLayoutX(88);
-            totalValueLabel.setLayoutY(88);
+            // totalValueLabel.setTranslateX(88);
+            totalValueLabel.setTranslateY(-88);
             totalValueLabel.setVisible(true); // Show the label
 
             borderPane.setBottom(totalValueLabel);
@@ -384,7 +384,7 @@ public class MyScene {
 
             algoGroup.getChildren().clear();
 
-            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/greed.jpg"));
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/greedy.gif"));
             ImageView view = new ImageView(image);
 
             view.setX(110);
@@ -415,7 +415,7 @@ public class MyScene {
 
             algoGroup.getChildren().clear();
 
-            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/dancing.png"));
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/dancing.gif"));
             ImageView view = new ImageView(image);
 
             view.setX(110);
