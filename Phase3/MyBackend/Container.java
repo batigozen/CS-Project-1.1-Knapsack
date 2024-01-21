@@ -435,8 +435,8 @@ public class Container {
         // Calculate the total value of occupied cells
         int total = totalValue();
         // Create a formatted string with the total value and counts of each piece type
-        String s = "Total value = " + total +"\n"+ "A = " + countA + " B = "+ 
-        countB+ " C = "+ countC+ " L = "+ countL+ " P = "+ countP+ " T = "+ countT;
+        String s = "              Total value = " + total +"\n\n"+ "              A = " + countA + ", B = "+ 
+        countB+ ", C = "+ countC+ "\n\n              L = "+ countL+ ", P = "+ countP+ ", T = "+ countT;
          
         return s;
     }
