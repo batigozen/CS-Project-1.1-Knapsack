@@ -16,9 +16,9 @@ public class MyData {
         public static final int height = 8;
 
         // List of indices representing the best order for pentominos
-        public static List<Integer> indecesPent = read("BestAnswer.bin");
+        public static List<Integer> indecesPent = read("Phase3/Data3D/BestAnswer.bin");
         // List of indices representing the best order for parcels
-        public static List<Integer> indecesParc = read("ListIntegerObjectPar2.txt");
+        public static List<Integer> indecesParc = read("Phase3/Data3D/ListIntegerObjectPar2.txt");
         
         /**
         * Reads a serialized list of integers from a file.

@@ -1,52 +1,38 @@
-Pentris Game
-Welcome to the Pentris game! This JavaFX application is a variant of the classic Tetris game, featuring naive gravity and cascade gravity. The game includes three bots (dummy bot, basic bot, improved bot) and allows human players to enjoy the challenge of placing pentomino pieces strategically on the board.
+3D knapsack solver
+Welcome to the Pentris 3D game! This JavaFX application is a like a "simulator" as a company that needs to ship boxes into a truck. This application helps you fit the different shaped boxes (in our case in Pentominoes shape or Parcels) to fill the container with the most valuable boxes. It is also used to minimize the empty space using bigger boxes (Parcels) to fill as much as possible in the container.
 
 Getting Started
-To run the Pentris game, follow these steps:
+To run the Application, follow these steps:
 
 Set Up JavaFX:
 
 Ensure that you have JavaFX installed on your system. You may need to configure the launch settings in your development environment to include the path to JavaFX.
-Run Pentris:
 
-Navigate to the Phase 2 folder and locate the Pentris.java class.
-Run the Pentris.java file to start the Pentris game.
+Run Application:
+
+Navigate to the "Phase3" folder and locate the "Main3.java" class.
+Run the "Main3" file to start the Pentris game.
 VM Args (Optional):
 
 If required, add the necessary VM arguments to your development environment's launch configuration to specify the path to the JavaFX library.
 
-Game Overview
+Application Overview
+The game present a Container in 3D that using pentominos or parcels and by choosing which algorithm you want to perform the action and then press start
 
-Gravity Mechanics
-The game features naive gravity, where pentomino pieces fall under the influence of gravity until they reach the bottom or collide with another piece. Additionally, cascade gravity is implemented, causing gaps to be filled after lines are cleared.
+Application Mechanics
 
-Players and Bots
+Once you start the program, you will be shown a GUI. On the left side will be the vizualization and on the right side will be your option. 
 
-Player:
+First, you will choose if you want to fill the container with pentominos or shapes and than you need to choose which algoritm you want to perfome the action and press start.
 
-Pentomino pieces are randomly chosen for the player.
-The player loses when there is no valid position to place a piece on the board.
+Greedy:
+This algorithm is pretty slow but after some time will fill the container with pieces.
 
-Dummy Bot:
+Dancing links:
+This is our fastest algorithm and will fill the container in less than a second.
 
-The dummy bot selects a random position and places a pentomino piece on the board.
-
-Basic Bot:
-
-Rule-based bot that follows a specific sequence of pentomino pieces.
-Can run indefinitely as it implements the best sequence.
-
-Improved Bot:
-
-Rule-based bot that evaluates functions such as aggregation height, holes, cleared lines, and average height.
-Implements the best sequence for optimal performance, running indefinitely.
-
-Genetic Algorithm
-To find the best sequence for the improved bot, a genetic algorithm is employed. This involves playing thousands of individuals with random sequences and selecting the fittest based on the number of cleared lines.
-
-Gameplay
-Use arrow keys to move, shift to rotate and space to move all the way down the pentomino pieces.
-The goal is to strategically place pieces to clear lines and prevent the board from filling up.
+TO KNOW:
+It is mathematical imposible to fully fill the container with parcels. The result will be a container with empty spaces. But our algorithm is correct.
 
 
-Happy playing!
+Enjoy the creativity and inovativity of Group 40

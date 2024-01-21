@@ -24,7 +24,8 @@ public class Main3 extends Application {
         // Configure a 3D perspective camera for the scene
         scene.setCamera(new javafx.scene.PerspectiveCamera());
         scene.getCamera().setTranslateZ(0);
-
+        
+        primaryStage.setResizable(false);
         // Display the primary stage
         primaryStage.show();
     }

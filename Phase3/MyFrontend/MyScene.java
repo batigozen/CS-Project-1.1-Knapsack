@@ -69,7 +69,7 @@ public class MyScene {
         initLabel();
 
         initMainLayout();
-        scene = new Scene(mainLayout, 1000, 700, Color.BLUEVIOLET);
+        scene = new Scene(mainLayout, 1400, 700, Color.BLUEVIOLET);
         mousy();
 
     }
@@ -332,7 +332,8 @@ public class MyScene {
                     view.setX(50);
                     view.setY(55);
                 }
-
+                view.setScaleX(1.1);
+                view.setScaleY(1.1);
                 pentParcels.getChildren().add(view);
             }
         } catch (FileNotFoundException e) {
@@ -366,6 +367,8 @@ public class MyScene {
                     view.setX(20);
                     view.setY(76);
                 }
+                view.setScaleX(1.1);
+                view.setScaleY(1.1);
 
                 pentParcels.getChildren().add(view);
             }
@@ -388,8 +391,8 @@ public class MyScene {
             view.setY(0);
             view.setFitHeight(70);
             view.setFitWidth(70);
-            view.setScaleX(1.5); // Scale the image
-            view.setScaleY(1.5); // Scale the image
+            view.setScaleX(3); // Scale the image
+            view.setScaleY(3); // Scale the image
 
             // Create a circle to use as a mask
             Circle circleMask = new Circle(30); // Adjust the radius as needed
@@ -412,15 +415,15 @@ public class MyScene {
 
             algoGroup.getChildren().clear();
 
-            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/dancing.jpg"));
+            Image image = new Image(new FileInputStream("Phase3/MyFrontend/Assets/dancing.png"));
             ImageView view = new ImageView(image);
 
             view.setX(110);
             view.setY(0);
             view.setFitHeight(70);
             view.setFitWidth(70);
-            view.setScaleX(1.5); // Scale the image
-            view.setScaleY(1.5); // Scale the image
+            view.setScaleX(3); // Scale the image
+            view.setScaleY(3); // Scale the image
 
             // Create a circle to use as a mask
             Circle circleMask = new Circle(30); // Adjust the radius as needed
