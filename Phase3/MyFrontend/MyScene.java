@@ -192,7 +192,7 @@ public class MyScene {
             totalValueLabel.setLayoutY(88);
             totalValueLabel.setVisible(true); // Show the label
 
-            group.getChildren().add(totalValueLabel);
+            borderPane.setBottom(totalValueLabel);
 
         });
     }

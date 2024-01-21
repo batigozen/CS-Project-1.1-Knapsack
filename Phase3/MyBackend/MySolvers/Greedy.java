@@ -100,7 +100,7 @@ public class Greedy implements ISolver {
             for (int y = 0; y < container.getField()[0].length; y++) {
                 for (int x = 0; x < container.getField()[0][0].length; x++) {
                     // Skip already filled positions
-                    if(c.getField()[z][y][x] != 0) continue;
+                    if(container.getField()[z][y][x] != 0) continue;
                     // Iterate through the sorted array of parcel types
                     for (int l = 0; l < sorted.length; l++) {
                         // Skip if no more parcels of this type are available
@@ -120,13 +120,13 @@ public class Greedy implements ISolver {
                                 parcelAmounts[l] -= 1;
                                 
                                 recursiveBacktracking(); // Recursively continue the backtracking process
+                                return;
                             }
                         }
                     }
                 }
             }
         }
-        return ; // Continue backtracking
     }
 
         /**
